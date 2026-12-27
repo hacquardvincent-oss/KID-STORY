@@ -757,12 +757,23 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 
 /* un jeu à l'écran entier : plus de bandeau, plus de titre, rien à faire
    défiler — c'est la seule façon de tenir deux cases sur un téléphone */
+/* Le grain est un PNG gris *opaque* : il n'a pas de couche de transparence.
+   Posé en fond simple, il ne teinte pas le papier — il le recouvre, et l'écran
+   vire au gris bruité. Partout ailleurs (la une, le présentoir, le lecteur) il
+   est donc appliqué en voile, par-dessus, en « multiply » et à trente pour cent.
+   Le plein écran des jeux était le seul endroit à s'en passer. */
 .jeu-plein {
   position: fixed; inset: 0; z-index: 60; margin: 0; max-width: none;
-  background: var(--paper); background-image: var(--grain);
-  background-size: 96px 96px;
+  background: var(--paper);
   display: flex; flex-direction: column;
   padding: calc(var(--safe-top) + 10px) 8px calc(var(--safe-bot) + 8px);
+}
+/* Le voile reste sous la croix de fermeture (z-index 3) et laisse passer le
+   doigt : un grain de papier n'intercepte rien. */
+.jeu-plein::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background-image: var(--grain); background-size: 96px 96px;
+  opacity: .3; mix-blend-mode: multiply;
 }
 .jeu-plein .jeu-rang { flex: 0 0 auto; margin: 0 44px 6px 0; }
 /* En plein écran, la croix de fermeture occupe le coin haut-droit et
@@ -3540,7 +3551,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-27c';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-27d';
 
 /* ============================================================
    stories.js — la bibliothèque d'histoires
@@ -44903,7 +44914,7 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-27c';
+(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-27d';
 
 /* ============================================================
    games.js — les jeux de Livia (3 à 5 ans)
@@ -46810,6 +46821,15 @@ var UNIVERSES = [
        nulle part. On la donne donc à la feuille de style après coup. */
     requestAnimationFrame(function () {
       ciel.style.setProperty('--ciel', ciel.clientHeight + 'px');
+      /* La position est donnée en pourcentage, la taille en pixels : les deux
+         ne se parlent pas, et la dernière colonne débordait du bord droit.
+         Maintenant que le ciel est mesuré, on ramène dans le cadre celles qui
+         dépassent — une bulle à moitié hors de l'écran ne s'éclate pas. */
+      var large = ciel.clientWidth;
+      [].forEach.call(ciel.children, function (b) {
+        var trop = b.offsetLeft + b.offsetWidth - large;
+        if (trop > 0) b.style.left = Math.max(0, b.offsetLeft - trop - 4) + 'px';
+      });
     });
 
     var fini = false;
@@ -46977,7 +46997,7 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27c';
+(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27d';
 
 /* ============================================================
    app.js — navigation, Cover Flow infini et lecteur de BD
@@ -48358,6 +48378,6 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27c';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27d';
 
 </script>

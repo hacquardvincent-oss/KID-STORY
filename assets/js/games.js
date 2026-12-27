@@ -1903,6 +1903,15 @@
        nulle part. On la donne donc à la feuille de style après coup. */
     requestAnimationFrame(function () {
       ciel.style.setProperty('--ciel', ciel.clientHeight + 'px');
+      /* La position est donnée en pourcentage, la taille en pixels : les deux
+         ne se parlent pas, et la dernière colonne débordait du bord droit.
+         Maintenant que le ciel est mesuré, on ramène dans le cadre celles qui
+         dépassent — une bulle à moitié hors de l'écran ne s'éclate pas. */
+      var large = ciel.clientWidth;
+      [].forEach.call(ciel.children, function (b) {
+        var trop = b.offsetLeft + b.offsetWidth - large;
+        if (trop > 0) b.style.left = Math.max(0, b.offsetLeft - trop - 4) + 'px';
+      });
     });
 
     var fini = false;
@@ -2070,4 +2079,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27c';
+(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27d';
