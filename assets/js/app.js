@@ -219,7 +219,7 @@
       n.className = 'cf-item';
       n.setAttribute('role', 'option');
       n.setAttribute('aria-label', it.label);
-      var svg = Art.scene(it.scene, { slice: true, noBubbles: true });
+      var svg = Art.scene(it.scene, { slice: true, noBubbles: true, plat: true });
       n.innerHTML =
         '<div class="cf-art">' +
         '<div class="cf-band"><span>' + it.num + '</span><span>' + it.tag + '</span></div>' +
@@ -660,7 +660,7 @@
     card.innerHTML =
       '<div class="band"><h3>' + u.emoji + ' ' + titre(s) + '</h3>' +
       '<span class="num">' + numero(u, s) + '</span></div>' +
-      '<div class="thumb">' + Art.scene(s.cover, { slice: true, noBubbles: true }) + '</div>' +
+      '<div class="thumb">' + Art.scene(s.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
       '<div class="cap"><p>' + soustitre(s) + '</p>' +
       '<span class="pill">' + nbPages(s) + ' ' + mot('planches') + '</span></div>';
     card.onclick = function () { location.hash = '#/u/' + u.id + '/' + s.id; };
@@ -789,7 +789,7 @@
       card.innerHTML =
         '<div class="band"><h3>' + u.emoji + ' ' + tr(u.name) + '</h3>' +
         '<span class="num">' + plageNumeros(u) + '</span></div>' +
-        '<div class="thumb">' + Art.scene(u.cover, { slice: true, noBubbles: true }) + '</div>' +
+        '<div class="thumb">' + Art.scene(u.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
         '<div class="cap"><p>' + tr(u.tagline) + '</p>' +
         '<span class="pill">' + n + ' histoire' + (n > 1 ? 's' : '') + '</span></div>';
       card.onclick = function () { location.hash = '#/u/' + u.id; };

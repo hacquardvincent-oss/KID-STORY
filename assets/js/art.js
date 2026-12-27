@@ -1944,10 +1944,19 @@
        agrandit le dessin dans le jeu des différences */
     var c = opts.cadre;
     var vb = c ? (c.x + ' ' + c.y + ' ' + c.w + ' ' + c.h) : ('0 0 ' + VW + ' ' + VH);
-    var groupe = opts.contour ? '<g>' + art + '</g>'
+    /* Le tremblé est un filtre, et un filtre coûte au navigateur une image
+       entière en mémoire, à la taille où il est affiché. Sur une vignette de
+       deux centimètres, le déplacement vaut moins d'un pixel : on ne le voit
+       pas, et on le paie quand même. Une page d'univers en affiche cent à la
+       fois depuis qu'il y a cinquante histoires — sur un téléphone, c'est là
+       que la mémoire graphique lâche et que des dessins disparaissent.
+       « plat » rend donc la vignette sans tremblé ; la grande planche, elle,
+       le garde, et c'est la seule taille où il se voit. */
+    var plat = opts.plat || opts.contour;
+    var groupe = plat ? '<g>' + art + '</g>'
       : '<g filter="url(#pl' + id + ')">' + art + '</g>';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb +
-      '" preserveAspectRatio="' + par + '" role="img">' + (opts.contour ? '' : defs) +
+      '" preserveAspectRatio="' + par + '" role="img">' + (plat ? '' : defs) +
       groupe + wash + letters + '</svg>';
   }
 

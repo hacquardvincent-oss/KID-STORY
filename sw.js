@@ -9,7 +9,7 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-08-18j';
+var VERSION = 'livia-2026-12-27a';
 
 var FICHIERS = [
   './',
@@ -34,10 +34,21 @@ var FICHIERS = [
    l'installation échoue, l'ancien cache n'est pas supprimé, et l'enfant garde
    la version précédente qui marche. Mettre en cache fichier par fichier
    donnerait une app à moitié installée, donc cassée hors connexion. */
+/* Et surtout : on relit les fichiers sur le réseau, pas dans le cache HTTP du
+   navigateur. Sans ce « reload », addAll() passe par le cache ordinaire, qui
+   garde chaque fichier le temps que l'hébergeur a demandé. Une mise à jour
+   pouvait donc installer le nouveau stories.js à côté d'un art.js resté vieux
+   de dix minutes — deux versions mélangées dans le même cache, et des planches
+   qui se dessinent de travers sans que rien ne signale d'erreur. C'est le genre
+   de panne qui ne se voit que sur le téléphone, jamais en développement. */
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(VERSION)
-      .then(function (c) { return c.addAll(FICHIERS); })
+      .then(function (c) {
+        return c.addAll(FICHIERS.map(function (u) {
+          return new Request(u, { cache: 'reload' });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });

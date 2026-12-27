@@ -484,17 +484,32 @@ http://localhost:8000/outils/apercu-histoire.html
 http://localhost:8000/outils/apercu-histoire.html?u=peppa&s=plage
 ```
 
-### Les quatre contrôles
+### Les cinq contrôles
 
-Deux mille cinq cents planches ne se relisent pas à l'œil. Quatre programmes
+Deux mille cinq cents planches ne se relisent pas à l'œil. Cinq programmes
 s'en chargent, et on les passe tous avant de publier :
 
 ```bash
-node outils/verifier-compo.js    # cadrage et chevauchements
-node outils/verifier-langue.js   # la copie des trois langues
-node outils/verifier-choix.js    # le réseau des histoires à choix
-node outils/traductions.js       # ce qui reste à traduire
+node outils/verifier-vocabulaire.js  # décors, objets, poses et humeurs qui existent
+node outils/verifier-compo.js        # cadrage et chevauchements
+node outils/verifier-langue.js       # la copie des trois langues
+node outils/verifier-choix.js        # le réseau des histoires à choix
+node outils/traductions.js           # ce qui reste à traduire
 ```
+
+**Le vocabulaire** est le contrôle le plus bête et le plus nécessaire, parce que
+le moteur de dessin est trop poli : `BG[s.bg] || BG.plain` remplace un décor
+inconnu par un fond vide, et `if (!fn) return ''` efface un objet dont le nom
+est mal orthographié. Une faute de frappe ne casse donc rien — elle fait
+seulement disparaître un personnage, en silence. `verifier-compo.js` ne voyait
+rien non plus, puisqu'il ignorait les objets absents de `boites.json`. Ce
+contrôle refuse tout nom qui n'existe pas, et signale toute planche qui dessine
+moins de douze formes.
+
+Il lit les noms valides **dans `art.js`** au lieu de les recopier : une liste
+écrite à la main se désynchronise et accuse alors les histoires d'une faute qui
+est la sienne. C'est arrivé dès le premier essai — dix-huit planches dénoncées
+pour une humeur « sleep » que le moteur dessine depuis toujours.
 
 **La composition** se vérifie par le calcul, pas à l'œil. `outils/mesurer-boites.html`
 dessine chaque personnage et chaque objet seul, à l'origine, et relève sa boîte
@@ -534,6 +549,7 @@ outils/ecrire-histoires.py  le format d'écriture compact, et son convertisseur
 outils/apercu-histoire.html planche de contrôle pour les dessins
 outils/mesurer-boites.html  relève la boîte de chaque dessin, pose par pose
 outils/boites.json          le résultat du relevé : 93 dessins, 1288 boîtes
+outils/verifier-vocabulaire.js    décors et objets qui existent vraiment
 outils/verifier-compo.js    personnages hors cadre ou l'un sur l'autre
 outils/verifier-langue.js   relit la copie des trois langues
 outils/verifier-choix.js    contrôle le réseau des histoires à choix

@@ -152,7 +152,8 @@ un autre appareil tombe, lui, sur l'écran de connexion.
 ## 4. Publier une mise à jour
 
 ```bash
-node outils/verifier-compo.js && node outils/verifier-langue.js \
+node outils/verifier-vocabulaire.js && node outils/verifier-compo.js \
+  && node outils/verifier-langue.js \
   && node outils/verifier-choix.js && node outils/traductions.js
 # changer VERSION dans sw.js  (livia-AAAA-MM-JJx → x+1)
 node outils/construire-page-unique.js      # refait dist/, pour le hors-ligne
