@@ -484,12 +484,38 @@ http://localhost:8000/outils/apercu-histoire.html
 http://localhost:8000/outils/apercu-histoire.html?u=peppa&s=plage
 ```
 
-### Les cinq contrôles
+### Le filet
 
-Deux mille cinq cents planches ne se relisent pas à l'œil. Cinq programmes
+Une app installée sur un téléphone ne se débogue pas. Quand elle casse, elle
+casse en silence : l'écran reste vide, et l'adulte n'a rien à raconter sinon
+« ça ne marche pas ». On ne peut pas poser un point d'arrêt dans la chambre
+d'un enfant à 20 h 30.
+
+`assets/js/filet.js` est donc chargé **avant** tous les autres fichiers. Il
+attrape les erreurs et les écrit à l'écran — message, fichier, ligne, version
+en cache — de sorte qu'une photo de l'écran suffise à comprendre. Il offre un
+bouton qui vide le cache et recharge, seule réparation possible depuis un
+téléphone.
+
+Il vérifie aussi que les quatre fichiers de l'app viennent de la même version.
+Chacun tamponne la sienne **à sa dernière ligne**, et c'est délibéré : un
+fichier tronqué ou mal mis en cache ne s'exécute pas jusqu'au bout, donc il ne
+tamponne pas, et son absence le dénonce. Si les tampons divergent, l'app se
+répare toute seule — une fois par session, et jamais hors connexion, parce que
+vider le cache sans réseau laisserait l'enfant devant une page blanche, ce qui
+est pire que l'app de travers.
+
+Enfin, une planche qui échoue n'emporte plus le livre : avant, une seule
+exception dans `Art.scene()` interrompait la boucle, aucune page n'était
+construite, et il ne restait que le titre en haut d'un lecteur vide.
+
+### Les six contrôles
+
+Deux mille cinq cents planches ne se relisent pas à l'œil. Six programmes
 s'en chargent, et on les passe tous avant de publier :
 
 ```bash
+node outils/verifier-version.js      # les tampons concordent avec le service worker
 node outils/verifier-vocabulaire.js  # décors, objets, poses et humeurs qui existent
 node outils/verifier-compo.js        # cadrage et chevauchements
 node outils/verifier-langue.js       # la copie des trois langues
@@ -549,6 +575,7 @@ outils/ecrire-histoires.py  le format d'écriture compact, et son convertisseur
 outils/apercu-histoire.html planche de contrôle pour les dessins
 outils/mesurer-boites.html  relève la boîte de chaque dessin, pose par pose
 outils/boites.json          le résultat du relevé : 93 dessins, 1288 boîtes
+outils/verifier-version.js    les tampons de version concordent
 outils/verifier-vocabulaire.js    décors et objets qui existent vraiment
 outils/verifier-compo.js    personnages hors cadre ou l'un sur l'autre
 outils/verifier-langue.js   relit la copie des trois langues

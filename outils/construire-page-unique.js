@@ -35,7 +35,7 @@ const content = body
 
 /* --- JavaScript --- */
 /* même ordre que dans index.html : app.js a besoin de Jeux au démarrage */
-const js = ['assets/js/art.js', 'assets/js/stories.js', 'assets/js/games.js', 'assets/js/app.js']
+const js = ['assets/js/filet.js', 'assets/js/art.js', 'assets/js/stories.js', 'assets/js/games.js', 'assets/js/app.js']
   .map(read).join('\n');
 
 /* --- assemblage ---

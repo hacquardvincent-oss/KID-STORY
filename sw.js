@@ -9,13 +9,14 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-12-27a';
+var VERSION = 'livia-2026-12-27b';
 
 var FICHIERS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/css/style.css',
+  './assets/js/filet.js',
   './assets/js/art.js',
   './assets/js/stories.js',
   './assets/js/games.js',

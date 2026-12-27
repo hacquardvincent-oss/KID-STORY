@@ -981,6 +981,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .panel svg { display: block; width: 100%; height: auto; }
 
+/* Une planche qui n'a pas pu être dessinée garde sa place et ses proportions.
+   Sans cette hauteur, le cadre s'écraserait sur ses trois pixels de bordure
+   et la page sauterait sous le doigt de l'enfant au moment de tourner. */
+.panel-vide { aspect-ratio: 800 / 560; }
+
 /* le texte de l'histoire */
 .ptext {
   margin: 0; padding: 0 4px;

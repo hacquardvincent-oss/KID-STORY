@@ -841,11 +841,28 @@
      histoire à choix, ce chemin s'allonge au fur et à mesure des décisions ;
      le total, lui, est connu d'avance puisque tous les chemins font la même
      longueur. */
+  /* Une planche qui échoue ne doit pas emporter le livre entier. Avant, une
+     seule exception dans Art.scene() interrompait la boucle : plus aucune
+     page n'était construite, et l'enfant se retrouvait devant un lecteur vide
+     avec seulement le titre en haut. Désormais la planche fautive est seule à
+     manquer, le texte reste lisible, et l'erreur est montrée plutôt que tue. */
+  function planche(p) {
+    try {
+      return '<div class="panel">' + Art.scene(p.scene) + '</div>';
+    } catch (e) {
+      if (window.Filet) {
+        window.Filet.bande('Une planche n\u2019a pas pu \u00eatre dessin\u00e9e',
+          [String(e && e.message || e), window.Filet.versions()]);
+      }
+      return '<div class="panel panel-vide"></div>';
+    }
+  }
+
   function ajouterPage(p, i, total) {
     var a = document.createElement('article');
     a.className = 'page' + (p.choix ? ' page-choix' : '');
     a.innerHTML =
-      '<div class="panel">' + Art.scene(p.scene) + '</div>' +
+      planche(p) +
       '<p class="ptext">' + texte(p) + '</p>' +
       (p.choix ? boutonsChoix(p.choix) : '') +
       '<div class="pnum">' + (i + 1) + ' / ' + total + '</div>';
@@ -1356,3 +1373,8 @@
   majSoir();
   route();
 })();
+
+/* Tampon de version, en derniere ligne volontairement : un fichier tronque
+   ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
+   filet.js voit son absence. */
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27b';
