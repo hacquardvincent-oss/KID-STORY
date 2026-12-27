@@ -813,9 +813,7 @@
       };
     });
 
-    els.cfDots.innerHTML = '';
-    items.forEach(function () { els.cfDots.appendChild(document.createElement('i')); });
-
+    dernierVolet = '';
     flow.setItems(items, start);
     requestAnimationFrame(function () { flow.layout(); });
   }
@@ -829,9 +827,38 @@
     els.cfTags.innerHTML =
       '<span>' + numero(u, s) + '</span><span>' + nbPages(s) + ' pages</span>' +
       '<span>≈ ' + s.minutes + ' min</span>' + (isRead(u, s) ? '<span>✓ déjà lue</span>' : '');
-    var dots = els.cfDots.children;
-    for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
+    majDots(i, histoiresDe(u).length);
     els.read.onclick = function () { location.hash = '#/u/' + u.id + '/' + s.id; };
+  }
+
+  /* Une pastille par histoire marchait bien à dix-sept. À cinquante, la rangée
+     débordait sur deux lignes de points minuscules qui ne disaient plus rien à
+     personne — surtout pas à un enfant de quatre ans — et qui mangeaient la
+     place du pouce sous le carrousel.
+
+     On n'en montre donc qu'une fenêtre de sept, glissée autour de l'histoire
+     courante. Les pastilles du bord ne sont rapetissées que s'il reste
+     vraiment quelque chose au-delà : c'est ainsi qu'elles disent « ça
+     continue » plutôt que de mentir en bout de course. Le rang exact, lui,
+     reste écrit en toutes lettres sur la carte — « N° 251 ». */
+  var FENETRE_DOTS = 7;
+  var dernierVolet = '';
+
+  function majDots(i, total) {
+    var n = Math.min(FENETRE_DOTS, total);
+    var debut = Math.max(0, Math.min(i - (n >> 1), total - n));
+    var volet = debut + '/' + n + '/' + i + '/' + total;
+    if (volet === dernierVolet) return;     /* rien n'a bougé : on ne refait rien */
+    dernierVolet = volet;
+
+    var html = '';
+    for (var k = debut; k < debut + n; k++) {
+      var bord = (k === debut && debut > 0) ||
+                 (k === debut + n - 1 && debut + n < total);
+      html += '<i class="' + (k === i ? 'on' : '') + (bord ? ' bord' : '') + '"></i>';
+    }
+    els.cfDots.innerHTML = html;
+    els.cfDots.setAttribute('aria-label', (i + 1) + ' / ' + total);
   }
 
   /* ============================================================
@@ -1377,4 +1404,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27d';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27e';

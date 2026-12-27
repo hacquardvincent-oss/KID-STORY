@@ -611,6 +611,19 @@ les étoiles et les félicitations ; un jeu n'a qu'à fournir sa fonction `manch
 et appeler `api.reussi()`. Trois principes les gouvernent : on ne perd jamais, on
 n'a rien à lire, et une manche se joue en un seul geste.
 
+### Sept pastilles, pas cinquante
+
+Une pastille par histoire sous le carrousel marchait bien à dix-sept. À
+cinquante, la rangée débordait sur deux lignes de points minuscules qui ne
+disaient plus rien — surtout pas à un enfant de quatre ans — et qui mangeaient
+la place du pouce.
+
+On n'en montre donc qu'une fenêtre de sept, glissée autour de l'histoire
+courante. Les pastilles du bord ne sont rapetissées que s'il reste vraiment
+quelque chose au-delà : c'est ainsi qu'elles disent « ça continue » plutôt que
+de mentir en bout de course. Le rang exact reste écrit en toutes lettres sur la
+carte — « N° 251 » — et dans l'`aria-label` de la rangée.
+
 ### Monter, ou rester
 
 Le numéro de manche et le niveau de difficulté étaient le même nombre. C'était

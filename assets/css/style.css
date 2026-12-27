@@ -545,12 +545,21 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .bi-mot { font-size: 12.5px; font-weight: 600; letter-spacing: .2px; }
 
 
-.cf-dots { display: flex; gap: 7px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+/* Sept pastilles au plus, jamais de retour à la ligne : la rangée garde la
+   même hauteur qu'il y ait dix histoires ou cinquante. */
+.cf-dots {
+  display: flex; gap: 8px; justify-content: center; align-items: center;
+  margin-top: 18px; min-height: 12px;
+}
 .cf-dots i {
   width: 8px; height: 8px; border-radius: 50%; background: var(--paper-3);
-  border: 1.5px solid var(--ink); opacity: .45; transition: .2s;
+  border: 1.5px solid var(--ink); opacity: .45;
+  transition: transform .2s, opacity .2s, background .2s;
 }
 .cf-dots i.on { background: var(--rouge); opacity: 1; transform: scale(1.2); }
+/* la pastille du bord est rapetissée pour dire qu'il y a encore des histoires
+   au-delà — elle ne l'est jamais quand on est arrivé au bout */
+.cf-dots i.bord { transform: scale(.6); opacity: .3; }
 
 /* ---------------- LES JEUX ---------------- */
 .jeux-grid { display: grid; gap: 14px; margin-top: 12px; }
