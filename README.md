@@ -41,7 +41,7 @@ caractère de lecture. Chaque histoire porte son numéro, comme un numéro de re
   le **petit drapeau du bandeau** (en haut à droite, à côté du dé). Il ouvre un
   panneau de deux réglages, la langue et la voix : c'est un réglage d'adulte, il
   est accessible de partout mais reste hors du chemin de l'enfant.
-  **Les 350 histoires et les onze jeux existent dans les trois** :
+  **Les 350 histoires et les douze jeux existent dans les trois** :
   titres, textes, étiquettes, consignes, félicitations, et la voix de synthèse
   qui suit (`fr-FR`, `es-ES`, `en-GB`). Le site vérifie qu'une histoire est
   entièrement traduite avant de la proposer dans une langue — une traduction à
@@ -565,7 +565,7 @@ manifest.webmanifest        pour l'installation sur l'écran d'accueil
 assets/css/style.css        toute la mise en page, mobile d'abord
 assets/js/art.js            le moteur de dessin SVG (décors, personnages, objets, bulles)
 assets/js/stories.js        les histoires (c'est ici qu'on écrit)
-assets/js/games.js          les onze jeux, leurs familles et leur cadre commun
+assets/js/games.js          les douze jeux, leurs familles et leur cadre commun
 assets/js/app.js            navigation, couverture, Cover Flow, lecteur
 assets/fonts/               Fredoka et Literata (SIL Open Font License 1.1)
 assets/img/grain.png        le grain du papier, en surimpression
@@ -610,6 +610,30 @@ Les jeux partagent un même cadre (`jouer()` dans `games.js`) qui gère les manc
 les étoiles et les félicitations ; un jeu n'a qu'à fournir sa fonction `manche()`
 et appeler `api.reussi()`. Trois principes les gouvernent : on ne perd jamais, on
 n'a rien à lire, et une manche se joue en un seul geste.
+
+### Monter, ou rester
+
+Le numéro de manche et le niveau de difficulté étaient le même nombre. C'était
+commode et c'était faux : un enfant n'a pas besoin que ça monte à chaque fois.
+Répéter au même niveau, avec un contenu neuf, est une façon d'apprendre au moins
+aussi bonne.
+
+Les deux sont donc séparés. `n` reste le numéro de manche — il fait tourner le
+contenu, pour qu'on ne revoie pas deux fois le même dessin. `api.niveau` porte la
+difficulté, et c'est lui qu'une pastille permet de figer : on tape, ça tourne —
+« ça monte », puis 1, 2, 3… Le réglage est propre à chaque jeu et se retient d'un
+soir à l'autre. Par défaut rien ne change.
+
+La pastille vit dans la barre d'étoiles, à portée **pendant** la partie et non
+seulement à la fin : un enfant qui bute sur une manche trop dure n'atteint jamais
+l'écran de fin, et le réglage qui l'aurait aidé y serait enfermé derrière la
+difficulté qu'il doit corriger.
+
+Elle ne s'affiche que sur les six jeux dont la difficulté varie vraiment
+(`echelle: true`) : compter, le puzzle, le labyrinthe, les points, la grille et
+les bulles. Les six autres — l'alphabet, les prénoms, le coloriage, la symétrie,
+les différences, relier — traitent déjà toutes leurs manches sur le même pied.
+Proposer d'y figer un niveau serait offrir un bouton qui ne fait rien.
 
 Deux d'entre eux méritent un mot. **Écrire un prénom** : chaque lettre est une
 suite de tracés SVG, et c'est le navigateur qui échantillonne le chemin

@@ -42,6 +42,13 @@
       finVoix: 'Bravo Livia ! Tu as gagné toutes les étoiles.',
       finTitre: 'Bravo Livia !',
       rejouer: 'Rejouer', changer: 'Changer', lesJeux: 'Les jeux',
+      jBul: 'Les bulles', jBulSous: 'Éclate-les du bout du doigt',
+      jBulBravo: 'Toutes les bulles ont fait pop !',
+      bulConsigne: 'Éclate les %s bulles !',
+      bulConsigneCouleur: 'Éclate seulement les bulles %s !',
+      couleurs: { bleu: 'bleues', rouge: 'rouges', jaune: 'jaunes', vert: 'vertes', violet: 'violettes' },
+      nivMonte: 'Ça monte à chaque fois',
+      nivReste: 'On reste au niveau %s',
       cinqHasard: '🎲 Cinq au hasard', auHasard: '🎲 Au hasard',
       choixDessin: 'Choisis un dessin.', autreDessin: 'Un autre dessin',
 
@@ -120,6 +127,13 @@
       finVoix: '¡Bravo Livia! Has ganado todas las estrellas.',
       finTitre: '¡Bravo Livia!',
       rejouer: 'Otra vez', changer: 'Cambiar', lesJeux: 'Los juegos',
+      jBul: 'Las burbujas', jBulSous: 'Reviéntalas con el dedo',
+      jBulBravo: '¡Todas las burbujas han hecho pop!',
+      bulConsigne: '¡Revienta las %s burbujas!',
+      bulConsigneCouleur: '¡Revienta solo las burbujas %s!',
+      couleurs: { bleu: 'azules', rouge: 'rojas', jaune: 'amarillas', vert: 'verdes', violet: 'moradas' },
+      nivMonte: 'Sube cada vez',
+      nivReste: 'Nos quedamos en el nivel %s',
       cinqHasard: '🎲 Cinco al azar', auHasard: '🎲 Al azar',
       choixDessin: 'Elige un dibujo.', autreDessin: 'Otro dibujo',
 
@@ -197,6 +211,13 @@
       finVoix: 'Well done Livia! You have won all the stars.',
       finTitre: 'Well done Livia!',
       rejouer: 'Play again', changer: 'Change', lesJeux: 'The games',
+      jBul: 'The bubbles', jBulSous: 'Pop them with your finger',
+      jBulBravo: 'Every bubble went pop!',
+      bulConsigne: 'Pop the %s bubbles!',
+      bulConsigneCouleur: 'Pop only the %s bubbles!',
+      couleurs: { bleu: 'blue', rouge: 'red', jaune: 'yellow', vert: 'green', violet: 'purple' },
+      nivMonte: 'It gets harder each time',
+      nivReste: 'Staying on level %s',
       cinqHasard: '🎲 Five at random', auHasard: '🎲 At random',
       choixDessin: 'Choose a picture.', autreDessin: 'Another picture',
 
@@ -310,8 +331,27 @@
   /* ============================================================
      LE CADRE : manches, étoiles, félicitations
      ============================================================ */
-  function jouer(stage, def, onQuit) {
+  /* Le niveau figé d'un jeu se retient d'un soir à l'autre : on ne veut pas
+     le régler à nouveau chaque fois. « null » veut dire « ça monte », qui
+     reste le comportement par défaut — rien ne change pour qui n'y touche pas. */
+  var CLE_NIVEAU = 'livia.v1.niveau.';
+  function niveauRetenu(id) {
+    try {
+      var v = localStorage.getItem(CLE_NIVEAU + id);
+      return v === null || v === '' ? null : Math.max(0, parseInt(v, 10) || 0);
+    } catch (e) { return null; }
+  }
+  function retenirNiveau(id, v) {
+    try {
+      if (v === null) localStorage.removeItem(CLE_NIVEAU + id);
+      else localStorage.setItem(CLE_NIVEAU + id, String(v));
+    } catch (e) {}
+  }
+
+  function jouer(stage, jeu, onQuit) {
+    var def = jeu.def;
     var gagnees = 0, total = 0, valeur = null;
+    var fige = niveauRetenu(jeu.id);
     stage.innerHTML = '';
 
     /* certains jeux se jouent à l'écran entier : rien à faire défiler, tout
@@ -324,18 +364,59 @@
       stage.appendChild(fermer);
     }
 
+    var rang = el('div', 'jeu-rang');
     var barre = el('div', 'jeu-etoiles');
+    var pastille = el('button', 'jeu-niveau');
+    pastille.type = 'button';
+    pastille.onclick = tournerNiveau;
+    rang.appendChild(barre);
+    rang.appendChild(pastille);
+
     var consigne = el('p', 'jeu-consigne');
     var zone = el('div', 'jeu-zone');
-    stage.appendChild(barre);
+    stage.appendChild(rang);
     stage.appendChild(consigne);
     stage.appendChild(zone);
+
+    /* La pastille de niveau vit dans la barre d'étoiles, à portée pendant la
+       partie et non pas seulement à la fin : un enfant qui bute sur une manche
+       trop dure n'atteint jamais l'écran de fin, et le réglage qui l'aurait
+       aidé serait enfermé derrière la difficulté qu'il doit corriger.
+
+       Un seul geste : on tape, ça tourne — « ça monte », puis 1, 2, 3… puis
+       « ça monte » à nouveau. Pas de menu, pas de fenêtre à fermer. */
+    function majNiveau() {
+      /* La pastille ne s'affiche que sur les jeux dont la difficulté varie
+         vraiment. Ailleurs — les lettres, les prénoms, le coloriage, la
+         symétrie — toutes les manches se valent déjà : proposer d'y figer
+         un niveau serait offrir un bouton qui ne fait rien. */
+      if (total < 2 || !def.echelle) { pastille.hidden = true; return; }
+      pastille.hidden = false;
+      var monte = fige === null;
+      pastille.textContent = monte ? '↗' : String(Math.min(fige, total - 1) + 1);
+      pastille.classList.toggle('fige', !monte);
+      pastille.setAttribute('aria-label',
+        monte ? t('nivMonte') : t('nivReste', Math.min(fige, total - 1) + 1));
+      pastille.title = pastille.getAttribute('aria-label');
+    }
+
+    function tournerNiveau() {
+      fige = fige === null ? 0 : (fige + 1 >= total ? null : fige + 1);
+      retenirNiveau(jeu.id, fige);
+      majNiveau();
+      dire(pastille.getAttribute('aria-label'));
+      /* on repart de la première manche : changer de niveau en cours de route
+         et garder les étoiles déjà gagnées ne voudrait rien dire */
+      gagnees = 0;
+      manche();
+    }
 
     function majEtoiles() {
       barre.innerHTML = '';
       for (var i = 0; i < total; i++) {
         barre.appendChild(el('i', 'etoile' + (i < gagnees ? ' on' : '')));
       }
+      majNiveau();
     }
 
     function feter(suite) {
@@ -347,11 +428,22 @@
       setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); suite(); }, 1100);
     }
 
+    /* Le numéro de manche et le niveau de difficulté étaient le même nombre.
+       C'était commode et c'était faux : un enfant n'a pas besoin que ça monte
+       à chaque fois. Répéter au même niveau, avec un contenu neuf, est une
+       façon d'apprendre au moins aussi bonne — c'est même la seule qui vaille
+       pour les lettres et les prénoms.
+
+       Les deux sont donc séparés. « n » reste le numéro de manche : il fait
+       tourner le contenu, pour qu'on ne revoie pas deux fois le même dessin.
+       « api.niveau » porte la difficulté, et c'est lui qu'on peut figer. */
     function manche() {
       if (gagnees >= total) return fin();
       majEtoiles();
       zone.innerHTML = '';
       def.manche(zone, gagnees, {
+        niveau: fige === null ? gagnees : Math.min(fige, Math.max(0, total - 1)),
+        repete: fige !== null,
         consigne: function (texte) { consigne.textContent = texte; dire(texte); },
         reussi: function () { gagnees++; majEtoiles(); feter(manche); }
       }, valeur);
@@ -366,6 +458,9 @@
     }
     function choisir() {
       barre.innerHTML = '';
+      /* sur l'écran de choix il n'y a pas encore de manches : la pastille
+         n'aurait rien à dire, et un bouton vide est une promesse en l'air */
+      pastille.hidden = true;
       consigne.textContent = def.choixConsigne ? t(def.choixConsigne) : '';
       zone.innerHTML = '';
       def.choisir(zone, demarrer);
@@ -509,7 +604,7 @@
 
   function jeuCompter(zone, n, api) {
     var o = piocher(A_COMPTER, 1)[0];
-    var combien = Math.min(6, 2 + n);          // on monte doucement : 2, 3, 4, 5, 6
+    var combien = Math.min(6, 2 + api.niveau);   // on monte doucement : 2, 3, 4, 5, 6
     api.consigne(t('compterConsigne', t('objets')[o.t] || o.t));
 
     /* Livia montre du doigt, les objets s'étalent bien à plat pour être comptés */
@@ -1206,7 +1301,7 @@
     if (n === 0 || !lotPuzzle) lotPuzzle = melange(A_COLORIER);
     var choix = choisi || lotPuzzle[n % lotPuzzle.length];
     var trouve = trouverScene(choix.u, choix.s, -1);
-    var cols = n < 2 ? 2 : 3, rangs = n < 2 ? 2 : 2;   /* 4 morceaux, puis 6 */
+    var cols = api.niveau < 2 ? 2 : 3, rangs = 2;      /* 4 morceaux, puis 6 */
     api.consigne(t('puzConsigne'));
 
     var n2 = cols * rangs;
@@ -1279,7 +1374,7 @@
   }
 
   function jeuLabyrinthe(zone, n, api) {
-    var cols = 5 + Math.min(2, n), rangs = 7 + Math.min(2, n);
+    var cols = 5 + Math.min(2, api.niveau), rangs = 7 + Math.min(2, api.niveau);
     var cases = fabriquerLabyrinthe(cols, rangs);
     var depart = 0, arrivee = cols * rangs - 1;
     api.consigne(t('labyConsigne'));
@@ -1511,15 +1606,21 @@
   /* Ranger un lot du plus simple au plus long, puis n'en garder que quatre
      bien étalés : prendre les quatre premiers donnerait quatre manches de
      même difficulté, et la partie n'irait nulle part. */
-  function etaler(lot, n, manches) {
-    return lot[Math.round(n * (lot.length - 1) / Math.max(1, manches - 1)) % lot.length];
+  function etaler(lot, niveau, manches, tour) {
+    var i = Math.round(niveau * (lot.length - 1) / Math.max(1, manches - 1));
+    /* Quand le niveau est figé, cette fonction redonnerait quatre fois la même
+       figure : l'indice ne dépend que de la difficulté. Rester au même niveau
+       ne veut pas dire refaire exactement le même dessin — on tourne alors
+       parmi ses voisines immédiates, qui demandent le même effort. */
+    if (tour) i += (tour % 3) - 1;
+    return lot[((i % lot.length) + lot.length) % lot.length];
   }
 
   function jeuPoints(zone, n, api) {
     if (n === 0 || !lotPoints) {
       lotPoints = melange(FIGURES).sort(function (a, b) { return a.p.length - b.p.length; });
     }
-    var f = etaler(lotPoints, n, 4);
+    var f = etaler(lotPoints, api.niveau, 4, api.repete ? n : 0);
     var pts = f.p, N = pts.length;
     api.consigne(t('ptsConsigne', N));
 
@@ -1635,7 +1736,7 @@
     if (n === 0 || !lotGrille) {
       lotGrille = melange(MODELES).sort(function (a, b) { return a.g.length - b.g.length; });
     }
-    var m = etaler(lotGrille, n, 4);
+    var m = etaler(lotGrille, api.niveau, 4, api.repete ? n : 0);
     var g = lireGrille(m.g);
     api.consigne(t('grilConsigne'));
 
@@ -1718,6 +1819,118 @@
     });
   }
 
+  /* ============================================================
+     JEU 12 — LES BULLES
+     Des bulles montent sans fin ; on les éclate du doigt. Au premier
+     niveau elles sont toutes bonnes à prendre et il n'y a rien à
+     comprendre — juste le plaisir de faire « pop ». Ensuite une couleur
+     est annoncée, et il faut choisir : c'est là que le jeu apprend
+     quelque chose, sans jamais cesser d'être un jeu.
+
+     Aucune bulle ne s'échappe pour de bon : l'animation boucle, celle
+     qu'on a ratée revient par le bas. À quatre ans on ne perd pas.
+     ============================================================ */
+  var COULEURS_BULLES = [
+    { nom: 'bleu', c: '#3fa3c4' },
+    { nom: 'rouge', c: '#e0453c' },
+    { nom: 'jaune', c: '#f7c518' },
+    { nom: 'vert', c: '#4f8a3d' },
+    { nom: 'violet', c: '#8a79c4' }
+  ];
+
+  function bulleSVG(c) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<circle cx="50" cy="50" r="43" fill="' + c + '" fill-opacity=".5"' +
+      ' stroke="#3a2a22" stroke-width="4.5"/>' +
+      '<ellipse cx="35" cy="32" rx="14" ry="9" fill="#fff" fill-opacity=".8"' +
+      ' transform="rotate(-28 35 32)"/>' +
+      '<circle cx="63" cy="66" r="4.5" fill="#fff" fill-opacity=".45"/></svg>';
+  }
+
+  function jeuBulles(zone, n, api) {
+    /* Le niveau décide de trois choses : combien de bulles, à quelle vitesse,
+       et s'il faut trier par couleur ou tout éclater. */
+    var niv = api.niveau;
+    var trier = niv >= 1;
+    var combien = [5, 6, 7, 8][Math.min(3, niv)];
+    var vitesse = [8.5, 7.5, 6.5, 5.5][Math.min(3, niv)];
+
+    var palette = piocher(COULEURS_BULLES, trier ? Math.min(3, 1 + niv) : 1);
+    var bonne = palette[0];
+    api.consigne(trier ? t('bulConsigneCouleur', t('couleurs')[bonne.nom])
+      : t('bulConsigne', combien));
+
+    var ciel = el('div', 'bulles-ciel');
+    var restantes = 0;
+
+    for (var i = 0; i < combien; i++) {
+      /* on garantit d'abord assez de bonnes bulles, le reste est mélangé :
+         sans cela une manche pouvait n'en contenir aucune de la bonne couleur */
+      var col = (!trier || i < Math.max(3, Math.ceil(combien / 2)))
+        ? bonne : palette[entier(1, palette.length - 1)];
+      var bon = col.nom === bonne.nom;
+      if (bon) restantes++;
+
+      var b = el('button', 'bulle' + (bon ? ' bonne' : ''));
+      b.type = 'button';
+      b.innerHTML = bulleSVG(col.c);
+      b.setAttribute('aria-label', t('couleurs')[col.nom]);
+      var taille = entier(62, 92);
+      b.style.width = taille + 'px';
+      b.style.height = taille + 'px';
+
+      /* Tirer la position au hasard donnait des bulles entassées au milieu,
+         qui se chevauchaient et laissaient les bords vides. On découpe donc
+         la largeur en autant de colonnes que de bulles, une par colonne, avec
+         juste ce qu'il faut de décalage pour que ça n'ait pas l'air rangé.
+         Chaque bulle reste ainsi atteignable sans en couvrir une autre. */
+      var colonne = 100 / combien;
+      b.style.left = Math.max(1, Math.min(84,
+        i * colonne + colonne * (0.1 + Math.random() * 0.35))) + '%';
+
+      var duree = vitesse + Math.random() * 2;
+      b.style.animationDuration = duree.toFixed(2) + 's';
+      /* Un retard négatif démarre la bulle en plein vol. On l'échelonne sur
+         le cycle plutôt que de le tirer au sort : les bulles couvrent alors
+         toute la hauteur dès la première seconde, au lieu de monter en grappe. */
+      b.style.animationDelay =
+        '-' + (duree * (i / combien) + Math.random() * 0.6).toFixed(2) + 's';
+      ciel.appendChild(b);
+    }
+    zone.appendChild(ciel);
+    /* La hauteur à parcourir n'est connue qu'une fois le ciel posé et mesuré :
+       avant la mise en page, clientHeight vaut zéro et les bulles ne monteraient
+       nulle part. On la donne donc à la feuille de style après coup. */
+    requestAnimationFrame(function () {
+      ciel.style.setProperty('--ciel', ciel.clientHeight + 'px');
+    });
+
+    var fini = false;
+    ciel.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.bulle');
+      if (!b || fini || b.classList.contains('creve')) return;
+
+      if (!b.classList.contains('bonne')) {
+        /* une erreur ne punit pas : la bulle tremble et reste là */
+        b.classList.remove('tremble');
+        void b.offsetWidth;                /* relance l'animation du tremblement */
+        b.classList.add('tremble');
+        /* on retire la classe pour que l'ondulation reprenne : sans cela la
+           bulle resterait figée après son tremblement */
+        setTimeout(function () { b.classList.remove('tremble'); }, 420);
+        return;
+      }
+
+      b.classList.add('creve');
+      b.setAttribute('aria-hidden', 'true');
+      restantes--;
+      if (restantes <= 0) {
+        fini = true;
+        setTimeout(function () { api.reussi(); }, 650);
+      }
+    });
+  }
+
   var CATEGORIES = [
     { id: 'observer', nom: 'catObserver', emoji: '🔍' },
     { id: 'lettres', nom: 'catLettres', emoji: '🔤' },
@@ -1728,6 +1941,15 @@
 
   var JEUX = [
     {
+      id: 'bulles', nom: 'jBul', emoji: '🫧', cat: 'observer',
+      sous: 'jBulSous',
+      vignette: { t: 'livia', ds: .66, dy: 184 },
+      def: {
+        manches: 4, manche: jeuBulles, echelle: true, plein: true,
+        felicitation: 'jBulBravo'
+      }
+    },
+    {
       id: 'relier', nom: 'jRelier', emoji: '🔗', cat: 'observer',
       sous: 'jRelierSous',
       vignette: { t: 'peppa', ds: .66, dy: 184 },
@@ -1737,7 +1959,7 @@
       id: 'compter', nom: 'jCompter', emoji: '🔢', cat: 'nombres',
       sous: 'jCompterSous',
       vignette: { t: 'livia', ds: .66, dy: 184 },
-      def: { manches: 5, manche: jeuCompter, felicitation: 'jCompterBravo' }
+      def: { manches: 5, manche: jeuCompter, echelle: true, felicitation: 'jCompterBravo' }
     },
     {
       id: 'ecrire', nom: 'jEcrire', emoji: '✏️', cat: 'lettres',
@@ -1792,7 +2014,7 @@
       sous: 'jPuzSous',
       vignette: { t: 'pablo', ds: .62, dy: 186 },
       def: {
-        manches: function (v) { return v ? 1 : 4; },
+        manches: function (v) { return v ? 1 : 4; }, echelle: true,
         manche: jeuPuzzle, plein: true,
         choisir: choixDessin,
         choixConsigne: 'choixDessin',
@@ -1804,19 +2026,19 @@
       id: 'labyrinthe', nom: 'jLaby', emoji: '🌀', cat: 'reflechir',
       sous: 'jLabySous',
       vignette: { t: 'papa', ds: .42, dy: 176 },
-      def: { manches: 4, manche: jeuLabyrinthe, plein: true, felicitation: 'jLabyBravo' }
+      def: { manches: 4, manche: jeuLabyrinthe, echelle: true, plein: true, felicitation: 'jLabyBravo' }
     },
     {
       id: 'points', nom: 'jPts', emoji: '🔟', cat: 'nombres',
       sous: 'jPtsSous',
       vignette: { t: 'anna', ds: .62, dy: 184 },
-      def: { manches: 4, manche: jeuPoints, plein: true, felicitation: 'jPtsBravo' }
+      def: { manches: 4, manche: jeuPoints, echelle: true, plein: true, felicitation: 'jPtsBravo' }
     },
     {
       id: 'grille', nom: 'jGril', emoji: '🧱', cat: 'creer',
       sous: 'jGrilSous',
       vignette: { t: 'roxane', ds: .62, dy: 184 },
-      def: { manches: 4, manche: jeuGrille, plein: true, felicitation: 'jGrilBravo' }
+      def: { manches: 4, manche: jeuGrille, echelle: true, plein: true, felicitation: 'jGrilBravo' }
     },
     {
       id: 'symetrie', nom: 'jSym', emoji: '🦋', cat: 'reflechir',
@@ -1839,7 +2061,7 @@
       for (var i = 0; i < JEUX.length; i++) if (JEUX[i].id === id) return JEUX[i];
       return null;
     },
-    lancer: function (stage, jeu, onQuit) { jouer(stage, jeu.def, onQuit); },
+    lancer: function (stage, jeu, onQuit) { jouer(stage, jeu, onQuit); },
     voix: function (v) { if (v !== undefined) { voixActive = v; if (!v) taire(); } return voixActive; },
     taire: taire
   };
@@ -1848,4 +2070,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27b';
+(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-27c';

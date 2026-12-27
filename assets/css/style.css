@@ -573,7 +573,28 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 
 /* le plateau */
 .jeu-stage { margin-top: 10px; }
-.jeu-etoiles { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+/* Les étoiles restent centrées sur l'écran ; la pastille de niveau se pose à
+   leur droite sans les décaler, parce que c'est elle qui doit s'effacer, pas
+   la récompense. */
+.jeu-rang {
+  position: relative; display: flex; align-items: center;
+  justify-content: center; margin-bottom: 10px; min-height: 30px;
+}
+.jeu-etoiles { display: flex; gap: 8px; justify-content: center; }
+.jeu-niveau {
+  position: absolute; right: 0;
+  min-width: 30px; height: 30px; padding: 0 7px;
+  border: 2px solid var(--paper-3); border-radius: 15px;
+  background: transparent; color: var(--ink-soft);
+  font: 600 14px/1 'Fredoka', system-ui, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  opacity: .55; transition: opacity .2s, border-color .2s, background .2s;
+}
+.jeu-niveau.fige {
+  opacity: 1; border-color: var(--jaune);
+  background: var(--jaune); color: var(--ink);
+}
+.jeu-niveau[hidden] { display: none; }
 .jeu-etoiles .etoile {
   width: 22px; height: 22px; background: var(--paper-3);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
@@ -739,12 +760,67 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   display: flex; flex-direction: column;
   padding: calc(var(--safe-top) + 10px) 8px calc(var(--safe-bot) + 8px);
 }
-.jeu-plein .jeu-etoiles { flex: 0 0 auto; margin: 0 44px 6px 0; }
+.jeu-plein .jeu-rang { flex: 0 0 auto; margin: 0 44px 6px 0; }
+/* En plein écran, la croix de fermeture occupe le coin haut-droit et
+   recouvrait la pastille de niveau : elle passe donc à gauche. Un bouton
+   qu'un autre bouton avale n'existe pas. */
+.jeu-plein .jeu-niveau { right: auto; left: 0; }
+.jeu-plein .jeu-etoiles { flex: 0 0 auto; }
 .jeu-plein .jeu-consigne { flex: 0 0 auto; margin: 0 0 6px; font-size: 16px; }
 .jeu-plein .jeu-zone { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .jeu-plein .diff { flex: 1 1 auto; min-height: 0; margin: 0; grid-template-rows: 1fr 1fr; }
 .jeu-plein .diff-vue { aspect-ratio: auto; height: 100%; min-height: 0; }
 .jeu-plein .diff-score { flex: 0 0 auto; margin: 6px 0 0; }
+/* ---------------- les bulles ----------------
+   Elles montent sans fin : l'animation boucle, donc une bulle ratée
+   redescend par le bas au lieu de disparaître. À quatre ans on ne perd pas. */
+.bulles-ciel {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  overflow: hidden; touch-action: manipulation;
+}
+.bulle {
+  position: absolute; bottom: 0; padding: 0; border: 0; background: none;
+  cursor: pointer; line-height: 0;
+  animation-name: bulle-monte;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.bulle svg { width: 100%; height: 100%; display: block; }
+@keyframes bulle-monte {
+  from { transform: translateY(14%); }
+  to   { transform: translateY(calc(-1 * var(--ciel, 100vh) - 100%)); }
+}
+
+/* l'ondulation est portée par le dessin, pas par le bouton : les deux
+   animations se superposent sans se gêner */
+.bulle svg { animation: bulle-ondule 3.4s ease-in-out infinite; }
+@keyframes bulle-ondule {
+  0%, 100% { transform: translateX(-9px); }
+  50%      { transform: translateX(9px); }
+}
+
+.bulle.creve { animation-play-state: paused; pointer-events: none; }
+.bulle.creve svg { animation: bulle-pop .38s ease-out forwards; }
+@keyframes bulle-pop {
+  0%   { transform: scale(1); opacity: 1; }
+  45%  { transform: scale(1.35); opacity: .75; }
+  100% { transform: scale(.25); opacity: 0; }
+}
+
+/* une erreur ne punit pas : la bulle tremble et reste en place */
+.bulle.tremble svg { animation: bulle-tremble .4s ease-in-out; }
+@keyframes bulle-tremble {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25%      { transform: translateX(-7px) rotate(-7deg); }
+  75%      { transform: translateX(7px) rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulle, .bulle svg { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; }
+  .bulle { position: static; display: inline-block; margin: 6px; }
+  .bulles-ciel { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; }
+}
+
 .jeu-fermer {
   position: absolute; top: calc(var(--safe-top) + 8px); right: 10px; z-index: 3;
   width: 38px; height: 38px; border-radius: 50%;
