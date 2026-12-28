@@ -1,11 +1,19 @@
 /* ============================================================
    Les histoires de Livia — feuille de style (mobile d'abord)
-   Direction artistique : le magazine de lecture jeunesse.
-   Papier crème, bandeau rouge, titres ronds, texte au plomb.
+
+   Direction artistique : « Conte de Fées Moderne & Tactile ».
+   Un livre d'éveil, pas un magazine : papier crème, cartes très
+   arrondies, bordures pastel, étoiles dorées, boutons épais qui
+   s'enfoncent sous le doigt. Jamais de noir pur — la prune.
    ============================================================ */
 
-/* Fredoka — SIL Open Font License 1.1 (assets/fonts/OFL-Fredoka.txt).
-   Les titres, les bulles, le lettrage. */
+/* Les polices sont EMBARQUÉES, jamais importées depuis Google.
+   L'app doit s'ouvrir au lit, en voiture, en avion : un @import
+   vers fonts.googleapis.com casserait l'affichage hors ligne, et
+   enverrait une requête chez Google depuis l'appareil de l'enfant
+   à chaque démarrage à froid. */
+
+/* Fredoka — SIL OFL 1.1 (assets/fonts/OFL-Fredoka.txt). Les titres. */
 @font-face {
   font-family: 'Fredoka';
   font-style: normal;
@@ -26,43 +34,123 @@
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
     U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Literata — SIL Open Font License 1.1 (assets/fonts/OFL-Literata.txt).
-   Le texte des histoires : un vrai caractère de lecture. */
+
+/* Nunito — SIL OFL 1.1 (assets/fonts/OFL-Nunito.txt). Le corps et les
+   histoires : ronde, chaleureuse, lisible en petit. */
 @font-face {
-  font-family: 'Literata';
+  font-family: 'Nunito';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: swap;
-  src: url('../fonts/literata-latin.woff2') format('woff2');
+  src: url('../fonts/nunito-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
     U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/nunito-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
+/* Andika — SIL OFL 1.1 (assets/fonts/OFL-Andika.txt). UNIQUEMENT le
+   module de tracé : c'est un caractère conçu pour l'alphabétisation,
+   dont le a et le g ont la forme qu'on apprend à l'école. */
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/andika-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/andika-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   LES JETONS — tout le style de l'app passe par ici.
+   Changer une valeur ici restyle l'application entière : c'est le
+   point de passage unique, et il n'y en a qu'un.
+   ============================================================ */
 :root {
-  /* l'encre et le papier */
-  --ink: #3a2a22;
-  --ink-soft: #6d5847;
-  --paper: #f6ecd9;
-  --paper-2: #efe2c9;
-  --paper-3: #e6d5b6;
-  --page: #fffaf0;
+  /* --- la palette --- */
+  --rose: #ff6b9e;          /* Rose Enchanté — la couleur primaire */
+  --rose-clair: #ffd6e5;
+  --rose-fonce: #e04a7f;
+  --or: #ffc83d;            /* Or Étoilé — les récompenses, les étoiles */
+  --or-clair: #ffeab8;
+  --or-fonce: #e0a516;
+  --lavande: #9b7ede;       /* Lavande Rêve — l'accent */
+  --lavande-clair: #e2d8f7;
+  --lavande-fonce: #7d5cc6;
 
-  /* les couleurs du kiosque */
-  --rouge: #d8342b;
-  --rouge-fonce: #b1231d;
-  --jaune: #f7c518;
-  --bleu: #2f7fb5;
+  /* Le rose du brief est une couleur de REMPLISSAGE : sur le crème il ne
+     donne que 2,6:1, illisible. Pour du texte rose sur fond clair, on
+     descend d'un cran — 5,1:1, lisible par un parent fatigué à 20h30. */
+  --rose-texte: #c62e63;
 
-  --radius: 14px;
+  /* jamais de noir pur : la prune */
+  --ink: #3a2e4c;
+  --ink-soft: #7a6b90;
+
+  /* le papier du livre d'éveil */
+  --page: #fff9f2;
+  --paper: #fff4e9;
+  --paper-2: #ffe9dc;
+  --paper-3: #f6dcc9;
+
+  /* le ciel de nuit du Bubble Pop */
+  --nuit-1: #1f294d;
+  --nuit-2: #2c3a6b;
+
+  /* --- les polices --- */
+  --f-titre: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --f-corps: 'Nunito', system-ui, -apple-system, sans-serif;
+  --f-trace: 'Andika', 'Nunito', system-ui, sans-serif;
+
+  /* --- les formes --- */
+  --r-card: 28px;           /* la carte de conte, très arrondie */
+  --r-btn: 20px;
+  --r-pill: 999px;
+  --radius: var(--r-btn);   /* ancien nom, encore utilisé par endroits */
+
+  /* --- le toucher ---
+     Un doigt de quatre ans n'est pas un curseur. Rien de cliquable
+     en dessous de 56 px, et 72 px dans les jeux. */
+  --tap: 56px;
+  --tap-jeu: 72px;
+
+  /* --- l'épaisseur 3D, toujours colorée, jamais grise --- */
+  --ombre-rose: 0 4px 0 var(--rose-fonce), 0 10px 20px rgba(224, 74, 127, .22);
+  --ombre-or: 0 4px 0 var(--or-fonce), 0 10px 20px rgba(224, 165, 22, .22);
+  --ombre-lavande: 0 4px 0 var(--lavande-fonce), 0 10px 20px rgba(125, 92, 198, .22);
+  --ombre-carte: 0 6px 18px rgba(58, 46, 76, .10), 0 2px 5px rgba(58, 46, 76, .06);
+
+  /* --- le mouvement --- */
+  --t-doux: .18s cubic-bezier(.34, 1.56, .64, 1);
+
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
 
-  /* grain de papier, appliqué en surimpression */
-  --grain: url('../img/grain.png');
-
-  --tc1: var(--rouge);
-  --tc2: var(--jaune);
+  /* anciens noms conservés : le reste de la feuille s'en sert encore,
+     ils pointent désormais vers la nouvelle palette */
+  --rouge: var(--rose);
+  --rouge-fonce: var(--rose-fonce);
+  --jaune: var(--or);
+  --bleu: var(--lavande);
+  --tc1: var(--rose);
+  --tc2: var(--or);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -74,7 +162,7 @@ html, body { height: 100%; }
 
 body {
   margin: 0;
-  font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  font-family: var(--f-corps);
   color: var(--ink);
   background: var(--paper);
   min-height: 100%;
@@ -82,28 +170,140 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* le grain du papier, sur toute la page */
-.grain-layer {
-  position: fixed; inset: 0; pointer-events: none; z-index: 40;
-  background-image: var(--grain);
-  background-size: 96px 96px;
-  opacity: .32;
-  mix-blend-mode: multiply;
+/* Le grain de papier du magazine a disparu avec lui : c'était un PNG
+   gris opaque, il salissait le crème. À sa place, une lueur très douce
+   qui fait respirer le fond sans rien assombrir. */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(60% 40% at 12% 0%, rgba(255, 200, 61, .13), transparent 70%),
+    radial-gradient(55% 45% at 92% 8%, rgba(155, 126, 222, .11), transparent 72%);
+}
+
+/* les titres portent Fredoka, le reste lit en Nunito */
+h1, h2, h3, h4, .logo-txt, .mainnav button, .cover-nav button { font-family: var(--f-titre); }
+
+/* ============================================================
+   LES TROIS CLASSES DE LA CHARTE
+   Pas de Tailwind dans ce projet — aucune dépendance, aucune étape
+   de build — donc rounded-3xl, border-b-4 et active:translate-y-1
+   sont écrits ici à la main, une fois.
+   ============================================================ */
+
+/* .btn-magic — le bouton « squishy ».
+   L'épaisseur est une bordure basse colorée, pas une ombre grise :
+   au doigt, le bouton descend de 4 px et son épaisseur disparaît,
+   exactement comme une vraie touche qu'on enfonce. */
+.btn-magic {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap); min-width: var(--tap);
+  padding: 12px 24px;
+  font-family: var(--f-titre); font-size: 17px; font-weight: 600;
+  /* du blanc sur ce rose ne fait que 2,68:1 : c'est la prune qui lit */
+  color: var(--ink); background: var(--rose);
+  border: 0; border-radius: var(--r-btn);
+  box-shadow: var(--ombre-rose);
+  cursor: pointer;
+  transition: transform var(--t-doux), box-shadow var(--t-doux), filter .15s;
+}
+.btn-magic:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--rose-fonce), 0 4px 10px rgba(224, 74, 127, .18);
+}
+.btn-magic:focus-visible { outline: 3px solid var(--lavande); outline-offset: 3px; }
+.btn-magic.or { background: var(--or); color: var(--ink); box-shadow: var(--ombre-or); }
+.btn-magic.or:active { box-shadow: 0 0 0 var(--or-fonce), 0 4px 10px rgba(224, 165, 22, .18); }
+/* la lavande claire ne porte aucun texte lisible : le bouton prend le ton soutenu */
+.btn-magic.lavande { background: var(--lavande-fonce); color: #fff; box-shadow: var(--ombre-lavande); }
+.btn-magic.lavande:active { box-shadow: 0 0 0 var(--lavande-fonce), 0 4px 10px rgba(125, 92, 198, .18); }
+.btn-magic.doux {
+  background: var(--page); color: var(--ink);
+  box-shadow: 0 4px 0 var(--paper-3), 0 10px 18px rgba(58, 46, 76, .10);
+}
+.btn-magic.doux:active { box-shadow: 0 0 0 var(--paper-3); }
+
+/* .card-storybook — la carte de conte : crème, très arrondie,
+   bordure pastel, ombre diffuse et jamais de trait noir. */
+.card-storybook {
+  position: relative;
+  background: var(--page);
+  border: 2px solid var(--rose-clair);
+  border-radius: var(--r-card);
+  box-shadow: var(--ombre-carte);
+  overflow: hidden;
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
+}
+.card-storybook:active {
+  transform: translateY(3px) scale(.985);
+  box-shadow: 0 3px 10px rgba(58, 46, 76, .10);
+}
+
+/* .bubble-glossy — la bulle bonbon : dégradé radial décentré,
+   reflet spéculaire blanc en haut à gauche, halo coloré autour. */
+.bubble-glossy {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%,
+    rgba(255, 255, 255, .95) 0%,
+    rgba(255, 255, 255, .45) 9%,
+    var(--bulle-c, #ff6b9e) 42%,
+    var(--bulle-f, #c23a66) 100%);
+  box-shadow:
+    inset -6px -8px 16px rgba(0, 0, 0, .22),
+    inset 5px 6px 14px rgba(255, 255, 255, .45),
+    0 0 26px var(--bulle-halo, rgba(255, 107, 158, .55));
+}
+.bubble-glossy::after {
+  content: ''; position: absolute; left: 20%; top: 14%;
+  width: 26%; height: 20%;
+  background: #fff; border-radius: 50%;
+  filter: blur(1px); opacity: .9;
+}
+
+/* .halo-etoile — les petites étoiles dorées du décor */
+.halo-etoile {
+  position: absolute; pointer-events: none;
+  color: var(--or);
+  animation: pulse-halo 3.2s ease-in-out infinite;
+}
+
+/* ---------------- le mouvement ---------------- */
+@keyframes rebond-doux {
+  0%   { transform: scale(.86); opacity: 0; }
+  55%  { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes flotte {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-7px) rotate(1deg); }
+}
+@keyframes pulse-halo {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50%      { transform: scale(1.22); opacity: 1; }
+}
+@keyframes etoiles-confettis {
+  0%   { transform: translate(0, 0) scale(.3) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx, 0), var(--dy, -90px)) scale(1.1) rotate(220deg); opacity: 0; }
+}
+
+/* Rien ne bouge pour qui a demandé que rien ne bouge. */
+@media (prefers-reduced-motion: reduce) {
+  .halo-etoile, .btn-magic, .card-storybook { animation: none !important; transition: none !important; }
 }
 
 main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 
-/* ---------------- le bandeau du magazine ---------------- */
+/* ---------------- le bandeau du livre ---------------- */
 .topbar {
   display: flex; align-items: center; gap: 10px;
-  padding: calc(var(--safe-top) + 12px) 14px 12px;
-  background: var(--rouge);
-  border-bottom: 3px solid var(--ink);
-  box-shadow: 0 3px 0 rgba(58, 42, 34, .12);
+  padding: calc(var(--safe-top) + 10px) 14px 10px;
+  background: var(--page);
+  border-bottom: 2px solid var(--rose-clair);
+  box-shadow: 0 4px 14px rgba(58, 46, 76, .06);
 }
 /* le logo : partout, il ramène à l'accueil */
 .logo {
   flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0;
+  min-height: var(--tap);
   background: none; border: 0; padding: 0; cursor: pointer;
   font-family: inherit; color: inherit; text-align: left;
   transition: transform .12s;
@@ -113,11 +313,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   display: flex; flex-direction: column; line-height: .92; min-width: 0;
 }
 .logo-txt b {
-  font-size: 21px; font-weight: 700; color: #fff6e4; letter-spacing: .5px;
+  font-size: 20px; font-weight: 600; color: var(--ink); letter-spacing: .2px;
 }
 .logo-txt i {
-  font-style: normal; font-size: 15px; font-weight: 600; letter-spacing: 2.6px;
-  color: var(--jaune);
+  font-style: normal; font-size: 19px; font-weight: 700; letter-spacing: .2px;
+  color: var(--rose-texte);
 }
 
 /* ---------------- le menu principal ---------------- */
@@ -127,27 +327,28 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   padding: 12px 14px 2px;
 }
 .mainnav button {
-  flex: 0 1 auto; font-family: inherit; cursor: pointer;
-  font-size: 16px; font-weight: 600; padding: 9px 22px;
-  border: 3px solid var(--ink); border-radius: 999px;
+  flex: 0 1 auto; font-family: var(--f-titre); cursor: pointer;
+  min-height: var(--tap); font-size: 17px; font-weight: 600; padding: 12px 26px;
+  border: 0; border-radius: var(--r-pill);
   background: var(--page); color: var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-  transition: transform .12s, box-shadow .12s, background .15s;
+  box-shadow: 0 4px 0 var(--paper-3), 0 8px 16px rgba(58, 46, 76, .08);
+  transition: transform var(--t-doux), box-shadow var(--t-doux), background .15s;
 }
 .mainnav button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .mainnav button.is-active { background: var(--jaune); }
 
 /* le compte du soir : combien d'histoires il reste à lire */
 .soir-badge {
-  flex: 0 0 auto; height: 40px; padding: 0 13px; border-radius: 999px;
-  border: 2.5px solid var(--ink); background: var(--jaune); color: var(--ink);
-  font-family: inherit; font-size: 15px; cursor: pointer;
-  display: flex; align-items: center; gap: 5px;
-  box-shadow: 0 2px 0 var(--ink); margin-right: 8px;
+  flex: 0 0 auto; height: var(--tap); padding: 0 16px; border-radius: var(--r-pill);
+  border: 0; background: var(--or); color: var(--ink);
+  font-family: var(--f-titre); font-size: 16px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: var(--ombre-or); margin-right: 8px;
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
 .soir-badge b { font-size: 19px; font-weight: 700; }
 .soir-badge.fini { background: var(--page); color: var(--ink-soft); }
-.soir-badge:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.soir-badge:active { transform: translateY(4px); box-shadow: 0 0 0 var(--or-fonce); }
 
 .soir {
   display: flex; align-items: center; justify-content: center;
@@ -155,14 +356,15 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .soir-titre { font-size: 14.5px; color: var(--ink-soft); }
 .soir-titre b { color: var(--ink); font-size: 17px; }
-.soir-choix { display: flex; gap: 6px; }
+.soir-choix { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .soir-choix button {
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 2.5px solid var(--ink); background: var(--page); color: var(--ink);
-  font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
-  box-shadow: 0 2px 0 var(--ink);
+  width: var(--tap); height: var(--tap); border-radius: 50%;
+  border: 2px solid var(--lavande-clair); background: var(--page); color: var(--ink);
+  font-family: var(--f-titre); font-size: 17px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 3px 0 var(--lavande-clair);
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
-.soir-choix button:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.soir-choix button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--lavande-clair); }
 .soir-regle { display: flex; align-items: center; gap: 10px; }
 .soir-pm {
   width: 34px; height: 34px; border-radius: 50%;
@@ -179,15 +381,15 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 
 .icon-btn {
-  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
-  border: 2.5px solid var(--ink);
-  background: #fff6e4; color: var(--ink);
-  font-size: 19px; line-height: 1; cursor: pointer;
-  display: grid; place-items: center; font-family: inherit;
-  box-shadow: 0 2px 0 var(--ink);
-  transition: transform .12s, box-shadow .12s;
+  flex: 0 0 auto; width: var(--tap); height: var(--tap); border-radius: 50%;
+  border: 2px solid var(--rose-clair);
+  background: var(--page); color: var(--ink);
+  font-size: 21px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center; font-family: var(--f-corps);
+  box-shadow: 0 4px 0 var(--paper-3), 0 6px 14px rgba(58, 46, 76, .08);
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
-.icon-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.icon-btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--paper-3); }
 #btnBack { font-size: 28px; padding-bottom: 4px; }
 
 /* ---------------- les rubriques ---------------- */
@@ -198,34 +400,40 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .tabs::before, .tabs::after { content: ''; flex: 0 0 2px; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  flex: 0 0 auto; border: 2.5px solid var(--ink);
+  flex: 0 0 auto; border: 2px solid var(--rose-clair);
   background: var(--page); color: var(--ink);
-  border-radius: 999px; padding: 7px 15px; font-size: 14.5px; font-weight: 500;
-  font-family: inherit; cursor: pointer; white-space: nowrap;
-  box-shadow: 0 2px 0 var(--ink);
-  transition: transform .12s, box-shadow .12s, background .12s;
+  border-radius: var(--r-pill); padding: 11px 18px; min-height: var(--tap);
+  font-size: 15px; font-weight: 600;
+  font-family: var(--f-corps); cursor: pointer; white-space: nowrap;
+  box-shadow: 0 4px 0 var(--paper-3), 0 6px 14px rgba(58, 46, 76, .07);
+  transition: transform var(--t-doux), box-shadow var(--t-doux), background .15s;
 }
-.tab:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
-.tab.is-active { background: var(--tc2, var(--jaune)); font-weight: 600; }
+.tab:active { transform: translateY(4px); box-shadow: 0 0 0 var(--paper-3); }
+.tab.is-active {
+  background: var(--or-clair); border-color: var(--or);
+  box-shadow: 0 4px 0 var(--or), 0 6px 14px rgba(224, 165, 22, .2);
+}
 
 /* un onglet, c'est d'abord un visage */
 .tab-img {
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 6px 8px 5px; border-radius: 18px; width: 76px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 6px 8px 7px; border-radius: var(--r-btn); width: 78px;
+  min-height: var(--tap); box-shadow: none; border: 0; background: none;
 }
 .tab-rond {
-  width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+  width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
   background: var(--tab-c, var(--paper-2));
-  border: 2.5px solid var(--ink);
+  border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 4px 12px rgba(58, 46, 76, .14);
   display: grid; place-items: center;
 }
 .tab-rond svg { display: block; width: 100%; height: 100%; }
-.tab-tous { font-size: 24px; color: var(--ink); background: var(--jaune); }
+.tab-tous { font-size: 26px; color: var(--ink); background: var(--or); }
 .tab-mot {
   font-size: 10.5px; font-weight: 600; line-height: 1.1; text-align: center;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.tab-img.is-active .tab-rond { box-shadow: 0 0 0 3px var(--jaune); }
+.tab-img.is-active .tab-rond { box-shadow: 0 0 0 4px var(--or), 0 6px 14px rgba(224, 165, 22, .3); }
 
 /* ---------------- LA UNE ---------------- */
 .cover {
@@ -241,77 +449,102 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   overflow: hidden;
 }
 
+/* le haut de la couverture : crème, comme la page de titre d'un livre */
 .cover-head {
-  flex: 0 0 auto; background: var(--rouge); color: #fff6e4;
-  padding: calc(var(--safe-top) + 12px) 16px 14px;
-  border-bottom: 4px solid var(--ink);
+  flex: 0 0 auto; position: relative; z-index: 2;
+  background: var(--page); color: var(--ink);
+  padding: calc(var(--safe-top) + 16px) 16px 16px;
   text-align: center;
 }
 .cover-logo {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-bottom: 8px; color: #fff6e4;
-  font-size: 13px; font-weight: 600; letter-spacing: 2.4px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  margin-bottom: 9px; padding: 5px 14px;
+  color: var(--lavande-fonce); background: var(--lavande-clair);
+  border-radius: var(--r-pill);
+  font-family: var(--f-titre);
+  font-size: 11.5px; font-weight: 600; letter-spacing: 1.8px;
 }
 .cover-head h1 {
-  margin: 0; font-size: clamp(30px, 8.5vw, 44px); font-weight: 700;
-  line-height: .98; letter-spacing: -.5px; text-wrap: balance;
+  margin: 0; font-size: clamp(31px, 8.6vw, 46px); font-weight: 600;
+  line-height: 1.02; letter-spacing: -.4px; text-wrap: balance;
 }
 .cover-head h1 b {
-  color: var(--jaune); font-weight: 700;
-  -webkit-text-stroke: 1.5px var(--ink);
-  paint-order: stroke fill;
+  color: var(--rose-texte); font-weight: 700;
 }
 .cover-meta {
-  margin-top: 5px; font-size: 12.5px; letter-spacing: 1.6px;
-  text-transform: uppercase; color: #ffd9c9;
+  margin-top: 7px; font-size: 12.5px; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--ink-soft);
 }
 
 /* le dessin remplit tout l'espace disponible ; la composition change de
    forme selon l'écran (voir COUVERTURE.large et COUVERTURE.haut) */
 .cover-art {
   flex: 1 1 auto; min-height: 0;
-  position: relative; border-bottom: 4px solid var(--ink);
+  position: relative; margin: 0 12px;
+  border: 2px solid var(--rose-clair); border-radius: var(--r-card);
+  box-shadow: var(--ombre-carte);
+  overflow: hidden;
 }
 .cover-art svg { display: block; width: 100%; height: 100%; }
-.cover-art::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image: var(--grain); background-size: 96px 96px;
-  opacity: .3; mix-blend-mode: multiply;
-}
 
 /* la pastille du kiosque */
 .cover-sticker {
   position: absolute; top: 5%; left: 16px; z-index: 3;
-  width: 84px; height: 84px; border-radius: 50%;
-  background: var(--jaune); border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 rgba(58, 42, 34, .35);
+  width: 88px; height: 88px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--or-clair), var(--or) 62%);
+  border: 0;
+  box-shadow: 0 6px 18px rgba(224, 165, 22, .45), inset -4px -5px 12px rgba(224, 165, 22, .4);
   display: grid; place-content: center; text-align: center;
-  transform: rotate(-11deg); line-height: 1.05;
+  color: var(--ink); font-family: var(--f-titre);
+  transform: rotate(-9deg); line-height: 1.05;
+  animation: flotte 5s ease-in-out infinite;
 }
-.cover-sticker b { display: block; font-size: 27px; font-weight: 700; }
+.cover-sticker b { display: block; font-size: 28px; font-weight: 700; }
 .cover-sticker span { font-size: 10.5px; font-weight: 500; }
 
 .cover-foot {
   flex: 0 0 auto; text-align: center;
   padding: 14px 16px calc(var(--safe-bot) + 16px);
 }
+/* Six pastilles de 56 px ne tiennent pas sur 390 px avec 16 px de marge :
+   le « 6 » tombait seul à la ligne. On rend les marges au rang plutôt que
+   de rapetisser les cibles — un doigt de quatre ans passe avant la marge. */
+@media (max-width: 420px) {
+  .cover-foot { padding-left: 9px; padding-right: 9px; }
+  .soir-choix { gap: 6px; }
+}
+/* Sous 385 px les six ne tiennent plus sur un rang, et un « 6 » seul en
+   bas de ligne est laid. Plutôt que de rapetisser la cible, on range en
+   deux rangs de trois : c'est régulier, et le doigt garde ses 56 px. */
+@media (max-width: 385px) {
+  .soir-choix {
+    display: grid; grid-template-columns: repeat(3, var(--tap));
+    justify-content: center;
+  }
+}
 /* le menu de rubriques, dans le bandeau : les deux seules portes d'entrée */
 .cover-nav {
   display: flex; gap: 10px; justify-content: center; margin-top: 12px;
 }
 .cover-nav button {
-  font-family: inherit; cursor: pointer;
-  font-size: 16px; font-weight: 600; padding: 9px 22px;
-  border: 3px solid var(--ink); border-radius: 999px;
-  background: var(--page); color: var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
-  transition: transform .12s, box-shadow .12s, background .15s;
+  font-family: var(--f-titre); cursor: pointer;
+  min-height: var(--tap); font-size: 17px; font-weight: 600; padding: 13px 28px;
+  border: 0; border-radius: var(--r-pill);
+  color: var(--ink); background: var(--rose);
+  box-shadow: var(--ombre-rose);
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
-.cover-nav button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.cover-nav button:nth-child(2) {
+  background: var(--lavande-fonce); color: #fff; box-shadow: var(--ombre-lavande);
+}
+.cover-nav button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--rose-fonce); }
+.cover-nav button:nth-child(2):active { box-shadow: 0 0 0 var(--lavande-fonce); }
 .cover-random {
-  font-family: inherit; cursor: pointer;
+  font-family: var(--f-corps); cursor: pointer;
+  min-height: var(--tap); padding: 10px 18px;
   background: none; border: 0; color: var(--ink-soft);
-  font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px;
+  font-size: 14.5px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 4px;
 }
 
 /* sur un écran large, le bandeau et le pied se resserrent : chaque pixel
@@ -338,8 +571,9 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .filtres { margin: 0 0 14px; }
 .filtres-bouton {
   display: flex; align-items: center; gap: 6px;
-  font-family: inherit; cursor: pointer; background: none; border: 0; padding: 2px;
-  font-size: 12px; font-weight: 600; letter-spacing: 1.4px;
+  font-family: var(--f-corps); cursor: pointer; background: none; border: 0;
+  min-height: var(--tap); padding: 2px 4px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
   text-transform: uppercase; color: var(--ink-soft); opacity: .75;
 }
 .filtres-bouton i {
@@ -374,37 +608,57 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px;
 }
 
-.uni-grid { display: grid; gap: 18px; }
+.uni-grid { display: grid; gap: 20px; }
 
-/* chaque univers : une couverture de magazine */
+/* Chaque univers est un petit livre posé sur l'étagère. L'illustration
+   d'abord, le titre dessous : à quatre ans on choisit par l'image, et
+   le texte ne sert qu'à l'adulte qui accompagne. */
 .uni-card {
   position: relative; display: block; width: 100%; padding: 0;
-  border: 3px solid var(--ink); border-radius: 4px; overflow: hidden; cursor: pointer;
-  background: var(--page); text-align: left; font-family: inherit; color: var(--ink);
-  box-shadow: 5px 6px 0 rgba(58, 42, 34, .22);
-  transition: transform .14s, box-shadow .14s;
+  border: 2px solid var(--rose-clair); border-radius: var(--r-card);
+  overflow: hidden; cursor: pointer;
+  background: var(--page); text-align: left;
+  font-family: var(--f-corps); color: var(--ink);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
-.uni-card:active { transform: translate(2px, 3px); box-shadow: 2px 3px 0 rgba(58, 42, 34, .22); }
-.uni-card .band {
-  background: var(--rouge); color: #fff6e4;
-  padding: 7px 12px; display: flex; align-items: baseline; gap: 8px;
-  border-bottom: 3px solid var(--ink);
+.uni-card:active {
+  transform: translateY(3px) scale(.985);
+  box-shadow: 0 3px 10px rgba(58, 46, 76, .10);
 }
-.uni-card .band h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .3px; }
-.uni-card .band .num {
-  margin-left: auto; font-size: 12px; color: var(--jaune); white-space: nowrap;
+.uni-card:focus-visible { outline: 3px solid var(--lavande); outline-offset: 3px; }
+
+/* l'image passe en haut, dans le coin arrondi */
+.uni-card .thumb {
+  display: block; aspect-ratio: 16 / 10; position: relative;
+  background: var(--paper);
 }
-.uni-card .thumb { display: block; aspect-ratio: 16 / 10; position: relative; }
 .uni-card .thumb svg { display: block; width: 100%; height: 100%; }
+
+/* le bandeau descend sous l'image et devient le titre du livre */
+.uni-card .band {
+  background: transparent; color: var(--ink);
+  padding: 13px 16px 2px; display: flex; align-items: baseline; gap: 8px;
+  border: 0;
+}
+.uni-card .band h3 {
+  margin: 0; font-family: var(--f-titre);
+  font-size: 21px; font-weight: 600; letter-spacing: 0;
+}
+.uni-card .band .num {
+  margin-left: auto; font-size: 12.5px; font-weight: 700;
+  color: var(--rose-texte); white-space: nowrap;
+}
 .uni-card .cap {
-  padding: 9px 12px 11px; display: flex; align-items: center; gap: 10px;
-  border-top: 3px solid var(--ink); background: var(--page);
+  padding: 4px 16px 15px; display: flex; align-items: center; gap: 10px;
+  border: 0; background: transparent;
 }
 .uni-card .cap p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
 .uni-card .pill {
   margin-left: auto; flex: 0 0 auto;
-  background: var(--jaune); border: 2px solid var(--ink); border-radius: 999px;
-  padding: 3px 10px; font-size: 12px; font-weight: 500; white-space: nowrap;
+  background: var(--or-clair); border: 0; border-radius: var(--r-pill);
+  color: var(--ink); padding: 5px 12px;
+  font-size: 12px; font-weight: 700; white-space: nowrap;
 }
 .foot-note { margin: 26px 2px 0; font-size: 12.5px; color: var(--ink-soft); opacity: .75; }
 
@@ -465,8 +719,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .cf-art::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background-image: var(--grain); background-size: 96px 96px;
-  opacity: .3; mix-blend-mode: multiply;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(255, 200, 61, .10), transparent 70%);
 }
 .cf-item .cf-shade {
   position: absolute; inset: 0; pointer-events: none;
@@ -595,7 +848,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   min-width: 30px; height: 30px; padding: 0 7px;
   border: 2px solid var(--paper-3); border-radius: 15px;
   background: transparent; color: var(--ink-soft);
-  font: 600 14px/1 'Fredoka', system-ui, sans-serif;
+  font: 600 14px/1 var(--f-titre);
   display: flex; align-items: center; justify-content: center;
   opacity: .55; transition: opacity .2s, border-color .2s, background .2s;
 }
@@ -774,11 +1027,10 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   padding: calc(var(--safe-top) + 10px) 8px calc(var(--safe-bot) + 8px);
 }
 /* Le voile reste sous la croix de fermeture (z-index 3) et laisse passer le
-   doigt : un grain de papier n'intercepte rien. */
+   doigt : une lueur n'intercepte rien. */
 .jeu-plein::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background-image: var(--grain); background-size: 96px 96px;
-  opacity: .3; mix-blend-mode: multiply;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(255, 200, 61, .10), transparent 70%);
 }
 .jeu-plein .jeu-rang { flex: 0 0 auto; margin: 0 44px 6px 0; }
 /* En plein écran, la croix de fermeture occupe le coin haut-droit et
@@ -1005,7 +1257,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .jeu-fin { text-align: center; padding: 20px 10px; }
 .fin-etoiles { font-size: 46px; letter-spacing: 4px; }
 .jeu-fin h3 { margin: 8px 0 4px; font-size: 28px; color: var(--rouge); }
-.jeu-fin p { margin: 0 0 18px; color: var(--ink-soft); font-family: 'Literata', Georgia, serif; }
+.jeu-fin p { margin: 0 0 18px; color: var(--ink-soft); font-family: var(--f-corps); }
 .jeu-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .jeu-actions button {
   font-family: inherit; cursor: pointer; border-radius: 999px; font-size: 15px;
@@ -1027,8 +1279,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .reader::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background-image: var(--grain); background-size: 96px 96px;
-  opacity: .3; mix-blend-mode: multiply;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(255, 200, 61, .10), transparent 70%);
 }
 
 .reader-top {
@@ -1086,12 +1337,12 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .ptext {
   margin: 0; padding: 0 4px;
   color: var(--ink); font-size: 18.5px; line-height: 1.62;
-  font-family: 'Literata', Georgia, 'Times New Roman', serif;
+  font-family: var(--f-corps);
   font-weight: 400; text-wrap: pretty;
 }
 .ptext::first-letter {
   float: left; font-size: 3.1em; line-height: .82; padding: 4px 8px 0 0;
-  color: var(--rouge); font-family: 'Fredoka', sans-serif; font-weight: 700;
+  color: var(--rouge); font-family: var(--f-titre); font-weight: 700;
 }
 .pnum {
   align-self: center; font-size: 12px; color: var(--ink-soft); opacity: .7;
@@ -1126,7 +1377,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .page-end p {
   margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 32ch;
-  font-family: 'Literata', Georgia, serif;
+  font-family: var(--f-corps);
 }
 .end-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .end-actions button {

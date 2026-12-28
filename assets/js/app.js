@@ -658,9 +658,9 @@
     var card = document.createElement('button');
     card.className = 'uni-card';
     card.innerHTML =
+      '<div class="thumb">' + Art.scene(s.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
       '<div class="band"><h3>' + u.emoji + ' ' + titre(s) + '</h3>' +
       '<span class="num">' + numero(u, s) + '</span></div>' +
-      '<div class="thumb">' + Art.scene(s.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
       '<div class="cap"><p>' + soustitre(s) + '</p>' +
       '<span class="pill">' + nbPages(s) + ' ' + mot('planches') + '</span></div>';
     card.onclick = function () { location.hash = '#/u/' + u.id + '/' + s.id; };
@@ -787,9 +787,9 @@
       var card = document.createElement('button');
       card.className = 'uni-card';
       card.innerHTML =
+        '<div class="thumb">' + Art.scene(u.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
         '<div class="band"><h3>' + u.emoji + ' ' + tr(u.name) + '</h3>' +
         '<span class="num">' + plageNumeros(u) + '</span></div>' +
-        '<div class="thumb">' + Art.scene(u.cover, { slice: true, noBubbles: true, plat: true }) + '</div>' +
         '<div class="cap"><p>' + tr(u.tagline) + '</p>' +
         '<span class="pill">' + n + ' histoire' + (n > 1 ? 's' : '') + '</span></div>';
       card.onclick = function () { location.hash = '#/u/' + u.id; };
@@ -1404,4 +1404,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-27e';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-28a';
