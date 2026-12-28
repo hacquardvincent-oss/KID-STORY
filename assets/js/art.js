@@ -2150,6 +2150,7 @@
     scene: sceneSVG,
     sticker: stickerSVG,
     items: function () { return ITEMS; },
+    chars: function () { return CHARS; },   /* les outils ont besoin de distinguer un personnage d'un objet */
     vignette: vignette,
     peints: PEINTS,
     peintData: PEINT_DATA,

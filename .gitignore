@@ -4,3 +4,4 @@ public/
 __pycache__/
 *.pyc
 outils/generation/brut/
+dist/echelles/

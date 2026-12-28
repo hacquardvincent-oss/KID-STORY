@@ -641,6 +641,7 @@ outils/verifier-langue.js   relit la copie des trois langues
 outils/verifier-choix.js    contrôle le réseau des histoires à choix
 outils/verifier-dessins.js  relit les illustrations reçues d'un générateur
 outils/indexer-peintures.js tient à jour le registre des personnages peints
+outils/comparer-echelles.js rend une planche à plusieurs échelles, pour régler un peint
 outils/traductions.js       où en sont l'espagnol et l'anglais
 outils/essai-service-worker.js    teste le garde-fou du cache (voir DEPLOIEMENT.md)
 outils/construire-page-unique.js  replie tout le site dans un fichier
