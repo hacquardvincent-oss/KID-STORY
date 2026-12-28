@@ -338,7 +338,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   box-shadow: 0 4px 0 var(--paper-3), 0 8px 16px rgba(58, 46, 76, .08);
   transition: transform var(--t-doux), box-shadow var(--t-doux), background .15s;
 }
-.mainnav button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.mainnav button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .mainnav button.is-active { background: var(--jaune); }
 
 /* le compte du soir : combien d'histoires il reste à lire */
@@ -372,11 +372,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .soir-regle { display: flex; align-items: center; gap: 10px; }
 .soir-pm {
   width: 34px; height: 34px; border-radius: 50%;
-  border: 2.5px solid var(--ink); background: var(--jaune); color: var(--ink);
+  border: 2px solid var(--lavande-clair); background: var(--jaune); color: var(--ink);
   font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 2px 0 var(--paper-3);
 }
-.soir-pm:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.soir-pm:active { transform: translateY(2px); box-shadow: 0 0 0 var(--paper-3); }
 .soir-pm[disabled] { opacity: .35; box-shadow: none; }
 .soir-changer {
   font-family: inherit; cursor: pointer; background: none; border: 0; padding: 0;
@@ -596,13 +596,13 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .chip {
   font-family: inherit; cursor: pointer; white-space: nowrap;
   font-size: 13.5px; font-weight: 500; padding: 6px 13px;
-  border: 2.5px solid var(--ink); border-radius: 999px;
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-pill);
   background: var(--page); color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 2px 0 var(--paper-3);
   transition: transform .12s, box-shadow .12s, background .12s;
 }
 .chip i { font-style: normal; opacity: .5; font-size: 12px; margin-left: 2px; }
-.chip:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.chip:active { transform: translateY(2px); box-shadow: 0 0 0 var(--paper-3); }
 .chip.is-active { background: var(--jaune); font-weight: 600; }
 .chip.is-active i { opacity: .7; }
 
@@ -703,19 +703,19 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .cf-art {
   position: relative; width: 100%; height: 100%;
   overflow: hidden; background: var(--page);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 5px 0 rgba(58, 42, 34, .3);
+  border: 2px solid var(--lavande-clair);
+  box-shadow: var(--ombre-carte);
   display: flex; flex-direction: column;
 }
 .cf-art .cf-band {
   flex: 0 0 auto; background: var(--rouge); color: var(--jaune);
   font-size: 9.5px; font-weight: 600; letter-spacing: .4px;
   padding: 3px 7px; display: flex; justify-content: space-between;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--lavande-clair);
 }
 .cf-art svg { display: block; width: 100%; flex: 1 1 auto; min-height: 0; }
 .cf-art .cf-name {
-  flex: 0 0 auto; border-top: 2px solid var(--ink); background: var(--page);
+  flex: 0 0 auto; border-top: 2px solid var(--lavande-clair); background: var(--page);
   padding: 4px 7px 5px; font-size: 10.5px; font-weight: 600; line-height: 1.15;
   text-align: center;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
@@ -747,14 +747,14 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   position: absolute; top: 24px; right: 6px; z-index: 2;
   background: var(--jaune); color: var(--ink);
   font-size: 10.5px; font-weight: 600; padding: 2px 7px;
-  border: 2px solid var(--ink); border-radius: 999px;
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-pill);
 }
 
 /* ---------------- l'ourlet de l'histoire ---------------- */
 .cf-meta { text-align: center; margin-top: 10px; }
 .cf-tags { display: flex; gap: 6px; justify-content: center; min-height: 22px; flex-wrap: wrap; }
 .cf-tags span {
-  font-size: 11.5px; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; padding: 2px 9px; border-radius: var(--r-pill);
   background: var(--paper-2); border: 2px solid var(--paper-3);
   color: var(--ink-soft);
 }
@@ -766,12 +766,12 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 
 .cta {
   margin-top: 14px; cursor: pointer; font-family: inherit;
-  padding: 12px 30px; border-radius: 999px; font-size: 17px; font-weight: 600;
-  color: #fff6e4; background: var(--rouge);
-  border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+  padding: 12px 30px; border-radius: var(--r-pill); font-size: 17px; font-weight: 600;
+  color: var(--ink); background: var(--rose);
+  border: 0; box-shadow: var(--ombre-rose);
   transition: transform .12s, box-shadow .12s;
 }
-.cta:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.cta:active { transform: translateY(4px); box-shadow: 0 0 0 var(--rose-fonce); }
 
 /* le grand bouton de lecture : une flèche qu'on reconnaît sans savoir lire */
 .cta-lire {
@@ -783,7 +783,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   background: #fff6e4; color: var(--rouge);
   display: grid; place-content: center;
   font-size: 21px; line-height: 1; padding-left: 3px;
-  border: 3px solid var(--ink);
+  border: 2px solid var(--lavande-clair);
 }
 .cta-mot { font-size: 18px; }
 
@@ -792,11 +792,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   font-family: inherit; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
   width: 88px; padding: 9px 4px 7px;
-  border: 3px solid var(--ink); border-radius: 18px;
-  background: var(--page); color: var(--ink); box-shadow: 0 4px 0 var(--ink);
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-btn);
+  background: var(--page); color: var(--ink); box-shadow: 0 4px 0 var(--paper-3);
   transition: transform .12s, box-shadow .12s;
 }
-.bi:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+.bi:active { transform: translateY(4px); box-shadow: 0 0 0 var(--paper-3); }
 .bi.primary { background: var(--jaune); }
 .bi-img { font-size: 30px; line-height: 1.05; }
 .bi-mot { font-size: 12.5px; font-weight: 600; letter-spacing: .2px; }
@@ -810,7 +810,7 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .cf-dots i {
   width: 8px; height: 8px; border-radius: 50%; background: var(--paper-3);
-  border: 1.5px solid var(--ink); opacity: .45;
+  border: 2px solid var(--lavande-clair); opacity: .45;
   transition: transform .2s, opacity .2s, background .2s;
 }
 .cf-dots i.on { background: var(--rouge); opacity: 1; transform: scale(1.2); }
@@ -824,14 +824,14 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   display: flex; align-items: center; gap: 14px; width: 100%;
   padding: 10px 14px 10px 10px; cursor: pointer; font-family: inherit;
   background: var(--page); color: var(--ink); text-align: left;
-  border: 3px solid var(--ink); border-radius: 4px;
-  box-shadow: 5px 6px 0 rgba(58, 42, 34, .22);
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-card);
+  box-shadow: var(--ombre-carte);
   transition: transform .14s, box-shadow .14s;
 }
-.jeu-carte:active { transform: translate(2px, 3px); box-shadow: 2px 3px 0 rgba(58, 42, 34, .22); }
+.jeu-carte:active { transform: translateY(3px) scale(.985); box-shadow: 0 3px 8px rgba(58, 46, 76, .10); }
 .jeu-vignette {
   flex: 0 0 auto; width: 76px; height: 76px; border-radius: 50%;
-  background: var(--paper-2); border: 2.5px solid var(--ink); overflow: hidden;
+  background: var(--paper-2); border: 2px solid var(--lavande-clair); overflow: hidden;
 }
 .jeu-vignette svg { display: block; width: 100%; height: 100%; }
 .jeu-texte h3 { margin: 0; font-size: 18px; font-weight: 700; }
@@ -849,27 +849,34 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .jeu-etoiles { display: flex; gap: 8px; justify-content: center; }
 .jeu-niveau {
   position: absolute; right: 0;
-  min-width: 30px; height: 30px; padding: 0 7px;
-  border: 2px solid var(--paper-3); border-radius: 15px;
-  background: transparent; color: var(--ink-soft);
-  font: 600 14px/1 var(--f-titre);
+  min-width: 38px; height: 38px; padding: 0 11px;
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-pill);
+  background: var(--page); color: var(--ink-soft);
+  font: 600 15px/1 var(--f-titre);
   display: flex; align-items: center; justify-content: center;
-  opacity: .55; transition: opacity .2s, border-color .2s, background .2s;
+  opacity: .7; transition: opacity .2s, border-color .2s, background .2s;
 }
 .jeu-niveau.fige {
-  opacity: 1; border-color: var(--jaune);
-  background: var(--jaune); color: var(--ink);
+  opacity: 1; border-color: var(--or);
+  background: var(--or); color: var(--ink);
 }
 .jeu-niveau[hidden] { display: none; }
 .jeu-etoiles .etoile {
-  width: 22px; height: 22px; background: var(--paper-3);
+  width: 26px; height: 26px; background: var(--lavande-clair);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  transition: background .25s, transform .25s;
+  transition: background .25s, transform .25s, filter .25s;
 }
-.jeu-etoiles .etoile.on { background: var(--jaune); transform: scale(1.15); }
+/* une étoile gagnée s'allume vraiment : elle grandit et elle rayonne */
+.jeu-etoiles .etoile.on {
+  background: var(--or); transform: scale(1.22);
+  filter: drop-shadow(0 0 8px rgba(255, 200, 61, .85));
+}
 .jeu-consigne {
-  margin: 0 0 12px; text-align: center; font-size: 17px; font-weight: 500;
-  min-height: 22px; text-wrap: balance;
+  margin: 0 0 12px; text-align: center;
+  /* Nunito et non Fredoka : en Fredoka le I et le V de « LIVIA » se
+     collaient et se lisaient « M ». Une consigne doit d'abord se lire. */
+  font-family: var(--f-corps); font-size: 18px; font-weight: 700;
+  letter-spacing: .3px; min-height: 22px; text-wrap: balance;
 }
 .jeu-zone { position: relative; }
 
@@ -880,8 +887,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .relier-traits line { stroke: var(--rouge); stroke-width: 5; stroke-linecap: round; }
 .carte {
   width: 100%; aspect-ratio: 1 / 1; padding: 4px; cursor: pointer;
-  background: var(--page); border: 3px solid var(--ink); border-radius: 4px;
-  box-shadow: 3px 4px 0 rgba(58, 42, 34, .2);
+  background: var(--page); border: 2px solid var(--lavande-clair); border-radius: var(--r-card);
+  box-shadow: var(--ombre-carte);
   transition: transform .12s, box-shadow .12s, background .2s, border-color .2s;
 }
 .carte svg { display: block; width: 100%; height: 100%; }
@@ -895,17 +902,17 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 
 /* compter */
-.jeu-tableau { border: 3px solid var(--ink); overflow: hidden; background: var(--page); }
+.jeu-tableau { border: 2px solid var(--lavande-clair); overflow: hidden; background: var(--page); }
 .jeu-tableau svg { display: block; width: 100%; height: auto; }
 .chiffres { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
 .chiffre {
   width: 74px; height: 74px; font-family: inherit; cursor: pointer;
   font-size: 34px; font-weight: 700; color: var(--ink);
-  background: var(--page); border: 3px solid var(--ink); border-radius: 16px;
-  box-shadow: 0 5px 0 var(--ink);
+  background: var(--page); border: 2px solid var(--lavande-clair); border-radius: var(--r-btn);
+  box-shadow: 0 5px 0 var(--paper-3);
   transition: transform .12s, box-shadow .12s, background .2s;
 }
-.chiffre:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.chiffre:active { transform: translateY(5px); box-shadow: 0 0 0 var(--paper-3); }
 .chiffre.ok { background: #a8dc8c; }
 .chiffre.secoue { animation: secoue .4s; }
 
@@ -922,8 +929,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 /* le coloriage */
 .colo-feuille {
   flex: 1 1 auto; min-height: 0; overflow: hidden;
-  background: #fffdf6; border: 3px solid var(--ink);
-  box-shadow: 3px 4px 0 rgba(58, 42, 34, .18);
+  background: #fffdf6; border: 2px solid var(--lavande-clair);
+  box-shadow: var(--ombre-carte);
 }
 .colo-feuille svg { display: block; width: 100%; height: 100%; }
 .colo-feuille .z, .colo-feuille .zs { cursor: pointer; }
@@ -933,9 +940,9 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .colo-pot {
   width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-  border: 3px solid var(--ink); box-shadow: 0 2px 0 var(--ink);
+  border: 2px solid var(--lavande-clair); box-shadow: 0 2px 0 var(--paper-3);
 }
-.colo-pot.choisi { box-shadow: 0 0 0 4px var(--jaune), 0 2px 0 var(--ink); transform: scale(1.08); }
+.colo-pot.choisi { box-shadow: 0 0 0 4px var(--or), 0 2px 0 var(--paper-3); transform: scale(1.08); }
 .colo-actions { flex: 0 0 auto; display: flex; gap: 10px; justify-content: center; margin-top: 9px; }
 
 /* le puzzle */
@@ -944,12 +951,12 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .puz-piece {
   position: relative; cursor: pointer; overflow: hidden;
-  border: 3px solid var(--ink); border-radius: 8px; background: var(--page);
-  box-shadow: 0 3px 0 rgba(58, 42, 34, .25);
+  border: 2px solid var(--lavande-clair); border-radius: 8px; background: var(--page);
+  box-shadow: var(--ombre-carte);
   transition: transform .12s;
 }
 .puz-piece svg { display: block; width: 100%; height: 100%; }
-.puz-piece.choisi { box-shadow: 0 0 0 4px var(--jaune), 0 3px 0 rgba(58, 42, 34, .25); transform: scale(.96); }
+.puz-piece.choisi { box-shadow: 0 0 0 4px var(--or), 0 3px 0 rgba(58, 42, 34, .25); transform: scale(.96); }
 .puz-piece.bonne { border-color: #4f8a3d; }
 
 /* le labyrinthe */
@@ -974,8 +981,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .pts {
   flex: 1 1 auto; min-height: 0; display: grid; place-items: center;
   touch-action: manipulation; overflow: hidden;
-  background: #fffdf6; border: 3px solid var(--ink);
-  box-shadow: 3px 4px 0 rgba(58, 42, 34, .18);
+  background: #fffdf6; border: 2px solid var(--lavande-clair);
+  box-shadow: var(--ombre-carte);
 }
 .pts > svg { display: block; width: 100%; height: 100%; }
 .pts-trait {
@@ -1037,6 +1044,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   background: radial-gradient(70% 55% at 50% 0%, rgba(255, 200, 61, .10), transparent 70%);
 }
 .jeu-plein .jeu-rang { flex: 0 0 auto; margin: 0 44px 6px 0; }
+/* le voile doré du plein écran éclaircirait le ciel : on le coupe */
+.jeu-plein:has(.bulles-ciel)::after { display: none; }
 /* En plein écran, la croix de fermeture occupe le coin haut-droit et
    recouvrait la pastille de niveau : elle passe donc à gauche. Un bouton
    qu'un autre bouton avale n'existe pas. */
@@ -1050,13 +1059,37 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 /* ---------------- les bulles ----------------
    Elles montent sans fin : l'animation boucle, donc une bulle ratée
    redescend par le bas au lieu de disparaître. À quatre ans on ne perd pas. */
+/* ============================================================
+   LE CIEL DE NUIT DU BUBBLE POP
+   Les bulles ne brillent que sur du sombre. Le reste de l'app
+   reste crème ; ce jeu seul bascule la nuit, et c'est ce qui lui
+   donne son air de fête.
+   ============================================================ */
 .bulles-ciel {
   position: relative; flex: 1 1 auto; min-height: 0;
   overflow: hidden; touch-action: manipulation;
+  border-radius: var(--r-card);
+  background:
+    /* les étoiles, fixes et dorées */
+    radial-gradient(2.4px 2.4px at 12% 18%, rgba(255, 200, 61, .9), transparent),
+    radial-gradient(2.1px 2.1px at 78% 12%, rgba(255, 245, 220, .8), transparent),
+    radial-gradient(2.6px 2.6px at 32% 46%, rgba(255, 200, 61, .7), transparent),
+    radial-gradient(2.0px 2.0px at 88% 58%, rgba(255, 245, 220, .75), transparent),
+    radial-gradient(2.3px 2.3px at 56% 24%, rgba(255, 200, 61, .65), transparent),
+    radial-gradient(2.1px 2.1px at 20% 76%, rgba(255, 245, 220, .6), transparent),
+    radial-gradient(2.5px 2.5px at 68% 84%, rgba(255, 200, 61, .7), transparent),
+    radial-gradient(1.9px 1.9px at 44% 66%, rgba(255, 245, 220, .55), transparent),
+    /* les rayons lumineux : très diffus, ils ne doivent pas se voir,
+       seulement faire respirer le fond */
+    radial-gradient(42% 58% at 22% -6%, rgba(155, 126, 222, .34), transparent 72%),
+    radial-gradient(38% 52% at 84% 4%, rgba(62, 212, 224, .20), transparent 70%),
+    radial-gradient(60% 40% at 50% 108%, rgba(255, 107, 158, .16), transparent 74%),
+    linear-gradient(170deg, var(--nuit-1), var(--nuit-2));
 }
 .bulle {
   position: absolute; bottom: 0; padding: 0; border: 0; background: none;
   cursor: pointer; line-height: 0;
+  min-width: var(--tap-jeu); min-height: var(--tap-jeu);
   animation-name: bulle-monte;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -1099,12 +1132,14 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 
 .jeu-fermer {
   position: absolute; top: calc(var(--safe-top) + 8px); right: 10px; z-index: 3;
-  width: 38px; height: 38px; border-radius: 50%;
-  border: 2.5px solid var(--ink); background: var(--page); color: var(--ink);
-  font-family: inherit; font-size: 17px; line-height: 1; cursor: pointer;
-  box-shadow: 0 2px 0 var(--ink);
+  width: var(--tap); height: var(--tap); border-radius: 50%;
+  border: 0; background: var(--rose); color: var(--ink);
+  font-family: var(--f-titre); font-size: 20px; font-weight: 600;
+  line-height: 1; cursor: pointer;
+  box-shadow: var(--ombre-rose);
+  transition: transform var(--t-doux), box-shadow var(--t-doux);
 }
-.jeu-fermer:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.jeu-fermer:active { transform: translateY(4px); box-shadow: 0 0 0 var(--rose-fonce); }
 
 /* le panneau des réglages : langue et voix, derrière un drapeau discret dans
    le bandeau. Un réglage d'adulte n'a rien à faire sur le chemin de l'enfant. */
@@ -1113,8 +1148,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   top: calc(var(--safe-top) + 54px); right: 10px;
   width: min(300px, calc(100vw - 20px));
   padding: 12px 13px 14px;
-  background: var(--page); border: 3px solid var(--ink); border-radius: 14px;
-  box-shadow: 0 8px 0 rgba(58, 42, 34, .22);
+  background: var(--page); border: 2px solid var(--lavande-clair); border-radius: var(--r-btn);
+  box-shadow: var(--ombre-carte);
   animation: fadeUp .16s ease both;
 }
 .reglages-bloc + .reglages-bloc { margin-top: 12px; }
@@ -1134,8 +1169,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .diff { display: grid; gap: 8px; margin: 0 -14px; }
 .diff-vue {
   position: relative; aspect-ratio: 800 / 560; overflow: hidden;
-  border: 3px solid var(--ink); background: var(--page);
-  box-shadow: 3px 4px 0 rgba(58, 42, 34, .2);
+  border: 2px solid var(--lavande-clair); background: var(--page);
+  box-shadow: var(--ombre-carte);
   cursor: pointer; touch-action: manipulation;
 }
 .diff-vue svg { display: block; width: 100%; height: 100%; }
@@ -1178,8 +1213,8 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .dessin-b {
   padding: 0; cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3;
-  background: #fffdf6; border: 3px solid var(--ink); border-radius: 12px;
-  box-shadow: 0 3px 0 rgba(58, 42, 34, .28);
+  background: #fffdf6; border: 2px solid var(--lavande-clair); border-radius: 12px;
+  box-shadow: var(--ombre-carte);
   transition: transform .12s, box-shadow .12s;
 }
 .dessin-b svg { display: block; width: 100%; height: 100%; }
@@ -1196,27 +1231,27 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   font-family: inherit; cursor: pointer;
   font-size: 16px; font-weight: 600; letter-spacing: .5px;
   padding: 12px 6px; color: var(--ink);
-  background: var(--page); border: 3px solid var(--ink); border-radius: 14px;
-  box-shadow: 0 3px 0 var(--ink);
+  background: var(--page); border: 2px solid var(--lavande-clair); border-radius: var(--r-btn);
+  box-shadow: 0 3px 0 var(--paper-3);
 }
-.choix-b:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.choix-b:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .choix-hasard {
   display: block; width: 100%; font-family: inherit; cursor: pointer;
   font-size: 16px; font-weight: 600; padding: 11px 16px;
   background: var(--jaune); color: var(--ink);
-  border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 3px 0 var(--ink);
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-pill); box-shadow: 0 3px 0 var(--paper-3);
 }
-.choix-hasard:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.choix-hasard:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 
 /* reconnaître une lettre parmi trois */
 .lettres-choix { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 .lettre-b {
   cursor: pointer; aspect-ratio: 1 / 1; padding: 8px;
   background: var(--page); color: var(--ink);
-  border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink);
+  border: 2px solid var(--lavande-clair); border-radius: var(--r-btn); box-shadow: 0 4px 0 var(--paper-3);
 }
 .lettre-b svg { display: block; width: 100%; height: 100%; }
-.lettre-b:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.lettre-b:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .lettre-b.juste { background: #cfe8bd; color: #3d6b2c; }
 .lettre-b.faux { animation: secousse .3s; }
 
@@ -1225,28 +1260,73 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
   margin: 0 0 12px;
 }
+/* Les lettres portent Andika : c'est un caractère conçu pour
+   l'alphabétisation, dont le a et le g ont la forme qu'on apprend à
+   l'école. Fredoka aurait donné un « a » que la maîtresse corrigerait. */
 .prenom span {
-  min-width: 34px; padding: 4px 6px; text-align: center;
-  font-size: 21px; font-weight: 700; color: var(--ink-soft);
-  background: var(--paper-2); border: 2.5px solid var(--paper-3);
+  min-width: 42px; min-height: 42px; padding: 6px 8px; text-align: center;
+  font-family: var(--f-trace);
+  font-size: 23px; font-weight: 700; color: var(--ink-soft);
+  background: var(--page); border: 2px solid var(--lavande-clair);
   border-radius: 10px;
 }
-.prenom span.ici { color: var(--ink); background: var(--jaune); border-color: var(--ink); }
-.prenom span.fait { color: #4f8a3d; background: #e3f0d8; border-color: #a9cf94; }
+.prenom span.ici {
+  color: var(--ink); background: var(--or); border-color: var(--or-fonce);
+  box-shadow: 0 0 14px rgba(255, 200, 61, .7);
+}
+.prenom span.fait {
+  color: #fff; background: var(--lavande-fonce); border-color: var(--lavande-fonce);
+}
 
 .trace {
   width: min(100%, 340px); margin: 0 auto; aspect-ratio: 1 / 1;
-  background: var(--page); border: 3px solid var(--ink);
-  box-shadow: 4px 5px 0 rgba(58, 42, 34, .2);
+  background: var(--page); border: 2px solid var(--lavande-clair);
+  box-shadow: var(--ombre-carte);
   touch-action: none;
 }
 .trace svg { display: block; width: 100%; height: 100%; }
-.trace .guide { stroke: var(--paper-3); stroke-linecap: round; }
-.trace .guide.fait { stroke: #cfe4c0; }
-.trace .pointille { stroke: var(--ink-soft); stroke-dasharray: 3 4; opacity: .5; }
-.trace .depart { fill: #4f8a3d; }
-.trace .encre { fill: none; stroke: var(--rouge); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.trace .ecrit { stroke: #4f8a3d; stroke-linecap: round; }
+/* ---- le ruban magique ----
+   Le guide est une bande lumineuse qui va du rose à la lavande, et qui
+   rayonne doucement. Le pointillé par-dessus dit le sens du geste. */
+.trace .guide {
+  stroke: url(#ruban); stroke-linecap: round;
+  opacity: .55;
+  filter: drop-shadow(0 0 8px rgba(155, 126, 222, .6));
+}
+.trace .guide.fait {
+  stroke: var(--lavande-clair); opacity: .5; filter: none;
+}
+/* du blanc sur un ruban clair ne se voyait pas : le pointillé passe en
+   prune, c'est lui qui dit le sens du geste */
+.trace .pointille {
+  stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 2.5 5.5;
+  opacity: .5; stroke-linecap: round;
+}
+/* L'étoile du départ, dorée, qui bat pour appeler le doigt.
+   Le <g> porte la POSITION (attribut transform, posé par le script) et le
+   <path> porte le BATTEMENT (transform CSS) : mélanger les deux sur le même
+   élément faisait gagner le CSS, et l'étoile restait dans le coin. */
+.trace .depart { filter: drop-shadow(0 0 7px rgba(255, 200, 61, .95)); }
+.trace .depart-etoile {
+  fill: var(--or);
+  transform-box: fill-box; transform-origin: center;
+  animation: pulse-halo 1.5s ease-in-out infinite;
+}
+/* l'encre de l'enfant : rose, franche, et elle brille */
+.trace .encre {
+  fill: none; stroke: var(--rose); stroke-width: 9;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255, 107, 158, .8));
+}
+/* un trait réussi reste, en lavande : la lettre se construit sous les yeux */
+.trace .ecrit {
+  stroke: var(--lavande-fonce); stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(125, 92, 198, .5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace .depart { animation: none; }
+}
 
 /* félicitations */
 .jeu-bravo {
@@ -1264,11 +1344,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 .jeu-fin p { margin: 0 0 18px; color: var(--ink-soft); font-family: var(--f-corps); }
 .jeu-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .jeu-actions button {
-  font-family: inherit; cursor: pointer; border-radius: 999px; font-size: 15px;
-  padding: 11px 20px; border: 2.5px solid var(--ink);
-  background: var(--page); color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+  font-family: inherit; cursor: pointer; border-radius: var(--r-pill); font-size: 15px;
+  padding: 11px 20px; border: 2px solid var(--lavande-clair);
+  background: var(--page); color: var(--ink); box-shadow: 0 3px 0 var(--paper-3);
 }
-.jeu-actions button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.jeu-actions button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .jeu-actions button.primary { background: var(--jaune); font-weight: 600; }
 
 @media (min-width: 720px) {
@@ -1290,20 +1370,21 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   position: relative; z-index: 4;
   display: flex; align-items: center; gap: 10px;
   padding: calc(var(--safe-top) + 10px) 12px 10px;
-  background: var(--rouge); border-bottom: 3px solid var(--ink);
+  background: var(--rouge); border-bottom: 2px solid var(--lavande-clair);
 }
 .reader-title {
-  flex: 1; text-align: center; font-size: 16px; font-weight: 600;
+  flex: 1; text-align: center;
+  font-family: var(--f-titre); font-size: 17px; font-weight: 600;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  color: #fff6e4;
+  color: var(--ink);
 }
 .rbtn {
   width: 38px; height: 38px; border-radius: 50%; flex: 0 0 auto;
-  border: 2.5px solid var(--ink); background: #fff6e4;
+  border: 2px solid var(--rose-clair); background: var(--page);
   color: var(--ink); font-size: 16px; cursor: pointer; font-family: inherit;
-  display: grid; place-items: center; box-shadow: 0 2px 0 var(--ink);
+  display: grid; place-items: center; box-shadow: 0 2px 0 var(--paper-3);
 }
-.rbtn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.rbtn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--paper-3); }
 .rbtn.on { background: var(--jaune); }
 
 .pages {
@@ -1326,9 +1407,9 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 /* l'illustration, posée sur la page comme une vignette imprimée */
 .panel {
   flex: 0 0 auto; overflow: hidden;
-  border: 3px solid var(--ink);
+  border: 2px solid var(--lavande-clair);
   background: var(--page);
-  box-shadow: 4px 5px 0 rgba(58, 42, 34, .2);
+  box-shadow: var(--ombre-carte);
 }
 .panel svg { display: block; width: 100%; height: auto; }
 
@@ -1360,11 +1441,11 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   flex: 1 1 0; min-width: 0; max-width: 220px; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   padding: 8px 6px 6px; font-family: inherit; color: var(--ink);
-  background: var(--page); border: 3px solid var(--ink); border-radius: 14px;
-  box-shadow: 0 5px 0 var(--ink);
+  background: var(--page); border: 2px solid var(--lavande-clair); border-radius: var(--r-btn);
+  box-shadow: 0 5px 0 var(--paper-3);
   transition: transform .12s, box-shadow .12s, background .2s;
 }
-.choix-b:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.choix-b:active { transform: translateY(5px); box-shadow: 0 0 0 var(--paper-3); }
 .choix-img { display: block; width: 100%; border-radius: 12px; }
 .choix-img svg { display: block; width: 100%; height: 82px; }
 /* un dessin de nuit a besoin de sa nuit derrière lui */
@@ -1385,32 +1466,32 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .end-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .end-actions button {
-  font-family: inherit; cursor: pointer; border-radius: 999px; font-size: 15px;
-  padding: 10px 18px; border: 2.5px solid var(--ink);
-  background: var(--page); color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+  font-family: inherit; cursor: pointer; border-radius: var(--r-pill); font-size: 15px;
+  padding: 10px 18px; border: 2px solid var(--lavande-clair);
+  background: var(--page); color: var(--ink); box-shadow: 0 3px 0 var(--paper-3);
 }
-.end-actions button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.end-actions button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .end-actions button.primary { background: var(--jaune); font-weight: 600; }
 
 .reader-bottom {
   position: relative; z-index: 4;
   display: flex; align-items: center; gap: 12px; justify-content: center;
   padding: 8px 14px calc(var(--safe-bot) + 12px);
-  background: var(--paper-2); border-top: 3px solid var(--ink);
+  background: var(--paper-2); border-top: 2px solid var(--lavande-clair);
 }
 .rnav {
   width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto;
-  border: 2.5px solid var(--ink); background: var(--page);
+  border: 2px solid var(--lavande-clair); background: var(--page);
   color: var(--ink); font-size: 25px; cursor: pointer; font-family: inherit;
   display: grid; place-items: center; padding-bottom: 4px;
-  box-shadow: 0 3px 0 var(--ink);
+  box-shadow: 0 3px 0 var(--paper-3);
 }
-.rnav:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.rnav:active { transform: translateY(3px); box-shadow: 0 0 0 var(--paper-3); }
 .rnav:disabled { opacity: .3; box-shadow: none; transform: none; }
 .rdots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 58vw; }
 .rdots i {
   width: 7px; height: 7px; border-radius: 50%; background: var(--paper-3);
-  border: 1.5px solid var(--ink); opacity: .45; transition: .2s;
+  border: 2px solid var(--lavande-clair); opacity: .45; transition: .2s;
 }
 .rdots i.on { background: var(--rouge); opacity: 1; transform: scale(1.25); }
 
@@ -3809,7 +3890,7 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28a';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28b';
 
 /* ============================================================
    stories.js — la bibliothèque d'histoires
@@ -45172,7 +45253,7 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-28a';
+(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-28b';
 
 /* ============================================================
    games.js — les jeux de Livia (3 à 5 ans)
@@ -45222,7 +45303,7 @@ var UNIVERSES = [
       jBulBravo: 'Toutes les bulles ont fait pop !',
       bulConsigne: 'Éclate les %s bulles !',
       bulConsigneCouleur: 'Éclate seulement les bulles %s !',
-      couleurs: { bleu: 'bleues', rouge: 'rouges', jaune: 'jaunes', vert: 'vertes', violet: 'violettes' },
+      couleurs: { rouge: 'rouges', bleu: 'bleues', vert: 'vertes', orange: 'oranges', rose: 'roses', cyan: 'turquoise' },
       nivMonte: 'Ça monte à chaque fois',
       nivReste: 'On reste au niveau %s',
       cinqHasard: '🎲 Cinq au hasard', auHasard: '🎲 Au hasard',
@@ -45307,7 +45388,7 @@ var UNIVERSES = [
       jBulBravo: '¡Todas las burbujas han hecho pop!',
       bulConsigne: '¡Revienta las %s burbujas!',
       bulConsigneCouleur: '¡Revienta solo las burbujas %s!',
-      couleurs: { bleu: 'azules', rouge: 'rojas', jaune: 'amarillas', vert: 'verdes', violet: 'moradas' },
+      couleurs: { rouge: 'rojas', bleu: 'azules', vert: 'verdes', orange: 'naranjas', rose: 'rosas', cyan: 'turquesas' },
       nivMonte: 'Sube cada vez',
       nivReste: 'Nos quedamos en el nivel %s',
       cinqHasard: '🎲 Cinco al azar', auHasard: '🎲 Al azar',
@@ -45391,7 +45472,7 @@ var UNIVERSES = [
       jBulBravo: 'Every bubble went pop!',
       bulConsigne: 'Pop the %s bubbles!',
       bulConsigneCouleur: 'Pop only the %s bubbles!',
-      couleurs: { bleu: 'blue', rouge: 'red', jaune: 'yellow', vert: 'green', violet: 'purple' },
+      couleurs: { rouge: 'red', bleu: 'blue', vert: 'green', orange: 'orange', rose: 'pink', cyan: 'turquoise' },
       nivMonte: 'It gets harder each time',
       nivReste: 'Staying on level %s',
       cinqHasard: '🎲 Five at random', auHasard: '🎲 At random',
@@ -45925,14 +46006,43 @@ var UNIVERSES = [
       return res;
     }
 
+    /* Le ruban magique. Le guide n'est plus un trait gris : c'est une bande
+       qui va du rose à la lavande, avec un halo. L'enfant suit une lumière,
+       pas une consigne. */
+    function defsRuban() {
+      var d = document.createElementNS(NS, 'defs');
+      d.innerHTML =
+        /* userSpaceOnUse, et surtout pas objectBoundingBox : la barre
+           verticale du L a une boîte de largeur NULLE, et un dégradé en
+           unités de boîte n'y peint rien du tout. En coordonnées du
+           viewBox, le ruban traverse la lettre quelle qu'elle soit. */
+        '<linearGradient id="ruban" gradientUnits="userSpaceOnUse"' +
+        ' x1="10" y1="10" x2="90" y2="90">' +
+          '<stop offset="0" stop-color="#ff6b9e"/>' +
+          '<stop offset="0.55" stop-color="#c79ae8"/>' +
+          '<stop offset="1" stop-color="#9b7ede"/>' +
+        '</linearGradient>';
+      return d;
+    }
+
+    /* L'étoile du départ : c'est elle qui dit « pose ton doigt ici ». Une
+       étoile se repère mieux qu'un point, et elle récompense d'avance. */
+    var ETOILE = 'M 0,-6.2 L 1.6,-2 L 6.2,-1.9 L 2.6,1 L 3.8,5.6 ' +
+      'L 0,2.9 L -3.8,5.6 L -2.6,1 L -6.2,-1.9 L -1.6,-2 Z';
+
     function dessinerLettre() {
       svg.innerHTML = '';
+      svg.appendChild(defsRuban());
       chemins = LETTRES[lettres[iLettre]].map(function (d) {
-        return { d: d, guide: chemin(d, 'guide', 13) };
+        return { d: d, guide: chemin(d, 'guide', 15) };
       });
       chemins.forEach(function (c) { chemin(c.d, 'pointille', 1.6); });
-      depart = document.createElementNS(NS, 'circle');
-      depart.setAttribute('class', 'depart'); depart.setAttribute('r', 5);
+      depart = document.createElementNS(NS, 'g');
+      depart.setAttribute('class', 'depart');
+      var etoile = document.createElementNS(NS, 'path');
+      etoile.setAttribute('class', 'depart-etoile');
+      etoile.setAttribute('d', ETOILE);
+      depart.appendChild(etoile);
       svg.appendChild(depart);
       encre = document.createElementNS(NS, 'polyline');
       encre.setAttribute('class', 'encre');
@@ -45949,8 +46059,8 @@ var UNIVERSES = [
       if (iTrace >= chemins.length) { depart.style.display = 'none'; return; }
       jalons = jalonsDe(chemins[iTrace].guide);
       depart.style.display = '';
-      depart.setAttribute('cx', jalons[0].x);
-      depart.setAttribute('cy', jalons[0].y);
+      depart.setAttribute('transform',
+        'translate(' + jalons[0].x + ',' + jalons[0].y + ')');
     }
 
     function coord(e) {
@@ -47006,21 +47116,47 @@ var UNIVERSES = [
      Aucune bulle ne s'échappe pour de bon : l'animation boucle, celle
      qu'on a ratée revient par le bas. À quatre ans on ne perd pas.
      ============================================================ */
+  /* Six bonbons. Chaque couleur porte son cœur clair et son bord soutenu :
+     c'est l'écart entre les deux qui donne le volume de la bille de verre. */
   var COULEURS_BULLES = [
-    { nom: 'bleu', c: '#3fa3c4' },
-    { nom: 'rouge', c: '#e0453c' },
-    { nom: 'jaune', c: '#f7c518' },
-    { nom: 'vert', c: '#4f8a3d' },
-    { nom: 'violet', c: '#8a79c4' }
+    { nom: 'rouge',  c: '#ff5a5f', f: '#b8232c' },
+    { nom: 'bleu',   c: '#3d8bff', f: '#1a3fa8' },
+    { nom: 'vert',   c: '#3ed47f', f: '#117a42' },
+    { nom: 'orange', c: '#ff9a3d', f: '#c25a08' },
+    { nom: 'rose',   c: '#ff6bbd', f: '#b81f78' },
+    { nom: 'cyan',   c: '#35d6e0', f: '#0b7f90' }
   ];
 
-  function bulleSVG(c) {
-    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-      '<circle cx="50" cy="50" r="43" fill="' + c + '" fill-opacity=".5"' +
-      ' stroke="#3a2a22" stroke-width="4.5"/>' +
-      '<ellipse cx="35" cy="32" rx="14" ry="9" fill="#fff" fill-opacity=".8"' +
-      ' transform="rotate(-28 35 32)"/>' +
-      '<circle cx="63" cy="66" r="4.5" fill="#fff" fill-opacity=".45"/></svg>';
+  /* La bulle « bonbon ». Trois choses font le verre, et pas une de moins :
+     un dégradé radial décentré vers le haut-gauche, un reflet spéculaire
+     franc au même endroit, et une ombre interne en bas à droite. Le halo
+     coloré autour détache la bulle du ciel de nuit. */
+  var nBulle = 0;
+  function bulleSVG(col) {
+    var id = 'b' + (++nBulle);
+    var clair = col.c, fonce = col.f || col.c;
+    return '<svg viewBox="-12 -12 124 124" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+      '<radialGradient id="g' + id + '" cx="34%" cy="30%" r="72%">' +
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>' +
+        '<stop offset="14%" stop-color="' + clair + '" stop-opacity=".75"/>' +
+        '<stop offset="62%" stop-color="' + clair + '"/>' +
+        '<stop offset="100%" stop-color="' + fonce + '"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="h' + id + '" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="62%" stop-color="' + clair + '" stop-opacity=".55"/>' +
+        '<stop offset="100%" stop-color="' + clair + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="60" fill="url(#h' + id + ')"/>' +
+      '<circle cx="50" cy="50" r="46" fill="url(#g' + id + ')"/>' +
+      /* l'ombre interne en bas à droite : la bille a une épaisseur */
+      '<path d="M 50,96 A 46,46 0 0 0 96,50 A 54,54 0 0 1 50,96 Z"' +
+      ' fill="' + fonce + '" opacity=".45"/>' +
+      /* le reflet spéculaire, en haut à gauche, franc et net */
+      '<ellipse cx="34" cy="30" rx="15" ry="10" fill="#fff" fill-opacity=".92"' +
+      ' transform="rotate(-30 34 30)"/>' +
+      '<circle cx="66" cy="68" r="5" fill="#fff" fill-opacity=".40"/></svg>';
   }
 
   function jeuBulles(zone, n, api) {
@@ -47031,7 +47167,12 @@ var UNIVERSES = [
     var combien = [5, 6, 7, 8][Math.min(3, niv)];
     var vitesse = [8.5, 7.5, 6.5, 5.5][Math.min(3, niv)];
 
-    var palette = piocher(COULEURS_BULLES, trier ? Math.min(3, 1 + niv) : 1);
+    /* Quand il faut trier, la palette se limite à deux ou trois couleurs,
+       sinon la consigne devient un jeu de recherche. Quand il n'y a rien à
+       trier — niveau 0, « éclate-les toutes » —, on sort les six : il n'y a
+       aucune raison de montrer cinq bulles de la même couleur. */
+    var palette = piocher(COULEURS_BULLES,
+      trier ? Math.min(3, 1 + niv) : COULEURS_BULLES.length);
     var bonne = palette[0];
     api.consigne(trier ? t('bulConsigneCouleur', t('couleurs')[bonne.nom])
       : t('bulConsigne', combien));
@@ -47042,16 +47183,26 @@ var UNIVERSES = [
     for (var i = 0; i < combien; i++) {
       /* on garantit d'abord assez de bonnes bulles, le reste est mélangé :
          sans cela une manche pouvait n'en contenir aucune de la bonne couleur */
-      var col = (!trier || i < Math.max(3, Math.ceil(combien / 2)))
-        ? bonne : palette[entier(1, palette.length - 1)];
-      var bon = col.nom === bonne.nom;
+      var col, bon;
+      if (!trier) {
+        /* toutes sont à éclater : chacune prend sa propre couleur */
+        col = palette[i % palette.length];
+        bon = true;
+      } else {
+        col = i < Math.max(3, Math.ceil(combien / 2))
+          ? bonne : palette[entier(1, palette.length - 1)];
+        bon = col.nom === bonne.nom;
+      }
       if (bon) restantes++;
 
       var b = el('button', 'bulle' + (bon ? ' bonne' : ''));
       b.type = 'button';
-      b.innerHTML = bulleSVG(col.c);
+      b.innerHTML = bulleSVG(col);
       b.setAttribute('aria-label', t('couleurs')[col.nom]);
-      var taille = entier(62, 92);
+      /* Le brief fixe 72 px minimum dans les jeux : un doigt de quatre ans
+         vise mal, et une bulle ratée qui repasse est moins gaie qu'une bulle
+         touchée du premier coup. */
+      var taille = entier(72, 100);
       b.style.width = taille + 'px';
       b.style.height = taille + 'px';
 
@@ -47255,7 +47406,7 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-28a';
+(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-28b';
 
 /* ============================================================
    app.js — navigation, Cover Flow infini et lecteur de BD
@@ -48663,6 +48814,6 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-28a';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-28b';
 
 </script>

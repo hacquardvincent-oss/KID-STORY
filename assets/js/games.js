@@ -46,7 +46,7 @@
       jBulBravo: 'Toutes les bulles ont fait pop !',
       bulConsigne: 'Éclate les %s bulles !',
       bulConsigneCouleur: 'Éclate seulement les bulles %s !',
-      couleurs: { bleu: 'bleues', rouge: 'rouges', jaune: 'jaunes', vert: 'vertes', violet: 'violettes' },
+      couleurs: { rouge: 'rouges', bleu: 'bleues', vert: 'vertes', orange: 'oranges', rose: 'roses', cyan: 'turquoise' },
       nivMonte: 'Ça monte à chaque fois',
       nivReste: 'On reste au niveau %s',
       cinqHasard: '🎲 Cinq au hasard', auHasard: '🎲 Au hasard',
@@ -131,7 +131,7 @@
       jBulBravo: '¡Todas las burbujas han hecho pop!',
       bulConsigne: '¡Revienta las %s burbujas!',
       bulConsigneCouleur: '¡Revienta solo las burbujas %s!',
-      couleurs: { bleu: 'azules', rouge: 'rojas', jaune: 'amarillas', vert: 'verdes', violet: 'moradas' },
+      couleurs: { rouge: 'rojas', bleu: 'azules', vert: 'verdes', orange: 'naranjas', rose: 'rosas', cyan: 'turquesas' },
       nivMonte: 'Sube cada vez',
       nivReste: 'Nos quedamos en el nivel %s',
       cinqHasard: '🎲 Cinco al azar', auHasard: '🎲 Al azar',
@@ -215,7 +215,7 @@
       jBulBravo: 'Every bubble went pop!',
       bulConsigne: 'Pop the %s bubbles!',
       bulConsigneCouleur: 'Pop only the %s bubbles!',
-      couleurs: { bleu: 'blue', rouge: 'red', jaune: 'yellow', vert: 'green', violet: 'purple' },
+      couleurs: { rouge: 'red', bleu: 'blue', vert: 'green', orange: 'orange', rose: 'pink', cyan: 'turquoise' },
       nivMonte: 'It gets harder each time',
       nivReste: 'Staying on level %s',
       cinqHasard: '🎲 Five at random', auHasard: '🎲 At random',
@@ -749,14 +749,43 @@
       return res;
     }
 
+    /* Le ruban magique. Le guide n'est plus un trait gris : c'est une bande
+       qui va du rose à la lavande, avec un halo. L'enfant suit une lumière,
+       pas une consigne. */
+    function defsRuban() {
+      var d = document.createElementNS(NS, 'defs');
+      d.innerHTML =
+        /* userSpaceOnUse, et surtout pas objectBoundingBox : la barre
+           verticale du L a une boîte de largeur NULLE, et un dégradé en
+           unités de boîte n'y peint rien du tout. En coordonnées du
+           viewBox, le ruban traverse la lettre quelle qu'elle soit. */
+        '<linearGradient id="ruban" gradientUnits="userSpaceOnUse"' +
+        ' x1="10" y1="10" x2="90" y2="90">' +
+          '<stop offset="0" stop-color="#ff6b9e"/>' +
+          '<stop offset="0.55" stop-color="#c79ae8"/>' +
+          '<stop offset="1" stop-color="#9b7ede"/>' +
+        '</linearGradient>';
+      return d;
+    }
+
+    /* L'étoile du départ : c'est elle qui dit « pose ton doigt ici ». Une
+       étoile se repère mieux qu'un point, et elle récompense d'avance. */
+    var ETOILE = 'M 0,-6.2 L 1.6,-2 L 6.2,-1.9 L 2.6,1 L 3.8,5.6 ' +
+      'L 0,2.9 L -3.8,5.6 L -2.6,1 L -6.2,-1.9 L -1.6,-2 Z';
+
     function dessinerLettre() {
       svg.innerHTML = '';
+      svg.appendChild(defsRuban());
       chemins = LETTRES[lettres[iLettre]].map(function (d) {
-        return { d: d, guide: chemin(d, 'guide', 13) };
+        return { d: d, guide: chemin(d, 'guide', 15) };
       });
       chemins.forEach(function (c) { chemin(c.d, 'pointille', 1.6); });
-      depart = document.createElementNS(NS, 'circle');
-      depart.setAttribute('class', 'depart'); depart.setAttribute('r', 5);
+      depart = document.createElementNS(NS, 'g');
+      depart.setAttribute('class', 'depart');
+      var etoile = document.createElementNS(NS, 'path');
+      etoile.setAttribute('class', 'depart-etoile');
+      etoile.setAttribute('d', ETOILE);
+      depart.appendChild(etoile);
       svg.appendChild(depart);
       encre = document.createElementNS(NS, 'polyline');
       encre.setAttribute('class', 'encre');
@@ -773,8 +802,8 @@
       if (iTrace >= chemins.length) { depart.style.display = 'none'; return; }
       jalons = jalonsDe(chemins[iTrace].guide);
       depart.style.display = '';
-      depart.setAttribute('cx', jalons[0].x);
-      depart.setAttribute('cy', jalons[0].y);
+      depart.setAttribute('transform',
+        'translate(' + jalons[0].x + ',' + jalons[0].y + ')');
     }
 
     function coord(e) {
@@ -1830,21 +1859,47 @@
      Aucune bulle ne s'échappe pour de bon : l'animation boucle, celle
      qu'on a ratée revient par le bas. À quatre ans on ne perd pas.
      ============================================================ */
+  /* Six bonbons. Chaque couleur porte son cœur clair et son bord soutenu :
+     c'est l'écart entre les deux qui donne le volume de la bille de verre. */
   var COULEURS_BULLES = [
-    { nom: 'bleu', c: '#3fa3c4' },
-    { nom: 'rouge', c: '#e0453c' },
-    { nom: 'jaune', c: '#f7c518' },
-    { nom: 'vert', c: '#4f8a3d' },
-    { nom: 'violet', c: '#8a79c4' }
+    { nom: 'rouge',  c: '#ff5a5f', f: '#b8232c' },
+    { nom: 'bleu',   c: '#3d8bff', f: '#1a3fa8' },
+    { nom: 'vert',   c: '#3ed47f', f: '#117a42' },
+    { nom: 'orange', c: '#ff9a3d', f: '#c25a08' },
+    { nom: 'rose',   c: '#ff6bbd', f: '#b81f78' },
+    { nom: 'cyan',   c: '#35d6e0', f: '#0b7f90' }
   ];
 
-  function bulleSVG(c) {
-    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-      '<circle cx="50" cy="50" r="43" fill="' + c + '" fill-opacity=".5"' +
-      ' stroke="#3a2a22" stroke-width="4.5"/>' +
-      '<ellipse cx="35" cy="32" rx="14" ry="9" fill="#fff" fill-opacity=".8"' +
-      ' transform="rotate(-28 35 32)"/>' +
-      '<circle cx="63" cy="66" r="4.5" fill="#fff" fill-opacity=".45"/></svg>';
+  /* La bulle « bonbon ». Trois choses font le verre, et pas une de moins :
+     un dégradé radial décentré vers le haut-gauche, un reflet spéculaire
+     franc au même endroit, et une ombre interne en bas à droite. Le halo
+     coloré autour détache la bulle du ciel de nuit. */
+  var nBulle = 0;
+  function bulleSVG(col) {
+    var id = 'b' + (++nBulle);
+    var clair = col.c, fonce = col.f || col.c;
+    return '<svg viewBox="-12 -12 124 124" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+      '<radialGradient id="g' + id + '" cx="34%" cy="30%" r="72%">' +
+        '<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>' +
+        '<stop offset="14%" stop-color="' + clair + '" stop-opacity=".75"/>' +
+        '<stop offset="62%" stop-color="' + clair + '"/>' +
+        '<stop offset="100%" stop-color="' + fonce + '"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="h' + id + '" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="62%" stop-color="' + clair + '" stop-opacity=".55"/>' +
+        '<stop offset="100%" stop-color="' + clair + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="60" fill="url(#h' + id + ')"/>' +
+      '<circle cx="50" cy="50" r="46" fill="url(#g' + id + ')"/>' +
+      /* l'ombre interne en bas à droite : la bille a une épaisseur */
+      '<path d="M 50,96 A 46,46 0 0 0 96,50 A 54,54 0 0 1 50,96 Z"' +
+      ' fill="' + fonce + '" opacity=".45"/>' +
+      /* le reflet spéculaire, en haut à gauche, franc et net */
+      '<ellipse cx="34" cy="30" rx="15" ry="10" fill="#fff" fill-opacity=".92"' +
+      ' transform="rotate(-30 34 30)"/>' +
+      '<circle cx="66" cy="68" r="5" fill="#fff" fill-opacity=".40"/></svg>';
   }
 
   function jeuBulles(zone, n, api) {
@@ -1855,7 +1910,12 @@
     var combien = [5, 6, 7, 8][Math.min(3, niv)];
     var vitesse = [8.5, 7.5, 6.5, 5.5][Math.min(3, niv)];
 
-    var palette = piocher(COULEURS_BULLES, trier ? Math.min(3, 1 + niv) : 1);
+    /* Quand il faut trier, la palette se limite à deux ou trois couleurs,
+       sinon la consigne devient un jeu de recherche. Quand il n'y a rien à
+       trier — niveau 0, « éclate-les toutes » —, on sort les six : il n'y a
+       aucune raison de montrer cinq bulles de la même couleur. */
+    var palette = piocher(COULEURS_BULLES,
+      trier ? Math.min(3, 1 + niv) : COULEURS_BULLES.length);
     var bonne = palette[0];
     api.consigne(trier ? t('bulConsigneCouleur', t('couleurs')[bonne.nom])
       : t('bulConsigne', combien));
@@ -1866,16 +1926,26 @@
     for (var i = 0; i < combien; i++) {
       /* on garantit d'abord assez de bonnes bulles, le reste est mélangé :
          sans cela une manche pouvait n'en contenir aucune de la bonne couleur */
-      var col = (!trier || i < Math.max(3, Math.ceil(combien / 2)))
-        ? bonne : palette[entier(1, palette.length - 1)];
-      var bon = col.nom === bonne.nom;
+      var col, bon;
+      if (!trier) {
+        /* toutes sont à éclater : chacune prend sa propre couleur */
+        col = palette[i % palette.length];
+        bon = true;
+      } else {
+        col = i < Math.max(3, Math.ceil(combien / 2))
+          ? bonne : palette[entier(1, palette.length - 1)];
+        bon = col.nom === bonne.nom;
+      }
       if (bon) restantes++;
 
       var b = el('button', 'bulle' + (bon ? ' bonne' : ''));
       b.type = 'button';
-      b.innerHTML = bulleSVG(col.c);
+      b.innerHTML = bulleSVG(col);
       b.setAttribute('aria-label', t('couleurs')[col.nom]);
-      var taille = entier(62, 92);
+      /* Le brief fixe 72 px minimum dans les jeux : un doigt de quatre ans
+         vise mal, et une bulle ratée qui repasse est moins gaie qu'une bulle
+         touchée du premier coup. */
+      var taille = entier(72, 100);
       b.style.width = taille + 'px';
       b.style.height = taille + 'px';
 
@@ -2079,4 +2149,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-28a';
+(window.VERSIONS = window.VERSIONS || {})['games'] = 'livia-2026-12-28b';

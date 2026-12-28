@@ -567,8 +567,7 @@ assets/js/art.js            le moteur de dessin SVG (décors, personnages, objet
 assets/js/stories.js        les histoires (c'est ici qu'on écrit)
 assets/js/games.js          les douze jeux, leurs familles et leur cadre commun
 assets/js/app.js            navigation, couverture, Cover Flow, lecteur
-assets/fonts/               Fredoka et Literata (SIL Open Font License 1.1)
-assets/img/grain.png        le grain du papier, en surimpression
+assets/fonts/               Fredoka, Nunito et Andika (SIL Open Font License 1.1)
 sw.js                       le service worker : mise en cache et hors connexion
 assets/icons/               les icônes de l'application (visage de Livia)
 outils/ecrire-histoires.py  le format d'écriture compact, et son convertisseur
@@ -596,10 +595,62 @@ d'abord en gros trait d'encre puis remplie par-dessus. Le contour obtenu épouse
 l'**union** des formes, ce qui permet de coller une tête, un museau et deux oreilles
 sans jamais voir les traits de construction.
 
-Le grain de papier est un carré de bruit de 64 pixels, répété et posé en
-`multiply` par-dessus la page ; le tremblé du trait vient d'un `feTurbulence`
-qui déplace légèrement chaque contour. Deux effets qui coûtent presque rien et
-qui suffisent à sortir le dessin du rendu vectoriel trop lisse.
+Le tremblé du trait vient d'un `feTurbulence` qui déplace légèrement chaque
+contour : un effet qui ne coûte presque rien et qui suffit à sortir le dessin du
+rendu vectoriel trop lisse.
+
+### La charte : « conte de fées moderne et tactile »
+
+L'app a d'abord eu l'identité d'un magazine de BD : bandeau rouge, logo
+KID CARTOON, grain de papier. Elle a basculé en décembre 2026 vers un **livre
+d'éveil féerique**. Tout part du bloc `:root` de `style.css`, qui est le point de
+passage unique de la couleur :
+
+| jeton | valeur | rôle |
+|---|---|---|
+| `--page` | `#fff9f2` | le crème, fond de toute l'app |
+| `--rose` | `#ff6b9e` | la couleur primaire, en **remplissage** |
+| `--rose-texte` | `#c62e63` | le même rose, assombri pour être **lu** |
+| `--or` | `#ffc83d` | les récompenses, les étoiles, l'onglet actif |
+| `--lavande` | `#9b7ede` | l'accent ; `--lavande-fonce` quand il porte du blanc |
+| `--ink` | `#3a2e4c` | le texte, prune profond — jamais de noir pur |
+| `--nuit-1` / `--nuit-2` | `#1f294d` → `#2c3a6b` | le ciel du jeu des bulles |
+| `--r-card` / `--r-btn` | 28px / 20px | les arrondis |
+| `--tap` / `--tap-jeu` | 56px / 72px | les cibles tactiles minimales |
+
+**Deux écarts assumés par rapport au brief**, pour une raison de lisibilité
+mesurée : le rose `#ff6b9e` ne donne que **2,6:1** sur le crème et **2,7:1**
+sous du blanc — sous le seuil AA de 4,5:1. Le rose reste donc une couleur de
+remplissage ; le texte qu'il porte est en prune (4,69:1), et le petit texte rose
+sur fond clair utilise `--rose-texte` (5,06:1). Les boutons lavande portent du
+blanc sur `--lavande-fonce` (4,98:1).
+
+Trois classes utilitaires portent la charte :
+
+- `.btn-magic` — le bouton « squishy » : une ombre pleine de 4 px fait
+  l'épaisseur, `:active` descend le bouton de 4 px et supprime l'ombre. Variante
+  `.lavande`.
+- `.card-storybook` — la carte de conte : crème, `--r-card`, bordure pastel de
+  2 px, ombre douce et diffuse.
+- `.bubble-glossy` — la bulle bonbon : dégradé radial, reflet spéculaire blanc
+  en haut à gauche, halo coloré.
+
+Les polices sont **embarquées**, jamais importées depuis Google : l'app doit
+fonctionner hors connexion, et l'appareil d'une enfant n'a pas à appeler un
+serveur extérieur à chaque démarrage. Fredoka porte les titres, Nunito le corps
+et les histoires, et **Andika** les lettres du module de tracé — c'est une police
+conçue pour l'alphabétisation, dont le `a` et le `g` ont la forme qu'on apprend
+à l'école.
+
+Deux pièges rencontrés en chemin, notés ici pour ne pas y retomber :
+
+1. Le ruban du tracé utilise un dégradé en `gradientUnits="userSpaceOnUse"`. En
+   unités de boîte (le défaut), la barre verticale d'un **L** a une largeur
+   nulle, et le dégradé ne peint rien du tout.
+2. L'étoile de départ porte sa position sur un `<g>` et son battement sur le
+   `<path>` qu'il contient. Sur un même élément, le `transform` CSS de
+   l'animation écrase l'attribut `transform` du SVG, et l'étoile reste collée
+   dans le coin.
 
 Les adresses suivent la lecture : `#/` la couverture, `#/histoires` les univers,
 `#/theme/emotions` un thème, `#/theme/emotions/peppa` un thème dans un univers,
