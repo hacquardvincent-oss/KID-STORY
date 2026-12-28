@@ -484,6 +484,27 @@ http://localhost:8000/outils/apercu-histoire.html
 http://localhost:8000/outils/apercu-histoire.html?u=peppa&s=plage
 ```
 
+### Les personnages peints
+
+Un personnage peut être servi par une **illustration peinte** plutôt que par son
+dessin vectoriel. Le registre `PEINTS` d'`art.js` associe un `personnage:pose` à
+un fichier de `assets/img/perso/` ; tant qu'une pose n'y figure pas, c'est le
+dessin qui répond. On migre donc personnage par personnage sans jamais casser les
+2891 planches.
+
+Chaque peinture est un canevas de **600 × 900** dont le **bord du bas est le point
+d'appui au sol** — exactement là où le moteur pose un personnage. Un personnage en
+l'air laisse du vide sous ses pieds dans son propre canevas, et il vole tout seul.
+
+**Le calage se fait sur l'écart entre les yeux, pas sur la hauteur.** C'est le seul
+repère constant d'une pose à l'autre : la hauteur varie légitimement (Livia assise
+est plus courte que debout) et le sommet du crâne dépend de la coiffure du jour.
+Normaliser sur la hauteur ferait grossir et rapetisser sa tête d'une case à
+l'autre — mesuré sur le premier lot : de −3 % à +40 %.
+
+La page unique n'a pas de dossier à côté d'elle : `construire-page-unique.js`
+incruste les peintures en `data:` URI dans la table `PEINT_DATA`.
+
 ### Relire des dessins venus d'ailleurs
 
 Les personnages peuvent être confiés à un générateur d'images plutôt que dessinés

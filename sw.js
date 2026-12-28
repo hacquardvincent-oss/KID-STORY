@@ -9,7 +9,7 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-12-28b';
+var VERSION = 'livia-2026-12-28c';
 
 var FICHIERS = [
   './',
@@ -30,7 +30,14 @@ var FICHIERS = [
   './assets/icons/icone-192.png',
   './assets/icons/icone-512.png',
   './assets/icons/icone-maskable-512.png',
-  './assets/icons/apple-touch-icon.png'
+  './assets/icons/apple-touch-icon.png',
+  './assets/img/perso/livia-hold.webp',
+  './assets/img/perso/livia-jump.webp',
+  './assets/img/perso/livia-point.webp',
+  './assets/img/perso/livia-run.webp',
+  './assets/img/perso/livia-shrug.webp',
+  './assets/img/perso/livia-sit.webp',
+  './assets/img/perso/livia-wave.webp'
 ];
 
 /* addAll() est tout ou rien, et on y tient : si un seul fichier manquait,

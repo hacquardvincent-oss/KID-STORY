@@ -19,6 +19,22 @@ const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const b64 = (p) => fs.readFileSync(path.join(ROOT, p)).toString('base64');
 
+/* --- les peintures des personnages deviennent des data: URI ---
+   art.js les charge depuis assets/img/perso/ ; dans un fichier unique ce
+   dossier n'existe pas, alors on remplit sa table d'incrustation. */
+function peinturesIncrustees() {
+  const dir = path.join(ROOT, 'assets/img/perso');
+  if (!fs.existsSync(dir)) return '';
+  const fichiers = fs.readdirSync(dir).filter((f) => /\.(webp|png)$/i.test(f)).sort();
+  if (!fichiers.length) return '';
+  const table = fichiers.map((f) => {
+    const type = /\.webp$/i.test(f) ? 'image/webp' : 'image/png';
+    return JSON.stringify(f) + ':"data:' + type + ';base64,' + b64('assets/img/perso/' + f) + '"';
+  }).join(',');
+  return '\n;(function(){var d=Art&&Art.peintData;if(d){var t={' + table +
+    '};for(var k in t)d[k]=t[k];}})();\n';
+}
+
 /* --- CSS : polices et images deviennent des data: URI --- */
 let css = read('assets/css/style.css');
 css = css.replace(/url\('\.\.\/fonts\/([^']+)'\)/g, (_, file) =>
@@ -35,8 +51,10 @@ const content = body
 
 /* --- JavaScript --- */
 /* même ordre que dans index.html : app.js a besoin de Jeux au démarrage */
-const js = ['assets/js/filet.js', 'assets/js/art.js', 'assets/js/stories.js', 'assets/js/games.js', 'assets/js/app.js']
-  .map(read).join('\n');
+const js = ['assets/js/filet.js', 'assets/js/art.js'].map(read).join('\n')
+  /* les peintures s'incrustent juste après art.js, qui expose la table */
+  + peinturesIncrustees()
+  + ['assets/js/stories.js', 'assets/js/games.js', 'assets/js/app.js'].map(read).join('\n');
 
 /* --- assemblage ---
    Volontairement sans <html>/<head>/<body> : le fichier reste

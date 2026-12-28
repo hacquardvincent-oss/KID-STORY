@@ -1871,6 +1871,43 @@
      RENDU DE SCÈNE
      ============================================================ */
 
+  /* ---------- les personnages peints ----------
+     Un personnage peut être servi par une illustration peinte plutôt que par
+     son dessin vectoriel. Le registre est vide par défaut : tant qu'une pose
+     n'a pas sa peinture, c'est le dessin qui répond. On migre donc personnage
+     par personnage, sans jamais casser les 2891 planches.
+
+     Chaque peinture est un canevas de 600 × 900 dont le bord du bas est le
+     point d'appui au sol : c'est exactement ainsi que le moteur pose les
+     personnages. Un personnage en l'air laisse du vide sous ses pieds dans
+     son propre canevas, et il vole tout seul. */
+  var PEINTS = {
+    /* Livia, sept poses peintes. Les cinq qui manquent — stand, armsup,
+       quatrepattes, sleep, swim — tombent encore sur le dessin vectoriel. */
+    'livia:wave':  { f: 'livia-wave.webp',  w: 600, h: 900 },
+    'livia:jump':  { f: 'livia-jump.webp',  w: 600, h: 900 },
+    'livia:point': { f: 'livia-point.webp', w: 600, h: 900 },
+    'livia:shrug': { f: 'livia-shrug.webp', w: 600, h: 900 },
+    'livia:sit':   { f: 'livia-sit.webp',   w: 600, h: 900 },
+    'livia:run':   { f: 'livia-run.webp',   w: 600, h: 900 },
+    'livia:hold':  { f: 'livia-hold.webp',  w: 600, h: 900 }
+  };
+  var PEINT_DOSSIER = 'assets/img/perso/';
+  var PEINT_K = 0.30;        /* unités de scène par pixel de canevas */
+  /* La page unique n'a pas de dossier à côté d'elle : le constructeur
+     remplit cette table avec les peintures incrustées en data: URI. */
+  var PEINT_DATA = {};
+
+  function peinture(t, pose) {
+    return PEINTS[t + ':' + (pose || 'stand')] || null;
+  }
+
+  function imagePeinte(p) {
+    var w = p.w * PEINT_K, h = p.h * PEINT_K;
+    return '<image href="' + (PEINT_DATA[p.f] || PEINT_DOSSIER + p.f) + '" x="' + (-w / 2) + '" y="' + (-h) +
+      '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"/>';
+  }
+
   function renderItems(list) {
     var out = '', i;
     if (!list) return '';
@@ -1882,8 +1919,9 @@
       var sx = it.flip ? -sc : sc;
       var rot = it.rot ? ' rotate(' + it.rot + ')' : '';
       var op = it.op !== undefined ? ' opacity="' + it.op + '"' : '';
+      var peint = peinture(it.t, it.pose);
       out += '<g transform="translate(' + (it.x || 0) + ',' + (it.y || 0) + ') scale(' + sx + ',' + sc + ')' + rot + '"' + op + '>' +
-        ombre(it.t, it.pose) + fn(it) + '</g>';
+        ombre(it.t, it.pose) + (peint ? imagePeinte(peint) : fn(it)) + '</g>';
     }
     return out;
   }
@@ -2089,6 +2127,8 @@
     sticker: stickerSVG,
     items: function () { return ITEMS; },
     vignette: vignette,
+    peints: PEINTS,
+    peintData: PEINT_DATA,
     INK: INK,
     W: VW,
     H: VH,
@@ -2099,4 +2139,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28b';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28c';
