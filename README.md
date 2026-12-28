@@ -492,9 +492,22 @@ un fichier de `assets/img/perso/` ; tant qu'une pose n'y figure pas, c'est le
 dessin qui répond. On migre donc personnage par personnage sans jamais casser les
 2891 planches.
 
-Chaque peinture est un canevas de **600 × 900** dont le **bord du bas est le point
-d'appui au sol** — exactement là où le moteur pose un personnage. Un personnage en
-l'air laisse du vide sous ses pieds dans son propre canevas, et il vole tout seul.
+Chaque peinture est un canevas de **600 pixels de large** dont le **bord du bas est le
+point d'appui au sol** — exactement là où le moteur pose un personnage. Un personnage en
+l'air laisse du vide sous ses pieds dans son propre canevas, et il vole tout seul. Le vide
+au-dessus de la tête, lui, est rogné : sinon la boîte mesurée déborde la figure.
+
+**L'échelle se cale sur la tête du casting, pas sur la stature.** Une figure à deux têtes
+a une tête bien plus grosse qu'une figure à deux têtes et demie ; à hauteur égale, elle
+écrase le reste de la distribution. Le facteur est `PEINT_K = 0,26` : la tête peinte fait
+105 unités contre 98 pour les dessins, et la stature 200 — Livia reste une petite fille à
+côté de Peppa au lieu de lui disputer la case.
+
+Le registre n'est **pas tenu à la main** : `node outils/indexer-peintures.js` relit le
+dossier, lit l'en-tête de chaque image pour en connaître le canevas, et réécrit le bloc
+`PEINTS` d'`art.js` et la liste du service worker. C'est la seule commande à lancer après
+avoir déposé de nouvelles peintures. Elle ne touche pas la version du service worker : ça
+reste à faire à la main.
 
 **Le calage se fait sur l'écart entre les yeux, pas sur la hauteur.** C'est le seul
 repère constant d'une pose à l'autre : la hauteur varie légitimement (Livia assise
@@ -623,6 +636,7 @@ outils/verifier-compo.js    personnages hors cadre ou l'un sur l'autre
 outils/verifier-langue.js   relit la copie des trois langues
 outils/verifier-choix.js    contrôle le réseau des histoires à choix
 outils/verifier-dessins.js  relit les illustrations reçues d'un générateur
+outils/indexer-peintures.js tient à jour le registre des personnages peints
 outils/traductions.js       où en sont l'espagnol et l'anglais
 outils/essai-service-worker.js    teste le garde-fou du cache (voir DEPLOIEMENT.md)
 outils/construire-page-unique.js  replie tout le site dans un fichier

@@ -1881,19 +1881,26 @@
      point d'appui au sol : c'est exactement ainsi que le moteur pose les
      personnages. Un personnage en l'air laisse du vide sous ses pieds dans
      son propre canevas, et il vole tout seul. */
+  /* <<< peintures : bloc tenu par outils/indexer-peintures.js >>> */
   var PEINTS = {
-    /* Livia, sept poses peintes. Les cinq qui manquent — stand, armsup,
-       quatrepattes, sleep, swim — tombent encore sur le dessin vectoriel. */
-    'livia:wave':  { f: 'livia-wave.webp',  w: 600, h: 900 },
-    'livia:jump':  { f: 'livia-jump.webp',  w: 600, h: 900 },
-    'livia:point': { f: 'livia-point.webp', w: 600, h: 900 },
-    'livia:shrug': { f: 'livia-shrug.webp', w: 600, h: 900 },
-    'livia:sit':   { f: 'livia-sit.webp',   w: 600, h: 900 },
-    'livia:run':   { f: 'livia-run.webp',   w: 600, h: 900 },
-    'livia:hold':  { f: 'livia-hold.webp',  w: 600, h: 900 }
+    'livia:hold': { f: 'livia-hold.webp', w: 600, h: 759 },
+    'livia:jump': { f: 'livia-jump.webp', w: 600, h: 821 },
+    'livia:point': { f: 'livia-point.webp', w: 600, h: 769 },
+    'livia:run': { f: 'livia-run.webp', w: 600, h: 761 },
+    'livia:shrug': { f: 'livia-shrug.webp', w: 600, h: 755 },
+    'livia:sit': { f: 'livia-sit.webp', w: 600, h: 630 },
+    'livia:wave': { f: 'livia-wave.webp', w: 600, h: 768 }
   };
+  /* <<< fin des peintures >>> */
   var PEINT_DOSSIER = 'assets/img/perso/';
-  var PEINT_K = 0.30;        /* unités de scène par pixel de canevas */
+  /* L'échelle des peintures. Elle ne se déduit pas de la hauteur du dessin
+     qu'elle remplace : une figure à deux têtes a une tête bien plus grosse
+     qu'une figure à deux têtes et demie, et à hauteur égale elle écrase le
+     reste de la distribution. On cale donc sur la TÊTE du reste du casting
+     — 98 unités — et non sur la stature. 0,26 donne une tête de 105 unités
+     et une stature de 200 : Livia redevient une petite fille à côté de
+     Peppa, au lieu de lui disputer la case. */
+  var PEINT_K = 0.26;
   /* La page unique n'a pas de dossier à côté d'elle : le constructeur
      remplit cette table avec les peintures incrustées en data: URI. */
   var PEINT_DATA = {};
@@ -2114,12 +2121,14 @@
   function stickerSVG(it) {
     var fn = ITEMS[it.t];
     if (!fn) return '';
+    var peintV = peinture(it.t, it.pose);
     var sc = it.ds === undefined ? 1 : it.ds;
     var y = it.dy === undefined ? 180 : it.dy;
     var x = 100 + (it.dx || 0);
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" ' +
       'preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + (it.nom || '') + '">' +
-      '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">' + fn(it) + '</g></svg>';
+      '<g transform="translate(' + x + ',' + y + ') scale(' + sc + ')">' +
+      (peintV ? imagePeinte(peintV) : fn(it)) + '</g></svg>';
   }
 
   global.Art = {
@@ -2139,4 +2148,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28c';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28d';
