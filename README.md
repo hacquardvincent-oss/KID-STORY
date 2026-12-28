@@ -484,6 +484,28 @@ http://localhost:8000/outils/apercu-histoire.html
 http://localhost:8000/outils/apercu-histoire.html?u=peppa&s=plage
 ```
 
+### Relire des dessins venus d'ailleurs
+
+Les personnages peuvent être confiés à un générateur d'images plutôt que dessinés
+à la main dans `art.js`. Ces modèles produisent nativement du pixel : quand on leur
+demande du SVG, on reçoit souvent un **PNG déguisé** — une image bitmap encodée en
+base64 à l'intérieur d'un fichier `.svg` — ou une **vectorisation automatique** à
+plusieurs dizaines de milliers de chemins. Les deux passent pour du SVG, et ruinent
+l'app : l'un par le poids, l'autre par la lenteur à l'affichage.
+
+```bash
+node outils/verifier-dessins.js <dossier> [personnage]
+```
+
+Le script relit un dossier de `.svg` et signale le faux SVG, la vectorisation
+automatique, le `viewBox` absent, les pieds qui ne touchent pas le bord du bas du
+canevas — un personnage qui flotte lévitera dans les 2891 planches, puisque le
+moteur le pose par son point d'appui au sol — et une taille qui saute d'une pose à
+l'autre. En lui donnant un nom de personnage, il dit aussi quelles poses manquent
+par rapport à ce que les histoires appellent réellement.
+
+Il rend 0 si tout est intégrable, 1 sinon.
+
 ### Le filet
 
 Une app installée sur un téléphone ne se débogue pas. Quand elle casse, elle
@@ -579,6 +601,7 @@ outils/verifier-vocabulaire.js    décors et objets qui existent vraiment
 outils/verifier-compo.js    personnages hors cadre ou l'un sur l'autre
 outils/verifier-langue.js   relit la copie des trois langues
 outils/verifier-choix.js    contrôle le réseau des histoires à choix
+outils/verifier-dessins.js  relit les illustrations reçues d'un générateur
 outils/traductions.js       où en sont l'espagnol et l'anglais
 outils/essai-service-worker.js    teste le garde-fou du cache (voir DEPLOIEMENT.md)
 outils/construire-page-unique.js  replie tout le site dans un fichier
