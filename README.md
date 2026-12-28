@@ -503,6 +503,10 @@ a une tête bien plus grosse qu'une figure à deux têtes et demie ; à hauteur 
 105 unités contre 98 pour les dessins, et la stature 200 — Livia reste une petite fille à
 côté de Peppa au lieu de lui disputer la case.
 
+Les dessins se produisent avec `outils/generation/` — voir son `LISEZMOI.md`. En deux
+temps obligatoirement : tout un personnage est sorti, **puis** calé, parce que caler une
+pose demande de la comparer à ses sœurs.
+
 Le registre n'est **pas tenu à la main** : `node outils/indexer-peintures.js` relit le
 dossier, lit l'en-tête de chaque image pour en connaître le canevas, et réécrit le bloc
 `PEINTS` d'`art.js` et la liste du service worker. C'est la seule commande à lancer après

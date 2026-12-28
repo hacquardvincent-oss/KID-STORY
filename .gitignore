@@ -1,3 +1,6 @@
 # Construit par outils/construire-deploiement.js à chaque déploiement
 # Cloudflare Pages. Rien à versionner : c'est une copie du dépôt.
 public/
+__pycache__/
+*.pyc
+outils/generation/brut/

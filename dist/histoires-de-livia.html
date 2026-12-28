@@ -3684,24 +3684,39 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   };
   /* <<< fin des peintures >>> */
   var PEINT_DOSSIER = 'assets/img/perso/';
-  /* L'échelle des peintures. Elle ne se déduit pas de la hauteur du dessin
-     qu'elle remplace : une figure à deux têtes a une tête bien plus grosse
-     qu'une figure à deux têtes et demie, et à hauteur égale elle écrase le
-     reste de la distribution. On cale donc sur la TÊTE du reste du casting
-     — 98 unités — et non sur la stature. 0,26 donne une tête de 105 unités
-     et une stature de 200 : Livia redevient une petite fille à côté de
-     Peppa, au lieu de lui disputer la case. */
-  var PEINT_K = 0.26;
+
+  /* L'échelle des peintures, personnage par personnage.
+
+     Elle ne se déduit pas de la hauteur du dessin qu'elle remplace : une
+     figure à deux têtes a une tête bien plus grosse qu'une figure à deux
+     têtes et demie, et à hauteur égale elle écrase le reste de la
+     distribution. On cale sur la TÊTE du reste du casting — 98 unités —
+     et non sur la stature. 0,26 donne à Livia une tête de 105 unités et
+     une stature de 200 : une petite fille à côté de Peppa, au lieu de lui
+     disputer la case.
+
+     Le calage à l'intérieur d'un même personnage est automatique : toutes
+     ses poses sont mises au même écart entre les yeux avant d'arriver ici.
+     Le calage ENTRE personnages ne l'est pas, et ne peut pas l'être — les
+     yeux de Peppa ne sont pas écartés comme ceux d'Olaf. C'est un jugement,
+     posé une fois par personnage en regardant une planche. */
+  var PEINT_K = 0.26;                 /* à défaut d'une valeur propre */
+  var PEINT_ECHELLE = {
+    livia: 0.26
+  };
   /* La page unique n'a pas de dossier à côté d'elle : le constructeur
      remplit cette table avec les peintures incrustées en data: URI. */
   var PEINT_DATA = {};
 
   function peinture(t, pose) {
-    return PEINTS[t + ':' + (pose || 'stand')] || null;
+    var p = PEINTS[t + ':' + (pose || 'stand')];
+    if (!p) return null;
+    if (p.k === undefined) p.k = PEINT_ECHELLE[t] || PEINT_K;
+    return p;
   }
 
   function imagePeinte(p) {
-    var w = p.w * PEINT_K, h = p.h * PEINT_K;
+    var w = p.w * p.k, h = p.h * p.k;
     return '<image href="' + (PEINT_DATA[p.f] || PEINT_DOSSIER + p.f) + '" x="' + (-w / 2) + '" y="' + (-h) +
       '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"/>';
   }
