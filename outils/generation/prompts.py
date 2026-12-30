@@ -22,11 +22,13 @@ importe ce fichier, et prompts-v2.md en est la version à coller à la main.
 Le plus efficace reste de joindre une image déjà réussie en référence.
 """
 
-STYLE = (
+_TETE = (
     "Illustration pour album jeunesse, aquarelle douce et crayon de couleur, "
     "style livre d'éveil, contour fin et chaleureux de la couleur du sujet, "
     "couleurs pastel lumineuses.\n\n"
+)
 
+PROPORTIONS_ENFANT = (
     "PROPORTIONS, à respecter strictement : silhouette de tout-petit, pas "
     "d'enfant. Le MENTON du personnage arrive exactement à la MOITIÉ de la "
     "hauteur totale, cheveux compris. La tête fait donc la moitié du "
@@ -34,7 +36,27 @@ STYLE = (
     "rondes, membres courts et potelés, grands yeux. Si le personnage "
     "ressemble à un enfant de six ans élancé, c'est raté : il doit ressembler "
     "à un bébé de deux ans.\n\n"
+)
 
+# Les adultes du casting ne peuvent pas prendre le bloc ci-dessus : le menton
+# à mi-hauteur donne une tête grosse comme la moitié du corps, ce qui lit
+# « nain », pas « grand-mère ». Il leur faut leur propre repère.
+#
+# La STATURE, elle, n'est pas dans le prompt, et c'est volontaire : l'app règle
+# la taille relative de chaque personnage dans PEINT_ECHELLE, après coup. Une
+# peinture arrive dans son propre cadre, et seul le code sait de combien la
+# réduire. Demander une hauteur au modèle ne servirait à rien et l'embrouillerait.
+PROPORTIONS_ADULTE = (
+    "PROPORTIONS, à respecter strictement : adulte de livre d'éveil, dessiné "
+    "tout en rondeur. Le MENTON arrive au QUART de la hauteur totale depuis le "
+    "haut du crâne : la tête fait donc un quart du personnage, pas la moitié. "
+    "Épaules douces, membres arrondis, aucune silhouette élancée ni "
+    "musclée. Grands yeux bienveillants. Si le personnage a la tête grosse "
+    "comme la moitié du corps, c'est raté : ce serait un nain, pas un adulte. "
+    "S'il est mince et réaliste, c'est raté aussi.\n\n"
+)
+
+_FIN = (
     "CADRAGE : personnage ENTIER, du haut des cheveux jusqu'au bout des pieds, "
     "rien de coupé. De face sauf indication contraire. Centré, avec de la "
     "marge de tous les côtés. Debout, pieds posés, sauf indication "
@@ -43,6 +65,9 @@ STYLE = (
     "FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, "
     "sans motif. UN SEUL personnage dans l'image."
 )
+
+STYLE = _TETE + PROPORTIONS_ENFANT + _FIN
+STYLE_ADULTE = _TETE + PROPORTIONS_ADULTE + _FIN
 
 POSES = {
     "armsup":        "les deux bras levés en l'air, grande joie, célébration",
@@ -85,12 +110,15 @@ PERSOS = {
         "desc": "Fillette. La même que livia : cheveux BLONDS très bouclés, peau claire. Robe de princesse LAVANDE à galon crème, petite couronne dorée.",
     },
     "maman": {
+        "adulte": True,
         "desc": "Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.",
     },
     "papa": {
+        "adulte": True,
         "desc": "Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.",
     },
     "mamie": {
+        "adulte": True,
         "desc": "Femme âgée. Cheveux BLANCS au carré, lunettes rondes. Robe lavande, chaussures plates.",
     },
     "pablo": {
@@ -176,7 +204,7 @@ PERSOS = {
 def prompt(nom, pose):
     """Le prompt complet pour un personnage dans une pose."""
     p = PERSOS[nom]
-    bouts = [STYLE, p["desc"], POSES[pose]]
+    bouts = [STYLE_ADULTE if p.get("adulte") else STYLE, p["desc"], POSES[pose]]
     if p.get("interdit"):
         bouts.append(p["interdit"])
     return "\n\n".join(bouts)

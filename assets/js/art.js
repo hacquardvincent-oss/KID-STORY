@@ -1941,7 +1941,21 @@
      remplit cette table avec les peintures incrustées en data: URI. */
   var PEINT_DATA = {};
 
-  function peinture(t, pose) {
+  /* Les univers ne se mélangent pas.
+
+     Une scène peut demander la nouvelle charte en posant « peint: true ».
+     Elle reçoit alors le décor peint et toutes les peintures disponibles.
+     Sans ce drapeau, seuls les personnages de PEINT_PARTOUT sont peints :
+     c'est l'état des six univers d'origine, figé pour qu'ils ne bougent plus.
+
+     Sans cette porte, peindre Juliette pour le nouvel univers la peindrait
+     aussi dans « copines » et dans « le grand mélange », où tout le reste est
+     resté vectoriel — et l'essai des décors a montré que ce mélange-là est
+     pire que l'un ou l'autre pur. */
+  var PEINT_PARTOUT = { livia: 1 };
+
+  function peinture(t, pose, peint) {
+    if (!peint && !PEINT_PARTOUT[t]) return null;
     var p = PEINTS[t + ':' + (pose || 'stand')];
     if (!p) return null;
     if (p.k === undefined) p.k = PEINT_ECHELLE[t] || PEINT_K;
@@ -1954,7 +1968,7 @@
       '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMax meet"/>';
   }
 
-  function renderItems(list) {
+  function renderItems(list, peint) {
     var out = '', i;
     if (!list) return '';
     for (i = 0; i < list.length; i++) {
@@ -1965,9 +1979,9 @@
       var sx = it.flip ? -sc : sc;
       var rot = it.rot ? ' rotate(' + it.rot + ')' : '';
       var op = it.op !== undefined ? ' opacity="' + it.op + '"' : '';
-      var peint = peinture(it.t, it.pose);
+      var pe = peinture(it.t, it.pose, peint);
       out += '<g transform="translate(' + (it.x || 0) + ',' + (it.y || 0) + ') scale(' + sx + ',' + sc + ')' + rot + '"' + op + '>' +
-        ombre(it.t, it.pose) + (peint ? imagePeinte(peint) : fn(it)) + '</g>';
+        ombre(it.t, it.pose) + (pe ? imagePeinte(pe) : fn(it)) + '</g>';
     }
     return out;
   }
@@ -1980,11 +1994,11 @@
     /* le dessin : décor, personnages, objets.
        Le mode « à colorier » ignore le décor peint : on ne colorie pas une
        aquarelle. Il retombe sur le dessin vectoriel, qui a des zones. */
-    var art = opts.contour ? '' : (decorPeint(s) || bgFn(s));
+    var art = opts.contour ? '' : ((s.peint && decorPeint(s)) || bgFn(s));
     if (s.neige) art += flocons(s.neige === true ? 26 : s.neige);
-    art += renderItems(s.back);
-    art += renderItems(s.items);
-    art += renderItems(s.front);
+    art += renderItems(s.back, s.peint);
+    art += renderItems(s.items, s.peint);
+    art += renderItems(s.front, s.peint);
 
     /* le lettrage : bruitages et bulles, laissés nets */
     var letters = '';
@@ -2162,7 +2176,7 @@
   function stickerSVG(it) {
     var fn = ITEMS[it.t];
     if (!fn) return '';
-    var peintV = peinture(it.t, it.pose);
+    var peintV = peinture(it.t, it.pose, it.peint);
     var sc = it.ds === undefined ? 1 : it.ds;
     var y = it.dy === undefined ? 180 : it.dy;
     var x = 100 + (it.dx || 0);

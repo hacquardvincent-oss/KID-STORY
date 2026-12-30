@@ -1,6 +1,6 @@
 # Produire les dessins des personnages
 
-Neuf fichiers, et un ordre à respecter.
+Onze fichiers, et un ordre à respecter.
 
 | fichier | rôle |
 |---|---|
@@ -8,6 +8,8 @@ Neuf fichiers, et un ordre à respecter.
 | `prompts-v2.md` | la même chose à coller à la main dans Gemini |
 | `prompts-decors.md` | les 37 décors : contraintes, lieux, moments, ordre |
 | `decor.py` | prépare un décor peint : marge de papier retirée, recadrage 10:7 |
+| `lot-univers-neuf.py` | les 41 prompts du casting du nouvel univers |
+| `prompts-univers-neuf.md` | ces 41 prompts, à coller un par un dans Gemini |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
 | `detourer.py` | enlève le fond uni et rend l'image transparente |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
