@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 outils/generation/brut/
 dist/echelles/
+dist/tetes/

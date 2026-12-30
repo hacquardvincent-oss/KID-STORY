@@ -1,13 +1,15 @@
 # Produire les dessins des personnages
 
-Cinq fichiers, et un ordre à respecter.
+Sept fichiers, et un ordre à respecter.
 
 | fichier | rôle |
 |---|---|
 | `prompts.py` | **la source unique des prompts** : style, poses, descriptions |
 | `prompts-v2.md` | la même chose à coller à la main dans Gemini |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
+| `detourer.py` | enlève le fond uni et rend l'image transparente |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
+| `echelle.py` | propose le k d'un personnage face au reste du casting |
 | `preparer.py` | cale tout un lot et l'écrit au format de l'app |
 | `verifier.py` | relit le lot et signale ce qui cloche |
 
@@ -15,12 +17,14 @@ Cinq fichiers, et un ordre à respecter.
 export OPENAI_API_KEY=...
 cd outils/generation
 python3 lot-peppa.py brut/
-python3 preparer.py brut/ ../../assets/img/perso/
+python3 detourer.py brut/ detoure/          # si le fond n'est pas déjà transparent
+python3 preparer.py detoure/ ../../assets/img/perso/
 python3 verifier.py ../../assets/img/perso/
 cd ../.. && node outils/indexer-peintures.js
 ```
 
-Dépendances : `pip install requests pillow rembg numpy`.
+Dépendances : `pip install requests pillow numpy`. Pas de `rembg` :
+`detourer.py` suffit sur un fond uni, et pèse 170 Mo de moins.
 
 ## Pourquoi deux temps, et non un seul
 
@@ -131,3 +135,23 @@ numéro ne dit pas quelle pose c'est, donc il faut rouvrir chaque fichier pour
 le renommer. Sur 209 dessins c'est une soirée perdue — et une pose mal nommée
 ne se voit pas : le personnage apparaît simplement dans la mauvaise case, au
 milieu d'une histoire que personne ne relit.
+
+
+## L'échelle entre personnages, qui ne se mesure pas
+
+L'écart entre les yeux cale les poses d'un même personnage. Entre deux
+personnages il ne dit rien : un cochon a les yeux bien plus écartés qu'une
+fillette à taille égale, et normaliser tout le casting dessus mettrait Peppa à
+la moitié de la taille de Livia.
+
+J'ai essayé de mesurer la tête des deux côtés pour en tirer le rapport. Ça ne
+marche pas : les têtes vectorielles sont larges et basses — 151 unités de large
+pour 98 de haut sur Livia — et les têtes peintes étroites et hautes. Caler sur
+la largeur donne k = 0,43 là où caler sur la hauteur donne 0,26, et rien ne
+tranche entre les deux.
+
+`echelle.py` s'appuie donc sur ce qui reste vrai : les peintures partagent un
+seul style, l'écart avec le vectoriel est une constante du style. Mesurée une
+fois sur Livia, elle vaut 0,74 — une peinture se rend 26 % plus petite que le
+dessin qu'elle remplace. Le chiffre rendu est un point de départ ; c'est
+`comparer-echelles.js` et l'œil qui tranchent.

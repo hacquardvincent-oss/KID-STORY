@@ -77,6 +77,17 @@ def _taches(masque_sombre):
 
 def ecart_des_yeux(im):
     """L'écart entre les centres des deux yeux, en pixels. None si introuvable."""
+    p = paire_des_yeux(im)
+    return p[0] if p else None
+
+
+def paire_des_yeux(im):
+    """(écart, x du milieu, y des yeux) en pixels, ou None.
+
+    Même mesure que `ecart_des_yeux`, mais qui rend aussi la position : les
+    outils d'échelle en ont besoin pour mesurer la largeur de la tête à la
+    bonne hauteur.
+    """
     m = _masque(im)
     ys, xs = np.nonzero(m)
     if not len(ys):
@@ -99,6 +110,21 @@ def ecart_des_yeux(im):
     if len(t) < 2:
         return None
 
+    def largeur_a(y):
+        """La largeur de la figure à cette hauteur — la tête, sur une pose debout.
+
+        Médiane sur quelques lignes : une mèche de cheveux ou une oreille isolée
+        ne doit pas décider à elle seule.
+        """
+        y = int(max(haut, min(bas, y)))
+        lignes = []
+        for dy in (-6, -3, 0, 3, 6):
+            r = y + dy
+            if haut <= r <= bas and m[r].any():
+                col = np.nonzero(m[r])[0]
+                lignes.append(col.max() - col.min() + 1)
+        return float(np.median(lignes)) if lignes else float(droite - gauche + 1)
+
     # Deux yeux : deux taches de taille comparable, à la même hauteur,
     # côte à côte, et pas démesurées. On essaie toutes les paires et on
     # garde la plus plausible.
@@ -113,6 +139,12 @@ def ecart_des_yeux(im):
                 continue
             if ecart > hauteur * 0.45:          # trop loin : ce ne sont pas les yeux
                 continue
+            # Les yeux sont DANS la tête. La borne sur la hauteur du corps est
+            # trop lâche : sur une fillette de 2212 px elle autorisait 995 px
+            # d'écart, et la paire retenue était en fait les deux couettes.
+            # On la compare donc à la largeur de la figure à sa propre hauteur.
+            if ecart > largeur_a((a['y'] + b['y']) / 2) * 0.55:
+                continue
             if abs(a['y'] - b['y']) > ecart * 0.5:   # pas à la même hauteur
                 continue
             petit, grand = sorted((a['n'], b['n']))
@@ -121,5 +153,5 @@ def ecart_des_yeux(im):
             # score : on préfère deux taches grosses, bien alignées et symétriques
             score = petit - abs(a['y'] - b['y']) * 12
             if best is None or score > best[0]:
-                best = (score, ecart)
-    return best[1] if best else None
+                best = (score, ecart, (a['x'] + b['x']) / 2.0, (a['y'] + b['y']) / 2.0)
+    return best[1:] if best else None
