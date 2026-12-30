@@ -1,11 +1,12 @@
 # Produire les dessins des personnages
 
-Sept fichiers, et un ordre à respecter.
+Huit fichiers, et un ordre à respecter.
 
 | fichier | rôle |
 |---|---|
 | `prompts.py` | **la source unique des prompts** : style, poses, descriptions |
 | `prompts-v2.md` | la même chose à coller à la main dans Gemini |
+| `prompts-decors.md` | les 37 décors : contraintes, lieux, moments, ordre |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
 | `detourer.py` | enlève le fond uni et rend l'image transparente |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
