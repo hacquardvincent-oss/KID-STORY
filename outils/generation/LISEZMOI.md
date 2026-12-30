@@ -1,6 +1,6 @@
 # Produire les dessins des personnages
 
-Onze fichiers, et un ordre à respecter.
+Douze fichiers, et un ordre à respecter.
 
 | fichier | rôle |
 |---|---|
@@ -10,6 +10,7 @@ Onze fichiers, et un ordre à respecter.
 | `decor.py` | prépare un décor peint : marge de papier retirée, recadrage 10:7 |
 | `lot-univers-neuf.py` | les 41 prompts du casting du nouvel univers |
 | `prompts-univers-neuf.md` | ces 41 prompts, à coller un par un dans Gemini |
+| `manifeste.py` | confronte un dossier d'images brutes au lot attendu |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
 | `detourer.py` | enlève le fond uni et rend l'image transparente |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
@@ -21,6 +22,8 @@ Onze fichiers, et un ordre à respecter.
 export OPENAI_API_KEY=...
 cd outils/generation
 python3 lot-peppa.py brut/
+python3 manifeste.py brut/                  # ce qui manque, ce qui est mal nommé
+python3 manifeste.py brut/ --renommer       # applique les renommages proposés
 python3 detourer.py brut/ detoure/          # si le fond n'est pas déjà transparent
 python3 preparer.py detoure/ ../../assets/img/perso/
 python3 verifier.py ../../assets/img/perso/
@@ -29,6 +32,17 @@ cd ../.. && node outils/indexer-peintures.js
 
 Dépendances : `pip install requests pillow numpy`. Pas de `rembg` :
 `detourer.py` suffit sur un fond uni, et pèse 170 Mo de moins.
+
+## Un lot à plusieurs personnages
+
+`preparer.py` groupe par personnage et cale chaque groupe séparément : un lot
+de huit personnages se traite d'une seule commande, sans précaution.
+
+L'échelle, elle, est par personnage, et `echelle.py` ne la devine pas pour
+tout le monde. Depuis que les adultes ont leur propre bloc de proportions —
+tête au quart de la hauteur, pas à la moitié — le FACTEUR calibré sur Livia ne
+vaut plus pour mamie, maman et papa. Le script les laisse sans chiffre plutôt
+que d'en rendre un faux ; leur k se juge sur une planche.
 
 ## Pourquoi deux temps, et non un seul
 

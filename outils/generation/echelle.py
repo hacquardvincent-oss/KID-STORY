@@ -35,6 +35,17 @@ et que c'est la tête qui se compare d'un personnage à l'autre.
 Le chiffre rendu ici est un point de départ, pas un verdict :
 `node outils/comparer-echelles.js <personnage>` le montre dans une vraie case,
 et c'est là qu'on tranche.
+
+LES ADULTES ÉCHAPPENT À CE CALCUL. Tout ce qui précède tient sur une phrase :
+« les peintures partagent un seul style, donc un seul rapport tête/corps ».
+Ce n'est plus vrai. Depuis que mamie, maman et papa sont demandés avec la tête
+au QUART de leur hauteur au lieu de la moitié (voir PROPORTIONS_ADULTE dans
+prompts.py), leur écart au style vectoriel n'est plus celui de Livia, et le
+FACTEUR calibré sur elle ne s'applique pas à eux.
+
+Le script les signale au lieu de rendre un chiffre faux. Leur k se juge à
+l'œil, sur une planche, exactement comme celui de Livia l'a été — c'est une
+mesure de moins, pas une approximation de plus.
 """
 
 import os
@@ -44,6 +55,11 @@ import numpy as np
 from PIL import Image
 
 FACTEUR = 0.74           # l'écart de style, calibré sur Livia (voir plus haut)
+
+# Ceux dont le rapport tête/corps n'est pas celui de Livia : le FACTEUR ne
+# s'applique pas à eux. Tenu à la main, d'après le drapeau `adulte` de
+# prompts.py — on ne l'importe pas, pour que ce script reste utilisable seul.
+HORS_FACTEUR = {'maman', 'papa', 'mamie'}
 ECHELLE_RENDU = 4.0      # pixels par unité de scène dans dist/tetes/
 
 
@@ -74,6 +90,7 @@ def main():
     print('%-14s %-11s %-11s %-8s %s' % ('personnage', 'vecteur', 'peinture', 'k', 'pose'))
     print('-' * 58)
     sorties = {}
+    ajuger = []
     for nom in sorted(poses):
         vect = os.path.join(tetes, nom + '.png')
         if not os.path.exists(vect):
@@ -91,9 +108,20 @@ def main():
         if not hp:
             print('%-14s peinture vide' % nom)
             continue
+        if nom in HORS_FACTEUR:
+            print('%-14s %-11.0f %-11.0f %-8s %s' % (nom, hv, hp, 'à l\'œil', f))
+            ajuger.append(nom)
+            continue
         k = FACTEUR * hv / hp
         sorties[nom] = k
         print('%-14s %-11.0f %-11.0f %-8.3f %s' % (nom, hv, hp, k, f))
+
+    if ajuger:
+        print('\n%d adulte(s) sans chiffre : %s' % (len(ajuger), ', '.join(sorted(ajuger))))
+        print('Leur tête fait un quart de leur hauteur, pas la moitié : le FACTEUR')
+        print('calibré sur Livia ne vaut pas pour eux. Partir de la valeur de Livia')
+        print('et juger sur une planche :')
+        print('  node outils/comparer-echelles.js ' + ' '.join(sorted(ajuger)))
 
     if sorties:
         print('\nÀ reporter dans PEINT_ECHELLE, dans assets/js/art.js :\n')
