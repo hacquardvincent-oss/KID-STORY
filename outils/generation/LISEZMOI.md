@@ -11,7 +11,7 @@ Treize fichiers, et un ordre à respecter.
 | `lot-univers-neuf.py` | les 41 prompts du casting du nouvel univers |
 | `prompts-univers-neuf.md` | ces 41 prompts en entier, un par un |
 | `prompts-univers-neuf-compact.md` | **la forme à utiliser** : le style une fois, puis une ligne par image, décors compris |
-| `manifeste.py` | confronte un dossier d'images brutes au lot attendu |
+| `manifeste.py` | confronte un dossier d'images brutes au lot attendu, noms **et** chevelures |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
 | `detourer.py` | enlève le fond uni et rend l'image transparente |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
@@ -33,6 +33,23 @@ cd ../.. && node outils/indexer-peintures.js
 
 Dépendances : `pip install requests pillow numpy`. Pas de `rembg` :
 `detourer.py` suffit sur un fond uni, et pèse 170 Mo de moins.
+
+## Le nom ne dit rien du contenu
+
+`manifeste.py` a d'abord vérifié les noms seulement, et ça ne suffit pas : au
+premier envoi, un fichier nommé « Roxane 5 » contenait une Isadora
+irréprochable — bonne image, mauvais nom — et le script l'avait laissé passer.
+
+Il mesure donc aussi la clarté de la chevelure et la compare à celle
+qu'annonce la description. Trois classes seulement, et des bornes larges :
+calibré sur les sept peintures de Livia (166 à 171), un Pablo blond (204) et
+une chevelure noire (59), on sait séparer clair de sombre, pas un châtain
+clair d'un blond. Le script ne signale donc que l'inversion franche.
+
+Deux pièges rencontrés en l'écrivant. Le quart le plus sombre de la bande
+mesure l'ombre des cheveux, pas leur couleur : c'est la médiane qu'il faut.
+Et sans lire le canal alpha, un WebP transparent est converti avec un fond
+noir pris pour de la chevelure — `livia-wave` sortait 72 au lieu de 171.
 
 ## Un lot à plusieurs personnages
 
