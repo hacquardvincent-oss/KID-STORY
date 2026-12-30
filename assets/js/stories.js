@@ -82,6 +82,7 @@ var LEXIQUE = {
     'Jardin': 'Jardín', 'Plage': 'Playa', 'Humeurs': 'Humores',
     'Monsieur Madame': 'Mr. Men', 'Tous ensemble': 'Todos juntos',
     'Mélange': 'Mezcla', 'Copines': 'Amigas', 'Tu choisis': 'Tú eliges',
+    'Aquarelle': 'Acuarela',
     'Émotions': 'Emociones', 'Partager': 'Compartir', 'Règles': 'Reglas',
     'Famille': 'Familia', 'Dehors': 'Fuera', 'Bêtises': 'Travesuras',
     /* univers */
@@ -94,13 +95,16 @@ var LEXIQUE = {
     'Livia et les petits bonshommes ronds': 'Livia y los muñequitos redondos',
     'Quand tous les amis de Livia se retrouvent': 'Cuando se juntan todos los amigos de Livia',
     'Roxane, Juliette, Isadora — et le petit frère': 'Roxane, Juliette, Isadora — y el hermanito',
-    "C'est Livia qui décide comment l'histoire continue": 'Livia decide cómo sigue el cuento'
+    "C'est Livia qui décide comment l'histoire continue": 'Livia decide cómo sigue el cuento',
+    'Livia en aquarelle': 'Livia en acuarela',
+    'Les mêmes copines, peintes à la main': 'Las mismas amigas, pintadas a mano'
   },
   en: {
     'Été': 'Summer', 'Grandir': 'Growing up', 'Nuit': 'Night', 'Amitié': 'Friendship',
     'Jardin': 'Garden', 'Plage': 'Beach', 'Humeurs': 'Moods',
     'Monsieur Madame': 'Mr. Men', 'Tous ensemble': 'All together',
     'Mélange': 'Mix-up', 'Copines': 'Friends', 'Tu choisis': 'You choose',
+    'Aquarelle': 'Watercolour',
     'Émotions': 'Feelings', 'Partager': 'Sharing', 'Règles': 'Rules',
     'Famille': 'Family', 'Dehors': 'Outdoors', 'Bêtises': 'Mischief',
     'La Reine des Neiges': 'Frozen', 'Les Monsieur Madame': 'The Mr. Men',
@@ -112,7 +116,9 @@ var LEXIQUE = {
     'Livia et les petits bonshommes ronds': 'Livia and the little round folk',
     'Quand tous les amis de Livia se retrouvent': "When all of Livia's friends get together",
     'Roxane, Juliette, Isadora — et le petit frère': 'Roxane, Juliette, Isadora — and the baby brother',
-    "C'est Livia qui décide comment l'histoire continue": 'Livia decides how the story goes on'
+    "C'est Livia qui décide comment l'histoire continue": 'Livia decides how the story goes on',
+    'Livia en aquarelle': 'Livia in watercolour',
+    'Les mêmes copines, peintes à la main': 'The same friends, hand-painted'
   }
 };
 
@@ -41356,7 +41362,87 @@ var UNIVERSES = [
   }
 ];
 
+/* ============================================================
+   UNIVERS 8 — « Livia en aquarelle »
+
+   Le huitième univers ne réécrit pas d'histoires : il reprend celles des
+   « copines », qui ne doivent rien à aucune série sous licence, et les rend
+   dans la nouvelle charte — décors peints, personnages peints.
+
+   Il ne les reprend pas toutes. Une case n'entre que si TOUT y est peint,
+   décor, personnages et accessoires : `Art.scenePeinte` en juge, et une
+   histoire n'est retenue que si sa couverture et ses pages passent toutes.
+   La raison est l'essai mené sur les décors : une case qui mélange une
+   aquarelle et un trait vectoriel est plus laide que la même case entièrement
+   dans l'un ou l'autre style. Mieux vaut donc un univers court et net qu'un
+   univers complet et bancal.
+
+   Il s'étoffe seul. Le tri se fait au chargement, à partir de ce qui est
+   réellement peint ce jour-là : quand les dessins de Juliette et de Papa
+   arriveront, et les décors qui manquent, les histoires qui les attendaient
+   s'ajouteront sans qu'une ligne change ici.
+
+   Les sept univers d'origine ne bougent pas. Les histoires sont COPIÉES
+   avant d'être marquées `peint`, et le drapeau n'est posé que sur la copie.
+   ============================================================ */
+(function () {
+  if (typeof window === 'undefined' || !window.Art || !window.Art.scenePeinte) return;
+
+  var source = null, i;
+  for (i = 0; i < UNIVERSES.length; i++) {
+    if (UNIVERSES[i].id === 'copines') { source = UNIVERSES[i]; break; }
+  }
+  if (!source) return;
+
+  function copie(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var retenues = [];
+  for (i = 0; i < source.stories.length; i++) {
+    var st = source.stories[i], bon = window.Art.scenePeinte(st.cover), j;
+    for (j = 0; bon && j < st.pages.length; j++) {
+      bon = window.Art.scenePeinte(st.pages[j].scene);
+    }
+    if (!bon) continue;
+    var c = copie(st);
+    /* L'étiquette de la carte dit l'univers où on se trouve : laisser
+       « Copines » sur une carte peinte désignerait l'univers d'à côté. */
+    c.tag = 'Aquarelle';
+    c.cover.peint = true;
+    for (j = 0; j < c.pages.length; j++) c.pages[j].scene.peint = true;
+    retenues.push(c);
+  }
+
+  /* Sans une seule histoire complète, l'univers ne s'affiche pas du tout :
+     une étagère vide dans l'accueil serait pire que son absence. */
+  if (!retenues.length) return;
+
+  var couverture = {
+    bg: 'garden',
+    peint: true,
+    items: [
+      { t: 'roxane', x: 170, y: 522, s: 1 },
+      { t: 'livia', x: 360, y: 522, s: 1, pose: 'wave' },
+      { t: 'isadora', x: 545, y: 522, s: 1 },
+      { t: 'pablo', x: 700, y: 522, s: 1 }
+    ]
+  };
+
+  UNIVERSES.push({
+    id: 'aquarelle',
+    name: 'Livia en aquarelle',
+    tagline: 'Les mêmes copines, peintes à la main',
+    emoji: '🎨',
+    /* La pastille est peinte, elle aussi : c'est elle qui annonce l'univers
+       dans le bandeau, et une Livia au trait y promettrait l'autre charte. */
+    vignette: { t: 'livia', ds: .7, dy: 177, peint: true },
+    c1: '#ff6b9e',
+    c2: '#9b7ede',
+    cover: couverture,
+    stories: retenues
+  });
+})();
+
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-28d';
+(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-30a';

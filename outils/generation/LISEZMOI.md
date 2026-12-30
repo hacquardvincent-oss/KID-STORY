@@ -90,6 +90,36 @@ Si les yeux d'une pose sont introuvables (personnage endormi, de dos), elle est
 calée sur le rapport médian de ses sœurs. Moins juste, jamais absurde. Le
 script le signale.
 
+### Deux taches sombres qui ne sont pas des yeux
+
+Le lot des huit personnages a fait tomber la première version de cette mesure
+deux fois, et toujours de la même façon : *deux taches sombres bien
+symétriques qui ne sont pas des yeux*. Le contrôle qui les attrape est simple
+— à écart d'yeux égal, toutes les peintures doivent avoir à peu près le même
+rapport hauteur/écart. Les bonnes tiennent entre 8 et 15 % ; les fausses
+sortaient à 16, 20, 25 %.
+
+**Les mains levées.** Un garde-fou comparait l'écart à la largeur de la figure
+à hauteur des yeux. En pose `armsup` les mains sont à hauteur de tête : la
+largeur explosait, le garde-fou ne mordait plus, et la paire retenue était les
+deux mains — 517 pixels au lieu de 233, la pose sortait deux fois trop petite.
+`largeur_a` ne mesure donc plus la ligne entière mais **le seul segment
+continu qui contient le point visé**. À hauteur de visage, ce segment est la
+tête ; les mains levées en sont détachées et n'y entrent pas.
+
+**Les cheveux détachés.** Même symptôme chez la maman, mais sans les bras :
+ses deux mèches châtaines font 30 000 et 58 000 pixels contre 1 400 pour ses
+yeux, et rien ne bornait la TAILLE d'une tache. Le score préférant les grosses
+taches bien symétriques, les mèches gagnaient. `maman-point` n'était juste que
+par chance — le garde-fou précédent y mordait à huit pixels près. Mesure sur
+les dix peintures acceptées : un vrai œil fait de 0,00011 à 0,00223 fois le
+carré de la hauteur de la figure. La borne est posée à **0,006**, soit un
+facteur 2,7 au-dessus du plus gros œil vu et 1,45 sous la plus petite fausse
+tache rencontrée.
+
+Les dix peintures déjà validées servent de témoin : elles mesurent 93 à 99
+pour une cible de 97, avant comme après les deux corrections.
+
 ## L'écart visé est le même pour tous les personnages
 
 Ce n'est pas un oubli. La taille relative de Peppa et d'Olaf n'est pas une

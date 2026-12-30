@@ -102,7 +102,8 @@ caractère de lecture. Chaque histoire porte son numéro, comme un numéro de re
 
 ### Les histoires déjà écrites
 
-**350 histoires, 2541 planches, les sept univers à cinquante.** Le détail
+**357 histoires, 2583 planches : les sept univers d'origine à cinquante, plus
+le huitième, peint, qui n'en compte que sept pour l'instant.** Le détail
 histoire par histoire a cessé d'être tenable à la main vers la centième ; il
 n'est donc plus recopié ici. Ce qui suit est la forme de chaque univers, et
 `node outils/traductions.js` imprime la liste complète à jour quand on la veut.
@@ -116,6 +117,37 @@ n'est donc plus recopié ici. Ce qui suit est la forme de chaque univers, et
 | **Le grand mélange** | 50 | 305 | 6,1 | les cross-over : les amis de Livia ne viennent pas du même dessin animé |
 | **Les copines de Livia** | 50 | 300 | 6,0 | Roxane, Juliette, Isadora et Pablo le petit frère : l'amitié au ras du sol |
 | **Tu choisis !** | 50 | 700 | 14,0 | des histoires à embranchements, quatre fins chacune |
+| **Livia en aquarelle** | 7 | 42 | 6,0 | les copines repeintes à la main, décors photographiques compris |
+
+#### Le huitième univers n'a pas d'histoires à lui
+
+« Livia en aquarelle » ne réécrit rien : il reprend les histoires des
+« copines », qui ne doivent rien à aucune série sous licence, et les rend dans
+la charte peinte — décors à l'aquarelle, personnages à l'aquarelle. Le seul
+dessin emprunté de cet univers, la maman de Peppa sur deux cases, est remplacé
+par `maman`.
+
+Il ne les reprend pas toutes, et c'est voulu. Une case n'entre que si **tout**
+y est peint : le décor, chaque personnage dans sa pose, et jusqu'au moindre
+accessoire. `Art.scenePeinte` en juge, et une histoire n'est retenue que si sa
+couverture et ses six pages passent toutes. La raison tient en une image :
+l'essai mené sur les décors (`docs/essai-decor-peint-perso-vectoriel.png`) a
+montré qu'une case mélangeant aquarelle et trait vectoriel est plus laide que
+la même case entièrement dans l'un ou l'autre style. Sept histoires nettes
+valent mieux que cinquante bancales.
+
+Le tri se fait au chargement, à partir de ce qui est réellement peint ce
+jour-là. L'univers s'étoffe donc tout seul : déposer les dessins manquants
+dans `assets/img/perso/`, lancer `node outils/indexer-peintures.js`, et les
+histoires qui les attendaient s'ajoutent sans qu'une ligne de `stories.js`
+change. Il manque aujourd'hui treize dessins — Juliette (6), Papa (6) et
+`isadora-point` — et huit décors, dont `village-sunset`, `bedroom-sunset` et
+`road-jour` sont les plus utiles.
+
+Les sept univers d'origine ne bougent pas d'un pixel : les histoires sont
+copiées avant d'être marquées `peint`, et `PEINT_PARTOUT` est une porte **par
+pose**, pour que les trois poses neuves de Livia n'aillent pas repeindre des
+centaines de cases déjà publiées.
 
 Les dix thèmes traversent les univers et servent de second filtre : Été,
 Amitié, Nuit, Dehors, Émotions, Famille, Partager, Grandir, Bêtises, Règles.

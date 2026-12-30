@@ -9,7 +9,7 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-12-28d';
+var VERSION = 'livia-2026-12-30a';
 
 var FICHIERS = [
   './',
@@ -31,13 +31,48 @@ var FICHIERS = [
   './assets/icons/icone-512.png',
   './assets/icons/icone-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/img/decor/bedroom-jour.jpg',
+  './assets/img/decor/bedroom-night.jpg',
+  './assets/img/decor/garden-jour.jpg',
+  './assets/img/decor/garden-sunset.jpg',
+  './assets/img/decor/plain-jour.jpg',
+  './assets/img/decor/snow-jour.jpg',
+  './assets/img/decor/village-jour.jpg',
+  './assets/img/perso/isadora-hold.webp',
+  './assets/img/perso/isadora-sit.webp',
+  './assets/img/perso/isadora-stand.webp',
+  './assets/img/perso/livia-armsup.webp',
   './assets/img/perso/livia-hold.webp',
   './assets/img/perso/livia-jump.webp',
   './assets/img/perso/livia-point.webp',
   './assets/img/perso/livia-run.webp',
   './assets/img/perso/livia-shrug.webp',
   './assets/img/perso/livia-sit.webp',
+  './assets/img/perso/livia-sleep.webp',
+  './assets/img/perso/livia-stand.webp',
   './assets/img/perso/livia-wave.webp',
+  './assets/img/perso/maman-armsup.webp',
+  './assets/img/perso/maman-hold.webp',
+  './assets/img/perso/maman-point.webp',
+  './assets/img/perso/maman-sit.webp',
+  './assets/img/perso/maman-stand.webp',
+  './assets/img/perso/mamie-point.webp',
+  './assets/img/perso/mamie-sit.webp',
+  './assets/img/perso/mamie-stand.webp',
+  './assets/img/perso/pablo-armsup.webp',
+  './assets/img/perso/pablo-hold.webp',
+  './assets/img/perso/pablo-quatrepattes.webp',
+  './assets/img/perso/pablo-sleep.webp',
+  './assets/img/perso/pablo-stand.webp',
+  './assets/img/perso/pablo-wave.webp',
+  './assets/img/perso/roxane-armsup.webp',
+  './assets/img/perso/roxane-hold.webp',
+  './assets/img/perso/roxane-point.webp',
+  './assets/img/perso/roxane-run.webp',
+  './assets/img/perso/roxane-shrug.webp',
+  './assets/img/perso/roxane-sit.webp',
+  './assets/img/perso/roxane-stand.webp',
+  './assets/img/perso/roxane-wave.webp',
 ];
 
 /* addAll() est tout ou rien, et on y tient : si un seul fichier manquait,

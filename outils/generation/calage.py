@@ -19,6 +19,16 @@ from PIL import Image
 SEUIL_ALPHA = 140      # au-dessus, le pixel appartient à la figure
 SEUIL_SOMBRE = 95      # en dessous, le pixel est "sombre" (trait ou oeil)
 
+# Un oeil est PETIT. Sans borne de taille, deux grosses taches sombres bien
+# symetriques l'emportent sur deux petites : chez une femme aux cheveux
+# chatains detaches, la paire retenue etait ses deux masses de cheveux, de
+# 30 000 a 58 000 pixels contre 1 400 pour ses yeux, et la pose sortait deux
+# fois trop petite. Mesure sur les dix peintures deja acceptees : un vrai oeil
+# fait de 0,00011 a 0,00223 fois le carre de la hauteur de la figure. La borne
+# laisse donc un facteur 2,7 au-dessus du plus gros oeil vu, et reste 1,45 fois
+# sous la plus petite fausse tache rencontree.
+AIRE_MAX_OEIL = 0.006
+
 
 def _masque(im):
     """La silhouette : vrai là où la figure est opaque."""
@@ -110,19 +120,38 @@ def paire_des_yeux(im):
     if len(t) < 2:
         return None
 
-    def largeur_a(y):
-        """La largeur de la figure à cette hauteur — la tête, sur une pose debout.
+    def largeur_a(y, x):
+        """La largeur de la TÊTE à cette hauteur, et non celle de toute la ligne.
 
-        Médiane sur quelques lignes : une mèche de cheveux ou une oreille isolée
-        ne doit pas décider à elle seule.
+        Ne mesurer qu'un bord à l'autre de la ligne donne la largeur du corps
+        entier, bras compris, et le garde-fou qui s'en sert devient inutile :
+        chez une femme aux cheveux détachés, la ligne des yeux traverse aussi
+        les épaules, et la paire retenue était ses deux mèches ; en pose bras
+        levés, les mains sont à hauteur de tête, et c'étaient les mains.
+
+        On ne garde donc que le SEGMENT CONTINU qui contient x. À hauteur de
+        visage, ce segment est la tête : les mains levées en sont détachées, et
+        les cheveux, eux, y restent collés mais ne l'élargissent que d'un tiers.
+
+        Médiane sur quelques lignes : une mèche ou une oreille isolée ne doit
+        pas décider à elle seule.
         """
         y = int(max(haut, min(bas, y)))
+        x = int(max(gauche, min(droite, x)))
         lignes = []
         for dy in (-6, -3, 0, 3, 6):
             r = y + dy
-            if haut <= r <= bas and m[r].any():
-                col = np.nonzero(m[r])[0]
-                lignes.append(col.max() - col.min() + 1)
+            if not (haut <= r <= bas) or not m[r].any():
+                continue
+            if not m[r, x]:                     # x tombe dans un trou de la ligne
+                continue
+            g = x
+            while g > gauche and m[r, g - 1]:
+                g -= 1
+            d = x
+            while d < droite and m[r, d + 1]:
+                d += 1
+            lignes.append(d - g + 1)
         return float(np.median(lignes)) if lignes else float(droite - gauche + 1)
 
     # Deux yeux : deux taches de taille comparable, à la même hauteur,
@@ -143,12 +172,14 @@ def paire_des_yeux(im):
             # trop lâche : sur une fillette de 2212 px elle autorisait 995 px
             # d'écart, et la paire retenue était en fait les deux couettes.
             # On la compare donc à la largeur de la figure à sa propre hauteur.
-            if ecart > largeur_a((a['y'] + b['y']) / 2) * 0.55:
+            if ecart > largeur_a((a['y'] + b['y']) / 2, (a['x'] + b['x']) / 2) * 0.55:
                 continue
             if abs(a['y'] - b['y']) > ecart * 0.5:   # pas à la même hauteur
                 continue
             petit, grand = sorted((a['n'], b['n']))
             if grand > petit * 3.2:             # tailles trop différentes
+                continue
+            if grand > AIRE_MAX_OEIL * hauteur * hauteur:   # trop grosses pour des yeux
                 continue
             # score : on préfère deux taches grosses, bien alignées et symétriques
             score = petit - abs(a['y'] - b['y']) * 12

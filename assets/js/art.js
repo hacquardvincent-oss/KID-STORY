@@ -1889,7 +1889,15 @@
      servir une chambre de plein jour à une scène de nuit serait pire que le
      dessin vectoriel, qui lui sait assombrir sa fenêtre. */
   /* <<< decors : bloc tenu par outils/indexer-decors.js >>> */
-  var DECORS = {};
+  var DECORS = {
+    'bedroom-jour.jpg': 1,
+    'bedroom-night.jpg': 1,
+    'garden-jour.jpg': 1,
+    'garden-sunset.jpg': 1,
+    'plain-jour.jpg': 1,
+    'snow-jour.jpg': 1,
+    'village-jour.jpg': 1
+  };
   /* <<< fin des decors >>> */
   var DECOR_DOSSIER = 'assets/img/decor/';
   var DECOR_DATA = {};
@@ -1907,13 +1915,41 @@
 
   /* <<< peintures : bloc tenu par outils/indexer-peintures.js >>> */
   var PEINTS = {
+    'isadora:hold': { f: 'isadora-hold.webp', w: 600, h: 758 },
+    'isadora:sit': { f: 'isadora-sit.webp', w: 600, h: 671 },
+    'isadora:stand': { f: 'isadora-stand.webp', w: 600, h: 807 },
+    'livia:armsup': { f: 'livia-armsup.webp', w: 600, h: 906 },
     'livia:hold': { f: 'livia-hold.webp', w: 600, h: 759 },
     'livia:jump': { f: 'livia-jump.webp', w: 600, h: 821 },
     'livia:point': { f: 'livia-point.webp', w: 600, h: 769 },
     'livia:run': { f: 'livia-run.webp', w: 600, h: 761 },
     'livia:shrug': { f: 'livia-shrug.webp', w: 600, h: 755 },
     'livia:sit': { f: 'livia-sit.webp', w: 600, h: 630 },
-    'livia:wave': { f: 'livia-wave.webp', w: 600, h: 768 }
+    'livia:sleep': { f: 'livia-sleep.webp', w: 600, h: 866 },
+    'livia:stand': { f: 'livia-stand.webp', w: 600, h: 923 },
+    'livia:wave': { f: 'livia-wave.webp', w: 600, h: 768 },
+    'maman:armsup': { f: 'maman-armsup.webp', w: 600, h: 1081 },
+    'maman:hold': { f: 'maman-hold.webp', w: 600, h: 1219 },
+    'maman:point': { f: 'maman-point.webp', w: 600, h: 1158 },
+    'maman:sit': { f: 'maman-sit.webp', w: 600, h: 995 },
+    'maman:stand': { f: 'maman-stand.webp', w: 600, h: 1232 },
+    'mamie:point': { f: 'mamie-point.webp', w: 600, h: 993 },
+    'mamie:sit': { f: 'mamie-sit.webp', w: 600, h: 896 },
+    'mamie:stand': { f: 'mamie-stand.webp', w: 600, h: 1088 },
+    'pablo:armsup': { f: 'pablo-armsup.webp', w: 600, h: 788 },
+    'pablo:hold': { f: 'pablo-hold.webp', w: 600, h: 849 },
+    'pablo:quatrepattes': { f: 'pablo-quatrepattes.webp', w: 600, h: 664 },
+    'pablo:sleep': { f: 'pablo-sleep.webp', w: 600, h: 1060 },
+    'pablo:stand': { f: 'pablo-stand.webp', w: 600, h: 844 },
+    'pablo:wave': { f: 'pablo-wave.webp', w: 600, h: 744 },
+    'roxane:armsup': { f: 'roxane-armsup.webp', w: 600, h: 872 },
+    'roxane:hold': { f: 'roxane-hold.webp', w: 600, h: 854 },
+    'roxane:point': { f: 'roxane-point.webp', w: 600, h: 879 },
+    'roxane:run': { f: 'roxane-run.webp', w: 600, h: 1002 },
+    'roxane:shrug': { f: 'roxane-shrug.webp', w: 600, h: 851 },
+    'roxane:sit': { f: 'roxane-sit.webp', w: 600, h: 715 },
+    'roxane:stand': { f: 'roxane-stand.webp', w: 600, h: 900 },
+    'roxane:wave': { f: 'roxane-wave.webp', w: 600, h: 763 }
   };
   /* <<< fin des peintures >>> */
   var PEINT_DOSSIER = 'assets/img/perso/';
@@ -1932,10 +1968,30 @@
      ses poses sont mises au même écart entre les yeux avant d'arriver ici.
      Le calage ENTRE personnages ne l'est pas, et ne peut pas l'être — les
      yeux de Peppa ne sont pas écartés comme ceux d'Olaf. C'est un jugement,
-     posé une fois par personnage en regardant une planche. */
+     posé une fois par personnage en regardant une planche.
+
+     Comment les six valeurs ci-dessous ont été posées. Le calage sur l'écart
+     entre les yeux donne à tout le casting la MÊME tête, ce qui est juste —
+     un bébé a presque la tête d'un adulte. Mais il laisse la stature suivre
+     le rapport tête/corps que le dessin a reçu, et là il se trompe : à k
+     égal, Pablo, un an, venait à la taille d'Isadora, quatre ans. On fixe
+     donc une stature visée par personnage, et k s'en déduit.
+
+     Livia est le point fixe et ne bouge pas : elle est peinte dans les sept
+     univers d'origine, où son 0,26 a été jugé à l'oeil et validé. Ses poses
+     vont de 197 unités (hold) à 240 (stand) — ses trois peintures neuves ont
+     les jambes un peu plus longues que les sept premières pour une même
+     tête. Les autres sont calés sur le MILIEU de cette plage, 215, et non
+     sur l'un de ses deux extrêmes. */
+
   var PEINT_K = 0.26;                 /* à défaut d'une valeur propre */
   var PEINT_ECHELLE = {
-    livia: 0.26
+    livia: 0.26,                      /* verrouillé : vaut aussi dans les sept univers */
+    isadora: 0.266,                   /* 215 u — quatre ans, comme Roxane */
+    roxane: 0.239,                    /* 215 u */
+    pablo: 0.178,                     /* 150 u — un an, il ne marche pas encore */
+    mamie: 0.276,                     /* 300 u */
+    maman: 0.252                      /* 310 u */
   };
   /* La page unique n'a pas de dossier à côté d'elle : le constructeur
      remplit cette table avec les peintures incrustées en data: URI. */
@@ -1951,11 +2007,55 @@
      Sans cette porte, peindre Juliette pour le nouvel univers la peindrait
      aussi dans « copines » et dans « le grand mélange », où tout le reste est
      resté vectoriel — et l'essai des décors a montré que ce mélange-là est
-     pire que l'un ou l'autre pur. */
-  var PEINT_PARTOUT = { livia: 1 };
+     pire que l'un ou l'autre pur.
+
+     La porte est à la POSE, et non au personnage. Livia était peinte dans
+     les sept univers d'origine, mais seulement dans les sept poses qui
+     existaient alors : debout, elle y était vectorielle. Ses trois poses
+     neuves — armsup, sleep, stand — arrivent pour le nouvel univers, et
+     `stand` est la plus courante de toutes : les laisser passer repeindrait
+     des centaines de cases déjà publiées. Elles s'arrêtent donc ici.
+
+     Le jour où on voudra Livia peinte partout, il suffira d'ajouter les
+     trois poses à cette ligne. */
+  var PEINT_PARTOUT = { livia: 'hold jump point run shrug sit wave' };
+
+  /* Le seul dessin de l'univers « copines » qui vienne d'une série sous
+     licence : la maman de Peppa, sur deux cases. `maman` la remplace trait
+     pour trait, et le nouvel univers ne garde donc rien d'emprunté. */
+  var REMPLACE = { mummy: 'maman' };
+
+  /* Une case entre dans le nouvel univers quand TOUT y est peint : le décor,
+     chaque personnage dans sa pose, et jusqu'au moindre accessoire. Un seul
+     manquant et la case mélange aquarelle et trait vectoriel — l'essai des
+     décors a montré que ce mélange est plus laid que l'un ou l'autre pur.
+     C'est pourquoi la règle ne souffre pas d'exception, pas même pour un
+     ballon au fond de la case.
+
+     Comme elle est évaluée au chargement, l'univers s'étoffe tout seul : le
+     jour où les dessins de Juliette et de Papa arrivent, les histoires qui
+     les attendaient s'y ajoutent sans qu'une ligne change ici. */
+  function scenePeinte(s) {
+    if (!s || !decorPeint(s)) return false;
+    var zones = [s.back, s.items, s.front], z, i, lot, t;
+    for (z = 0; z < 3; z++) {
+      lot = zones[z] || [];
+      for (i = 0; i < lot.length; i++) {
+        t = REMPLACE[lot[i].t] || lot[i].t;
+        if (!t || !PEINTS[t + ':' + (lot[i].pose || 'stand')]) return false;
+      }
+    }
+    return true;
+  }
 
   function peinture(t, pose, peint) {
-    if (!peint && !PEINT_PARTOUT[t]) return null;
+    if (!peint) {
+      var permis = PEINT_PARTOUT[t];
+      if (!permis || (' ' + permis + ' ').indexOf(' ' + (pose || 'stand') + ' ') < 0) return null;
+    }
+    /* Le remplacement ne vaut QUE dans le nouvel univers. Dans les sept
+       autres, `peint` est faux et la maman de Peppa reste elle-même. */
+    if (peint && REMPLACE[t]) t = REMPLACE[t];
     var p = PEINTS[t + ':' + (pose || 'stand')];
     if (!p) return null;
     if (p.k === undefined) p.k = PEINT_ECHELLE[t] || PEINT_K;
@@ -2194,6 +2294,7 @@
     vignette: vignette,
     peints: PEINTS,
     peintData: PEINT_DATA,
+    scenePeinte: scenePeinte,   /* la règle d'entrée du nouvel univers */
     decors: DECORS,
     decorData: DECOR_DATA,
     INK: INK,
@@ -2206,4 +2307,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-28d';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-30a';

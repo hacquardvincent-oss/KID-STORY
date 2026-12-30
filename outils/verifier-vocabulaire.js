@@ -65,7 +65,16 @@ function verifierScene(ou, sc) {
   /* le contrôle qui compte vraiment : la planche dessine-t-elle quelque chose ? */
   var svg = Art.scene(sc);
   var formes = (svg.match(/<(path|circle|ellipse|rect|polygon|polyline)\b/g) || []).length;
-  if (formes < 12) pb(ou, 'planche quasi vide : ' + formes + ' formes seulement');
+  if (sc.peint) {
+    /* Une planche peinte ne se compte pas en formes mais en images : le
+       décor en est une, chaque personnage une autre. Le seuil de douze
+       formes n'y veut rien dire — une belle case peinte en a deux. On
+       vérifie donc qu'il y a bien un décor ET quelqu'un dessus. */
+    var images = (svg.match(/<image\b/g) || []).length;
+    if (images < 2) pb(ou, 'planche peinte presque vide : ' + images + ' image(s)');
+  } else if (formes < 12) {
+    pb(ou, 'planche quasi vide : ' + formes + ' formes seulement');
+  }
 }
 
 UNIVERSES.forEach(function (u) {
