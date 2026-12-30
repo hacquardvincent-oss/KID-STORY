@@ -158,6 +158,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Femme âgée. Cheveux BLANCS au carré, lunettes rondes. Robe lavande, chaussures plates.
 
 debout, un bras tendu sur le côté qui montre du doigt quelque chose de précis
+
+Cheveux BLANCS et lunettes rondes, toujours. Femme âgée au visage doux, ce n'est pas une jeune femme.
 ```
 
 ### `mamie-sit.png`
@@ -174,6 +176,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Femme âgée. Cheveux BLANCS au carré, lunettes rondes. Robe lavande, chaussures plates.
 
 assis par terre de face, les petites jambes vers l'avant
+
+Cheveux BLANCS et lunettes rondes, toujours. Femme âgée au visage doux, ce n'est pas une jeune femme.
 ```
 
 ### `mamie-stand.png`
@@ -190,6 +194,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Femme âgée. Cheveux BLANCS au carré, lunettes rondes. Robe lavande, chaussures plates.
 
 debout de face, bras le long du corps, doux sourire accueillant
+
+Cheveux BLANCS et lunettes rondes, toujours. Femme âgée au visage doux, ce n'est pas une jeune femme.
 ```
 
 ## maman — 5 dessin(s) — *adulte*
@@ -208,6 +214,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.
 
 les deux bras levés en l'air, grande joie, célébration
+
+Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.
 ```
 
 ### `maman-hold.png`
@@ -224,6 +232,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.
 
 debout de face, les deux mains ouvertes devant soi à hauteur de poitrine, prêtes à tenir un objet
+
+Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.
 ```
 
 ### `maman-point.png`
@@ -240,6 +250,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.
 
 debout, un bras tendu sur le côté qui montre du doigt quelque chose de précis
+
+Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.
 ```
 
 ### `maman-sit.png`
@@ -256,6 +268,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.
 
 assis par terre de face, les petites jambes vers l'avant
+
+Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.
 ```
 
 ### `maman-stand.png`
@@ -272,6 +286,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.
 
 debout de face, bras le long du corps, doux sourire accueillant
+
+Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.
 ```
 
 ## juliette — 6 dessin(s)
@@ -400,6 +416,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 les deux bras levés en l'air, grande joie, célébration
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ### `pablo-hold.png`
@@ -416,6 +434,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 debout de face, les deux mains ouvertes devant soi à hauteur de poitrine, prêtes à tenir un objet
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ### `pablo-quatrepattes.png`
@@ -432,6 +452,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 à quatre pattes, de profil trois-quarts
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ### `pablo-sleep.png`
@@ -448,6 +470,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 debout, les yeux fermés, expression paisible et endormie
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ### `pablo-stand.png`
@@ -464,6 +488,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 debout de face, bras le long du corps, doux sourire accueillant
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ### `pablo-wave.png`
@@ -480,6 +506,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.
 
 debout de face, une main levée qui fait un coucou chaleureux
+
+Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.
 ```
 
 ## papa — 6 dessin(s) — *adulte*
@@ -498,6 +526,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 debout de face, les deux mains ouvertes devant soi à hauteur de poitrine, prêtes à tenir un objet
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ### `papa-point.png`
@@ -514,6 +544,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 debout, un bras tendu sur le côté qui montre du doigt quelque chose de précis
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ### `papa-porte.png`
@@ -530,6 +562,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 debout, portant un objet invisible à deux mains contre la poitrine
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ### `papa-shrug.png`
@@ -546,6 +580,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 debout, épaules haussées, paumes ouvertes vers le haut, expression de doute innocent
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ### `papa-sit.png`
@@ -562,6 +598,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 assis par terre de face, les petites jambes vers l'avant
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ### `papa-stand.png`
@@ -578,6 +616,8 @@ FOND : gris uni, sans ombre portée, sans décor, sans cadre, sans texte, sans m
 Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.
 
 debout de face, bras le long du corps, doux sourire accueillant
+
+Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.
 ```
 
 ## roxane — 8 dessin(s)

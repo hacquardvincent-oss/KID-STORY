@@ -112,17 +112,21 @@ PERSOS = {
     "maman": {
         "adulte": True,
         "desc": "Jeune femme. Cheveux châtains mi-longs détachés. Haut rose poudré, pantalon bleu.",
+        "interdit": "Cheveux châtains DÉTACHÉS, mi-longs. Ni couettes, ni chignon, ni blonde. Ce n'est pas une adolescente.",
     },
     "papa": {
         "adulte": True,
         "desc": "Jeune homme. Barbe courte châtaine, cheveux courts. Pull bleu, pantalon gris-bleu.",
+        "interdit": "Barbe courte châtaine, toujours. Ni glabre, ni moustachu seul, ni barbe longue.",
     },
     "mamie": {
         "adulte": True,
         "desc": "Femme âgée. Cheveux BLANCS au carré, lunettes rondes. Robe lavande, chaussures plates.",
+        "interdit": "Cheveux BLANCS et lunettes rondes, toujours. Femme âgée au visage doux, ce n'est pas une jeune femme.",
     },
     "pablo": {
         "desc": "Bébé garçon d'un an. Fins cheveux blonds, peau claire, joues très rondes. Grenouillère bleu ciel, pieds nus.",
+        "interdit": "Bébé d'un an : il ne marche pas encore assuré. Grenouillère et pieds nus, jamais de chaussures.",
     },
     "anna": {
         "desc": "Jeune princesse. Cheveux ROUX en DEUX TRESSES, une mèche blanche. Robe vert sapin et bleu nuit, cape rose.",
