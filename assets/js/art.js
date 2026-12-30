@@ -1881,6 +1881,30 @@
      point d'appui au sol : c'est exactement ainsi que le moteur pose les
      personnages. Un personnage en l'air laisse du vide sous ses pieds dans
      son propre canevas, et il vole tout seul. */
+  /* Les décors peints, nommés <lieu>-<moment>.jpg. Le registre est une
+     simple liste : contrairement aux personnages, un décor remplit toute la
+     case, sa taille n'a donc pas à être connue.
+
+     Pas de repli d'un moment sur un autre, sauf « morning » sur « jour » :
+     servir une chambre de plein jour à une scène de nuit serait pire que le
+     dessin vectoriel, qui lui sait assombrir sa fenêtre. */
+  /* <<< decors : bloc tenu par outils/indexer-decors.js >>> */
+  var DECORS = {};
+  /* <<< fin des decors >>> */
+  var DECOR_DOSSIER = 'assets/img/decor/';
+  var DECOR_DATA = {};
+
+  function decorPeint(s) {
+    if (!s.bg) return null;
+    var moment = s.time || 'jour';
+    if (moment === 'morning' || moment === 'day') moment = 'jour';
+    var f = s.bg + '-' + moment + '.jpg';
+    if (!DECORS[f]) return null;
+    return '<image href="' + (DECOR_DATA[f] || DECOR_DOSSIER + f) +
+      '" x="0" y="0" width="' + VW + '" height="' + VH +
+      '" preserveAspectRatio="xMidYMid slice"/>';
+  }
+
   /* <<< peintures : bloc tenu par outils/indexer-peintures.js >>> */
   var PEINTS = {
     'livia:hold': { f: 'livia-hold.webp', w: 600, h: 759 },
@@ -1953,8 +1977,10 @@
     var id = ++uid;
     var bgFn = BG[s.bg] || BG.plain;
 
-    /* le dessin : décor, personnages, objets */
-    var art = opts.contour ? '' : bgFn(s);
+    /* le dessin : décor, personnages, objets.
+       Le mode « à colorier » ignore le décor peint : on ne colorie pas une
+       aquarelle. Il retombe sur le dessin vectoriel, qui a des zones. */
+    var art = opts.contour ? '' : (decorPeint(s) || bgFn(s));
     if (s.neige) art += flocons(s.neige === true ? 26 : s.neige);
     art += renderItems(s.back);
     art += renderItems(s.items);
@@ -2154,6 +2180,8 @@
     vignette: vignette,
     peints: PEINTS,
     peintData: PEINT_DATA,
+    decors: DECORS,
+    decorData: DECOR_DATA,
     INK: INK,
     W: VW,
     H: VH,

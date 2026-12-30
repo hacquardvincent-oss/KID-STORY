@@ -35,6 +35,23 @@ function peinturesIncrustees() {
     '};for(var k in t)d[k]=t[k];}})();\n';
 }
 
+/* --- les décors peints, de même ---
+   Attention au poids : un décor pèse ~320 Ko, et le base64 ajoute un tiers.
+   Les 37 décors de la charte feraient donc à eux seuls ~16 Mo dans le
+   fichier unique. Si ce chiffre devient gênant, c'est ce build-là qu'il
+   faudra revoir, pas le dossier assets/ que sert GitHub Pages. */
+function decorsIncrustes() {
+  const dir = path.join(ROOT, 'assets/img/decor');
+  if (!fs.existsSync(dir)) return '';
+  const fichiers = fs.readdirSync(dir).filter((f) => /\.jpg$/i.test(f)).sort();
+  if (!fichiers.length) return '';
+  const table = fichiers.map((f) =>
+    JSON.stringify(f) + ':"data:image/jpeg;base64,' + b64('assets/img/decor/' + f) + '"'
+  ).join(',');
+  return '\n;(function(){var d=Art&&Art.decorData;if(d){var t={' + table +
+    '};for(var k in t)d[k]=t[k];}})();\n';
+}
+
 /* --- CSS : polices et images deviennent des data: URI --- */
 let css = read('assets/css/style.css');
 css = css.replace(/url\('\.\.\/fonts\/([^']+)'\)/g, (_, file) =>
@@ -54,6 +71,7 @@ const content = body
 const js = ['assets/js/filet.js', 'assets/js/art.js'].map(read).join('\n')
   /* les peintures s'incrustent juste après art.js, qui expose la table */
   + peinturesIncrustees()
+  + decorsIncrustes()
   + ['assets/js/stories.js', 'assets/js/games.js', 'assets/js/app.js'].map(read).join('\n');
 
 /* --- assemblage ---
