@@ -39,80 +39,27 @@ CLEF = os.environ.get("OPENAI_API_KEY")
 MODELE = "dall-e-3"
 TAILLE = "1024x1792"
 
-STYLE = (
-    "Illustration pour album jeunesse, aquarelle douce et crayon de couleur, "
-    "style livre d'éveil, contour fin et chaleureux, couleurs pastel lumineuses. "
-    "Proportions très enfantines : la tête fait environ la moitié de la hauteur "
-    "du corps (deux têtes en tout), grands yeux expressifs, joues rondes. "
-    "Personnage ENTIER, des cheveux jusqu'aux pieds, de face sauf indication, "
-    "centré, sur FOND BLANC UNI, sans ombre portée, sans décor, sans cadre, "
-    "sans texte. Un seul personnage dans l'image."
-)
-
-POSES = {
-    "armsup": "les deux bras levés en l'air, grande joie, célébration",
-    "hold": "debout de face, les deux mains ouvertes devant soi à hauteur de poitrine, prêtes à tenir un objet",
-    "jump": "en plein saut joyeux, les deux pieds décollés du sol, bras levés",
-    "magic": "les deux bras levés, en train de lancer un sort magique",
-    "point": "debout, un bras tendu sur le côté qui montre du doigt quelque chose de précis",
-    "porte": "debout, portant un objet invisible à deux mains contre la poitrine",
-    "quatrepattes": "à quatre pattes, de profil trois-quarts",
-    "run": "en train de courir, trois-quarts, une jambe en avant, dynamique",
-    "shrug": "debout, épaules haussées, paumes ouvertes vers le haut, expression de doute innocent",
-    "sit": "assis par terre de face, les petites jambes vers l'avant",
-    "sleep": "debout, les yeux fermés, expression paisible et endormie",
-    "stand": "debout de face, bras le long du corps, doux sourire accueillant",
-    "swim": "vu de face dans l'eau, immergé jusqu'à la taille, bras écartés qui barbotent",
-    "wave": "debout de face, une main levée qui fait un coucou chaleureux",
-}
+# Les prompts vivent dans prompts.py, qui est aussi la source de prompts-v2.md :
+# une seule version à corriger quand le modèle dérive.
+from prompts import STYLE, POSES, PERSOS, prompt as prompt_perso  # noqa: E402
 
 LOT = {
-    "livia":   {
-        "desc": "Une petite fille de 4 ans, peau claire, cheveux blonds bouclés mi-longs, un nœud rose dans les cheveux, robe bleu ciel à galon doré, chaussures marron à bride.",
-        "poses": ["armsup", "sleep", "stand", "swim"],
-    },
-    "peppa":   {
-        "desc": "Une petite cochonne de dessin animé, museau rose sur le côté, robe rouge framboise, chaussures noires.",
-        "poses": ["armsup", "hold", "jump", "point", "run", "shrug", "sit", "sleep", "stand", "swim", "wave"],
-    },
-    "daddy":   {
-        "desc": "Un papa cochon de dessin animé, museau rose, haut vert olive, lunettes rondes noires, barbe courte.",
-        "poses": ["armsup", "hold", "point", "shrug", "sit", "stand", "swim"],
-    },
-    "suzy":    {
-        "desc": "Une petite brebis blanche de dessin animé, museau clair, robe bleu ciel, chaussures noires.",
-        "poses": ["armsup", "hold", "jump", "point", "shrug", "stand", "wave"],
-    },
-    "george":  {
-        "desc": "Un petit cochon de dessin animé, plus jeune et plus petit, haut bleu ciel et short bleu, chaussures noires.",
-        "poses": ["armsup", "hold", "run", "shrug", "stand", "swim"],
-    },
-    "mummy":   {
-        "desc": "Une maman cochonne de dessin animé, museau rose, robe orange, chaussures noires.",
-        "poses": ["hold", "point", "shrug", "sit", "stand"],
-    },
-    "pablo":   {
-        "desc": "Un bébé garçon d'un an, peau claire, fins cheveux blonds, grenouillère bleu ciel, pieds nus.",
-        "poses": ["hold", "quatrepattes", "sit", "stand", "wave"],
-    },
-    "mamie":   {
-        "desc": "Une grand-mère douce, cheveux blancs au carré, lunettes rondes, robe lavande, chaussures plates.",
-        "poses": ["hold", "point", "sit", "stand", "wave"],
-    },
-    "dino":    {
-        "desc": "Un petit dinosaure vert tout rond et gentil, ventre jaune pâle, petites épines douces sur le dos, grands yeux amicaux.",
-        "poses": ["stand"],
-    },
-    "maman":   {
-        "desc": "Une jeune maman souriante, cheveux châtains mi-longs, haut rose poudré, pantalon bleu.",
-        "poses": ["stand"],
-    },
+    "livia":     {"poses": ["armsup", "sleep", "stand", "swim"]},
+    "peppa":     {"poses": ["armsup", "hold", "jump", "point", "run", "shrug", "sit", "sleep", "stand", "swim", "wave"]},
+    "daddy":     {"poses": ["armsup", "hold", "point", "shrug", "sit", "stand", "swim"]},
+    "suzy":      {"poses": ["armsup", "hold", "jump", "point", "shrug", "stand", "wave"]},
+    "george":    {"poses": ["armsup", "hold", "run", "shrug", "stand", "swim"]},
+    "mummy":     {"poses": ["hold", "point", "shrug", "sit", "stand"]},
+    "pablo":     {"poses": ["hold", "quatrepattes", "sit", "stand", "wave"]},
+    "mamie":     {"poses": ["hold", "point", "sit", "stand", "wave"]},
+    "dino":      {"poses": ["stand"]},
+    "maman":     {"poses": ["stand"]},
 }
 
 
-def generer(desc, pose, dest):
+def generer(nom, pose, dest):
     """Une image, du prompt au PNG détouré."""
-    prompt = "%s %s %s" % (STYLE, desc, POSES[pose])
+    prompt = prompt_perso(nom, pose)
     r = requests.post(
         "https://api.openai.com/v1/images/generations",
         headers={"Authorization": "Bearer %s" % CLEF},
@@ -145,7 +92,7 @@ def main():
             print("[%2d/%d] %-22s déjà là" % (i, len(todo), "%s-%s" % (nom, pose)))
             continue
         try:
-            generer(LOT[nom]["desc"], pose, dest)
+            generer(nom, pose, dest)
             print("[%2d/%d] %-22s ok" % (i, len(todo), "%s-%s" % (nom, pose)))
         except Exception as e:
             rates.append(("%s-%s" % (nom, pose), str(e)[:90]))

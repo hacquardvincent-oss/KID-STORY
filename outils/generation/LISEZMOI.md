@@ -1,9 +1,11 @@
 # Produire les dessins des personnages
 
-Trois fichiers, et un ordre à respecter.
+Cinq fichiers, et un ordre à respecter.
 
 | fichier | rôle |
 |---|---|
+| `prompts.py` | **la source unique des prompts** : style, poses, descriptions |
+| `prompts-v2.md` | la même chose à coller à la main dans Gemini |
 | `lot-peppa.py` | produit les images brutes, une par personnage et par pose |
 | `calage.py` | mesure l'écart entre les yeux d'une figure |
 | `preparer.py` | cale tout un lot et l'écrit au format de l'app |
@@ -92,3 +94,40 @@ même écart entre les yeux qu'au dessin qu'elle remplace. Essayé, et faux — 
 peinture a une tête bien plus large autour des mêmes yeux. Sur Livia, cette
 règle donne 0,309 là où l'oeil demande 0,26, soit 19 % d'écart, très visible
 dans la case.
+
+
+## Corriger un prompt
+
+Tout ce qui décrit un personnage ou une pose est dans **`prompts.py`**, et nulle
+part ailleurs : `lot-peppa.py` l'importe, `prompts-v2.md` en est la copie à
+coller. Pour corriger une dérive du modèle, on touche ce seul fichier.
+
+Le premier lot généré à la main a montré deux dérives, toutes deux corrigées
+là :
+
+**Les proportions.** Les animaux obéissaient à la consigne « deux têtes », les
+fillettes humaines non : « petite fille de 4 ans » tire le modèle vers un
+enfant aux proportions réalistes. Ramenés à la même hauteur, Livia et les
+animaux ont le menton à mi-hauteur ; Isadora et Juliette l'avaient au tiers.
+La consigne est donc devenue un repère visuel vérifiable — « le menton arrive à
+la MOITIÉ de la hauteur totale » — assorti d'une phrase qui dit ce qui serait
+raté.
+
+**Les descriptions.** Le modèle dérive vers sa fillette-par-défaut dès que le
+trait distinctif est noyé en milieu de phrase : Juliette, demandée à peau mate
+et cheveux bruns, est sortie blonde à peau claire, la jumelle de Livia. D'où le
+trait distinctif en tête, en majuscules, et un champ `interdit` pour les
+personnages qui se ressemblent — les six fillettes, les deux sœurs d'Arendelle,
+les cinq chiens.
+
+Le plus efficace reste de **joindre une image déjà réussie en référence** :
+un exemple visuel tient les proportions mieux que trois phrases de consigne.
+
+## Le nommage, qui n'est pas un détail
+
+Enregistrer chaque image sous `<personnage>-<pose>.png` **au moment où elle
+sort**. Le premier lot est arrivé en `Gemini_Generated_Image Bluey 2.png` : le
+numéro ne dit pas quelle pose c'est, donc il faut rouvrir chaque fichier pour
+le renommer. Sur 209 dessins c'est une soirée perdue — et une pose mal nommée
+ne se voit pas : le personnage apparaît simplement dans la mauvaise case, au
+milieu d'une histoire que personne ne relit.
