@@ -1188,3 +1188,175 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
   .cf-item { transition: none; }
   .pages { animation: none; }
 }
+
+/* ============================================================
+   LE MONDE PEINT — l'opposé exact du kiosque
+
+   Les deux mondes ne se distinguent pas par une nuance, ils se
+   distinguent par leur matière. Le monde au trait est du PAPIER :
+   grain, encre, ombres pleines décalées de 2 px qui imitent la
+   surimpression, bandeau rouge de couverture de magazine. Le monde
+   peint est un ÉCRAN : fond de nuit, halos, or, rien qui ne soit
+   posé à plat.
+
+   D'où la règle de ce bloc : il ne suffit pas d'inverser les
+   couleurs. Une ombre pleine `0 2px 0` en crème sur fond sombre
+   resterait de l'imprimé, juste en négatif. Il faut casser
+   l'idiome lui-même — les ombres deviennent des lueurs, les
+   bordures d'encre de 3 px deviennent des filets d'or, le grain
+   disparaît (les aquarelles portent déjà le leur).
+
+   Tout est sous `[data-charte="peint"]`, posé sur <html> par
+   app.js. Le monde au trait est la valeur par défaut : si ce bloc
+   n'était jamais lu, l'app resterait exactement ce qu'elle est.
+   ============================================================ */
+[data-charte="peint"] {
+  --nuit: #141c33;          /* le fond, bleu de nuit profond */
+  --nuit-2: #1e2a48;        /* une carte posée dessus */
+  --nuit-3: #2a3a5e;        /* un relief */
+  --or: #f0c75e;            /* l'accent, et la seule couleur vive */
+  --or-sombre: #c9a244;
+
+  --page: var(--nuit);
+  --paper: var(--nuit-2);
+  --paper-2: var(--nuit-3);
+  --paper-3: #35477040;
+  --ink: #f3ead8;           /* crème, jamais blanc pur */
+  --ink-soft: #a9b6d2;
+  --rouge: #0e1526;         /* le bandeau : plus profond que la page */
+  --rouge-fonce: #0a1020;
+  --jaune: var(--or);
+  --bleu: #6ea8d8;
+  --radius: 22px;
+  --grain: none;            /* les aquarelles ont déjà leur grain */
+}
+
+/* le fond : une nuit qui s'éclaircit vers le haut, comme un ciel */
+[data-charte="peint"] body {
+  background: radial-gradient(120% 70% at 50% 0%, #22305a 0%, var(--nuit) 58%, #0d1324 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+[data-charte="peint"] .grain-layer { display: none; }
+
+/* LE RELIEF : plus d'ombre pleine décalée, des lueurs.
+   C'est la règle qui fait basculer la matière d'un monde à l'autre. */
+[data-charte="peint"] .mainnav button,
+[data-charte="peint"] .icon-btn,
+[data-charte="peint"] .tab,
+[data-charte="peint"] .chip,
+[data-charte="peint"] .soir-badge,
+[data-charte="peint"] .soir-choix button,
+[data-charte="peint"] .soir-pm,
+[data-charte="peint"] .cta {
+  box-shadow: 0 2px 14px #0008, inset 0 1px 0 #ffffff14;
+  border-color: #ffffff22;
+  background: linear-gradient(180deg, var(--nuit-3), var(--nuit-2));
+  color: var(--ink);
+}
+[data-charte="peint"] .mainnav button:active,
+[data-charte="peint"] .icon-btn:active,
+[data-charte="peint"] .tab:active,
+[data-charte="peint"] .chip:active,
+[data-charte="peint"] .cta:active {
+  transform: none;
+  box-shadow: 0 0 0 2px var(--or), 0 0 22px #f0c75e55;
+}
+/* l'élément actif ne change pas de fond, il s'allume */
+[data-charte="peint"] .mainnav button.is-active,
+[data-charte="peint"] .tab.is-active,
+[data-charte="peint"] .chip.is-active {
+  background: linear-gradient(180deg, var(--or), var(--or-sombre));
+  color: #1b2033; border-color: #ffffff55;
+  box-shadow: 0 0 20px #f0c75e66, inset 0 1px 0 #fff6;
+}
+[data-charte="peint"] .tab-img.is-active .tab-rond { box-shadow: 0 0 0 3px var(--or), 0 0 20px #f0c75e66; }
+
+/* le bandeau du haut : pas une couverture de magazine, un générique */
+[data-charte="peint"] .topbar {
+  background: linear-gradient(180deg, #0e1526, #141c33);
+  border-bottom: 1px solid #f0c75e33;
+  box-shadow: 0 6px 24px #0007;
+}
+[data-charte="peint"] .logo-txt b { color: var(--ink); }
+[data-charte="peint"] .logo-txt i { color: var(--or); letter-spacing: 3px; }
+
+/* LES TITRES passent en Literata — déjà embarquée pour les histoires,
+   donc zéro octet de plus. Fredoka dit bande dessinée, Literata dit
+   livre illustré : c'est le même écart que celui des couleurs. */
+[data-charte="peint"] .uni-card .band h3,
+[data-charte="peint"] .cover-head h1,
+[data-charte="peint"] .reader-title,
+[data-charte="peint"] .uni-head h2 {
+  font-family: Literata, Georgia, 'Times New Roman', serif;
+  font-weight: 600; letter-spacing: -.2px;
+}
+
+/* LA CARTE : la planche est la lumière, le cadre s'efface */
+[data-charte="peint"] .uni-card {
+  background: var(--nuit-2);
+  border: 1px solid #f0c75e2e;
+  box-shadow: 0 10px 34px #0009;
+}
+[data-charte="peint"] .uni-card:active { transform: none; box-shadow: 0 0 0 2px var(--or), 0 10px 34px #0009; }
+[data-charte="peint"] .uni-card .band {
+  background: transparent; border-bottom: 1px solid #ffffff14; color: var(--ink);
+}
+[data-charte="peint"] .uni-card .band .num { color: var(--or); }
+[data-charte="peint"] .uni-card .cap { background: transparent; border-top: 1px solid #ffffff14; }
+[data-charte="peint"] .uni-card .pill {
+  background: #f0c75e1f; color: var(--or); border-color: #f0c75e55; box-shadow: none;
+}
+
+/* LA PLANCHE : plus de cadre d'encre, une lueur. L'aquarelle est
+   claire et le fond est sombre : elle s'allume toute seule. */
+[data-charte="peint"] .panel {
+  border: none; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 0 0 1px #f0c75e3a, 0 14px 44px #000a;
+}
+[data-charte="peint"] .ptext::first-letter { color: var(--or); }
+
+[data-charte="peint"] .cover-sheet { background: transparent; border: none; box-shadow: none; }
+/* Le carrousel : des pages de livre posées sur une étagère, pas des
+   couvertures de magazine. Le cadre d’encre de 3 px et son ombre pleine
+   décalée sont ce qui fait « imprimé » ; ils s’effacent au profit d’un
+   filet d’or et d’une ombre portée. */
+[data-charte="peint"] .cf-art {
+  background: var(--nuit-2); border: 1px solid #f0c75e3d;
+  border-radius: 10px; box-shadow: 0 12px 30px #000a;
+}
+[data-charte="peint"] .cf-art .cf-band {
+  background: #0e1526; color: var(--or); border-bottom: 1px solid #ffffff1a;
+}
+[data-charte="peint"] .cf-art .cf-name {
+  background: #0e1526; color: var(--ink); border-top: 1px solid #ffffff1a;
+}
+[data-charte="peint"] .cf-art::after { display: none; }
+
+[data-charte="peint"] .cover-head { background: transparent; }
+[data-charte="peint"] .cover-logo { color: var(--or); letter-spacing: 4px; }
+/* Le lecteur est un calque posé par-dessus l'écran précédent : il lui faut
+   un fond OPAQUE. Un fond transparent laisse voir le sommaire au travers du
+   texte de l'histoire — vu à la première capture, et c'est illisible. */
+[data-charte="peint"] .reader {
+  background: #0f1628;
+  background-image: radial-gradient(120% 60% at 50% 0%, #22305a 0%, #141c33 55%, #0d1324 100%);
+}
+[data-charte="peint"] .reader::after { display: none; }
+[data-charte="peint"] .reader-bottom {
+  background: #0e1526; border-top: 1px solid #f0c75e33;
+}
+[data-charte="peint"] .rbtn,
+[data-charte="peint"] .rnav {
+  border-color: #ffffff2e; background: linear-gradient(180deg, var(--nuit-3), var(--nuit-2));
+  color: var(--ink); box-shadow: 0 2px 14px #0008;
+}
+[data-charte="peint"] .reader-top { border-bottom-width: 1px; }
+[data-charte="peint"] .reader-top {
+  background: linear-gradient(180deg, #0e1526, #141c33);
+  border-bottom: 1px solid #f0c75e33;
+}
+[data-charte="peint"] .reglages {
+  background: var(--nuit-2); border: 1px solid #f0c75e3a;
+  box-shadow: 0 16px 44px #000b;
+}

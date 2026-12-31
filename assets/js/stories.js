@@ -41427,6 +41427,25 @@ var UNIVERSES = [
     ]
   };
 
+  /* La une du monde peint. Sans elle, la couverture resterait la plage
+     vectorielle des sept univers d'origine : des personnages au trait dans
+     un cadre de nuit, soit exactement le mélange qu'on a passé la journée à
+     défaire. Deux cadrages, pour la même raison que la une d'origine — un
+     téléphone ne montre que la bande centrale, et quatre personnages s'y
+     feraient couper. */
+  COUVERTURE.peint = {
+    large: couverture,
+    haut: {
+      bg: 'garden',
+      peint: true,
+      items: [
+        { t: 'roxane', x: 268, y: 524, s: .92 },
+        { t: 'livia', x: 400, y: 538, s: 1, pose: 'wave' },
+        { t: 'isadora', x: 536, y: 524, s: .92 }
+      ]
+    }
+  };
+
   UNIVERSES.push({
     id: 'aquarelle',
     name: 'Livia en aquarelle',
@@ -41435,8 +41454,11 @@ var UNIVERSES = [
     /* La pastille est peinte, elle aussi : c'est elle qui annonce l'univers
        dans le bandeau, et une Livia au trait y promettrait l'autre charte. */
     vignette: { t: 'livia', ds: .7, dy: 177, peint: true },
-    c1: '#ff6b9e',
-    c2: '#9b7ede',
+    /* Les deux couleurs servent la pastille de l'univers. Le rose venait de
+       la charte abandonnée ; dans le monde de nuit il hurlait. Or et bleu
+       profond, comme le reste. */
+    c1: '#f0c75e',
+    c2: '#2a3a5e',
     cover: couverture,
     stories: retenues
   });
@@ -41445,4 +41467,4 @@ var UNIVERSES = [
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-31b';
+(window.VERSIONS = window.VERSIONS || {})['stories'] = 'livia-2026-12-31c';

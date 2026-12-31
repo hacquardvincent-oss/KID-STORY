@@ -137,6 +137,34 @@ Le réglage est rangé dans le menu avec la langue et la voix : c'est un choix d
 parent, pris une fois, pas un bouton que l'enfant doit rencontrer en naviguant.
 Il est gardé d'une soirée à l'autre.
 
+#### Les deux mondes n'ont pas la même matière
+
+Ce ne sont pas deux nuances, ce sont deux opposés. Le monde au trait est du
+**papier** : grain, encre, bandeau rouge de couverture, ombres pleines décalées
+de 2 px qui imitent la surimpression, Fredoka. Le monde peint est un **écran** :
+bleu de nuit, or, halos, filets fins, Literata, et l'aquarelle qui s'allume
+dessus comme une page éclairée.
+
+La leçon de la refonte abandonnée est dans cette séparation. Elle avait échoué
+en posant du crème sur du crème ; ici le fond sombre fait exactement l'inverse,
+et les peintures — mesurées entre 88 et 97 % de clarté — ressortent d'autant
+plus. Les contrastes du monde peint vont de 8,3:1 à 14,1:1, là où le rouge du
+kiosque est à 4,7:1.
+
+Tout tient dans un bloc `[data-charte="peint"]` de `style.css`, l'attribut étant
+posé sur `<html>` par `app.js`. **Le monde au trait est la valeur par défaut** :
+si ce bloc n'était jamais lu, l'app resterait exactement ce qu'elle est. Vérifié
+après coup : 2898 planches rendues de part et d'autre, zéro différence.
+
+Deux choses ne changent pas d'un monde à l'autre, et c'est voulu : la lettrine
+en tête de page et le cadre autour de la planche. C'est ce qui fait que les deux
+restent la même app, et pas deux applications collées.
+
+La une suit aussi : en monde peint, elle montre la couverture aquarelle
+(`COUVERTURE.peint`) et non la plage vectorielle, et le logo devient
+« Livia / L'ALBUM ». Sans quoi la couverture afficherait des personnages au
+trait dans un cadre de nuit — le mélange même qu'on cherche à éviter.
+
 #### Le monde peint n'a pas d'histoires à lui
 
 « Livia en aquarelle » ne réécrit rien : il reprend les histoires des

@@ -54,6 +54,22 @@
      entière, pour qu'un numéro ne bouge pas et qu'un favori s'ouvre toujours. */
   function universVisibles() { return UNIVERSES.filter(charteCourante().univers); }
 
+  /* Le monde choisi est écrit sur <html>, et toute l'apparence suit de là.
+     La feuille de style n'a qu'un bloc `[data-charte="peint"]` à lire : rien
+     à faire au cas par cas dans le JS, et le monde au trait reste la valeur
+     par défaut, celle qui s'affiche si ce code ne tournait jamais. */
+  function poserCharte() {
+    document.documentElement.setAttribute('data-charte', CHARTE);
+    var l = document.querySelector('.logo-txt');
+    if (l) {
+      l.innerHTML = CHARTE === 'peint'
+        ? '<b>Livia</b><i>L\u2019ALBUM</i>'
+        : '<b>KID</b><i>CARTOON</i>';
+    }
+    var c = document.querySelector('.cover-logo');
+    if (c) c.textContent = CHARTE === 'peint' ? '\u2727 L\u2019ALBUM DE LIVIA \u2727' : 'KID CARTOON';
+  }
+
   /* ---------------- la langue ----------------
      L'espagnol se met en place histoire par histoire : une histoire n'est
      proposée dans une langue que si elle y est entièrement traduite. Mieux
@@ -636,6 +652,7 @@
         if (CHARTE === c.id) return;
         CHARTE = c.id;
         store('charte', c.id);
+        poserCharte();
         renderTabs(null);
         renderHome();          /* qui refait les pastilles, les langues et la grille */
         renderCover();
@@ -652,6 +669,7 @@
   Jeux.langue(LANGUE);
   poserVoix();
   majMots();
+  poserCharte();
 
   /* ---------------- le menu principal ---------------- */
   function cablerNav(zone, actif) {
@@ -829,24 +847,32 @@
   function dessinerUne() {
     var r = els.coverArt.getBoundingClientRect();
     var forme = (r.width / Math.max(1, r.height)) < 1.15 ? 'haut' : 'large';
-    if (forme === coverForme) return;
-    coverForme = forme;
+    /* Le monde choisi fait partie de la clé : sans lui, basculer d'un monde
+       à l'autre garderait la une du précédent, puisque la forme n'a pas
+       changé. */
+    var cle = forme + ':' + CHARTE;
+    if (cle === coverForme) return;
+    coverForme = cle;
+    var jeu = (CHARTE === 'peint' && COUVERTURE.peint) ? COUVERTURE.peint : COUVERTURE;
     var pastille = els.coverSticker;
-    els.coverArt.innerHTML = Art.scene(COUVERTURE[forme], { slice: true, noBubbles: true });
+    els.coverArt.innerHTML = Art.scene(jeu[forme], { slice: true, noBubbles: true });
     els.coverArt.appendChild(pastille);        // la pastille reste par-dessus
   }
 
   function renderCover() {
     dessinerUne();
     renderSoirCover();
-    if (els.coverMeta.textContent) return;        // le reste ne change jamais
 
-    var d = new Date();
-    els.coverMeta.textContent = MOIS[d.getMonth()] + ' ' + d.getFullYear();
-
+    /* Le compte dépend du monde choisi, donc il se refait à chaque passage —
+       il était sous le retour anticipé, et la une gardait 350 après une
+       bascule vers le monde peint, qui n'en a que sept. */
     var total = 0;
     universVisibles().forEach(function (u) { total += histoiresDe(u).length; });
     els.coverSticker.innerHTML = '<b>' + total + '</b><span>histoires<br>du soir</span>';
+
+    if (els.coverMeta.textContent) return;        // la date, elle, ne change jamais
+    var d = new Date();
+    els.coverMeta.textContent = MOIS[d.getMonth()] + ' ' + d.getFullYear();
   }
 
   /* ---------------- sommaire ---------------- */
@@ -1480,4 +1506,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-31b';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-31c';
