@@ -25,6 +25,35 @@
   }
   function isRead(u, s) { return store('read.' + u.id + '.' + s.id) === '1'; }
 
+  /* ---------------- les deux chartes ----------------
+
+     L'app a deux visages, et ils ne se montrent jamais en même temps. « au
+     trait » est celui d'origine : les sept univers dessinés en SVG, 350
+     histoires. « peint » est le nouveau : l'aquarelle, décors photographiés
+     à la main compris, pour l'instant sept histoires.
+
+     Pourquoi un choix et non une addition. Tant que les deux chartes se
+     côtoient dans la même liste, elles finissent par se croiser dans la même
+     case : une Livia à l'aquarelle à côté d'une Juliette au trait. C'est ce
+     qu'on a vu sur le téléphone, et c'est plus laid que l'une ou l'autre
+     prise seule. Un seul monde à la fois, donc.
+
+     Le choix est rangé dans le menu plutôt qu'en haut de l'écran : il se
+     prend une fois, pas à chaque histoire, et une enfant de quatre ans n'a
+     pas à tomber dessus en naviguant. */
+  var CHARTES = [
+    { id: 'trait', mot: 'charteTrait', univers: function (u) { return u.id !== 'aquarelle'; } },
+    { id: 'peint', mot: 'chartePeinte', univers: function (u) { return u.id === 'aquarelle'; } }
+  ];
+  var CHARTE = store('charte') === 'peint' ? 'peint' : 'trait';
+  function charteCourante() {
+    return CHARTES[0].id === CHARTE ? CHARTES[0] : CHARTES[1];
+  }
+  /* Les univers du monde choisi. Tout ce qui s'affiche passe par ici ; seuls
+     la numérotation des histoires et la résolution d'un lien gardent la liste
+     entière, pour qu'un numéro ne bouge pas et qu'un favori s'ouvre toujours. */
+  function universVisibles() { return UNIVERSES.filter(charteCourante().univers); }
+
   /* ---------------- la langue ----------------
      L'espagnol se met en place histoire par histoire : une histoire n'est
      proposée dans une langue que si elle y est entièrement traduite. Mieux
@@ -48,7 +77,10 @@
       rejouer: 'Autres choix', jouerSeul: 'Pour jouer tout seul, dès 3 ans',
       navHist: 'Histoires', navJeux: 'Jeux', titreJeux: 'Les jeux de Livia',
       titreUne: 'Les histoires de <b>Livia</b>', signature: "Créé à la maison, pour l'heure du coucher",
-      voixTitre: 'Voix de lecture'
+      voixTitre: 'Voix de lecture',
+      charteTitre: 'Univers', charteTrait: '✏️ Au trait', chartePeinte: '🎨 Peint',
+      charteNoteTrait: "Les histoires d'origine, dessinées au trait.",
+      charteNotePeinte: 'Les copines repeintes à la main. Un univers tout neuf, encore court.'
     },
     es: {
       choisis: 'Elige un mundo.', filtrer: 'Filtrar por tema',
@@ -61,7 +93,10 @@
       rejouer: 'Otras opciones', jouerSeul: 'Para jugar solita, desde los 3 años',
       navHist: 'Cuentos', navJeux: 'Juegos', titreJeux: 'Los juegos de Livia',
       titreUne: 'Los cuentos de <b>Livia</b>', signature: 'Hecho en casa, para la hora de dormir',
-      voixTitre: 'Voz de lectura'
+      voixTitre: 'Voz de lectura',
+      charteTitre: 'Mundo', charteTrait: '✏️ A lápiz', chartePeinte: '🎨 Pintado',
+      charteNoteTrait: 'Los cuentos de siempre, dibujados a lápiz.',
+      charteNotePeinte: 'Las amigas repintadas a mano. Un mundo nuevo, todavía corto.'
     },
     en: {
       choisis: 'Pick a world.', filtrer: 'Filter by theme',
@@ -74,7 +109,10 @@
       rejouer: 'Other choices', jouerSeul: 'To play on your own, from age 3',
       navHist: 'Stories', navJeux: 'Games', titreJeux: "Livia's games",
       titreUne: "<b>Livia's</b> bedtime stories", signature: 'Made at home, for bedtime',
-      voixTitre: 'Reading voice'
+      voixTitre: 'Reading voice',
+      charteTitre: 'World', charteTrait: '✏️ Line art', chartePeinte: '🎨 Painted',
+      charteNoteTrait: 'The original stories, drawn in line art.',
+      charteNotePeinte: 'The friends repainted by hand. A brand-new world, still short.'
     }
   };
   function mot(k) { return (MOTS[LANGUE] && MOTS[LANGUE][k]) || MOTS.fr[k]; }
@@ -379,6 +417,7 @@
     reglages: $('#reglages'), btnReglages: $('#btnReglages'),
     langues: $('#langues'), voix: $('#voix'),
     rglLangue: $('#rglLangue'), rglVoix: $('#rglVoix'),
+    rglCharte: $('#rglCharte'), chartes: $('#chartes'), charteNote: $('#charteNote'),
     uniTitle: $('#uniTitle'), uniTagline: $('#uniTagline'),
     cf: $('#cf'), cfTitle: $('#cfTitle'), cfSub: $('#cfSubtitle'),
     cfTags: $('#cfTags'), cfDots: $('#cfDots'), read: $('#btnRead'),
@@ -488,6 +527,7 @@
     if (n) n.textContent = mot('signature');
     if (els.rglLangue) els.rglLangue.textContent = mot('langue');
     if (els.rglVoix) els.rglVoix.textContent = mot('voixTitre');
+    if (els.rglCharte) els.rglCharte.textContent = mot('charteTitre');
     majDrapeau();
   }
 
@@ -499,7 +539,10 @@
     if (ouvert === undefined) ouvert = els.reglages.hidden;
     els.reglages.hidden = !ouvert;
     els.btnReglages.classList.toggle('is-active', ouvert);
-    if (ouvert) { renderLangues(); renderVoix(); }
+    /* on redessine à l'ouverture, et non au démarrage : le panneau est le
+       seul endroit où ces trois réglages se voient, et il peut s'ouvrir
+       depuis n'importe quel écran */
+    if (ouvert) { renderLangues(); renderVoix(); renderChartes(); }
   }
 
   function majDrapeau() {
@@ -545,7 +588,7 @@
     z.innerHTML = '';
     LANGUES.forEach(function (l) {
       var n = 0;
-      UNIVERSES.forEach(function (u) {
+      universVisibles().forEach(function (u) {
         u.stories.forEach(function (st) {
           if (l.id === 'fr' || (st['title_' + l.id] &&
             toutesLesPages(st).every(function (p) { return !!p[l.id]; }))) n++;
@@ -569,9 +612,41 @@
         renderHome();
         renderLangues();
         renderVoix();
+        renderChartes();
       };
       z.appendChild(b);
     });
+  }
+
+  /* Le choix du monde : au trait ou peint. Changer de monde change la liste
+     des univers sous les pieds du lecteur, donc on le ramène au sommaire —
+     l'univers qu'il regardait n'existe peut-être plus de ce côté-ci. */
+  function renderChartes() {
+    var z = els.chartes;
+    if (!z) return;
+    z.innerHTML = '';
+    CHARTES.forEach(function (c) {
+      var n = 0;
+      UNIVERSES.filter(c.univers).forEach(function (u) { n += histoiresDe(u).length; });
+      var b = document.createElement('button');
+      b.className = 'chip' + (CHARTE === c.id ? ' is-active' : '');
+      b.innerHTML = mot(c.mot) + ' <i>' + n + '</i>';
+      b.disabled = !n;
+      b.onclick = function () {
+        if (CHARTE === c.id) return;
+        CHARTE = c.id;
+        store('charte', c.id);
+        renderTabs(null);
+        renderHome();          /* qui refait les pastilles, les langues et la grille */
+        renderCover();
+        location.hash = '#/histoires';
+      };
+      z.appendChild(b);
+    });
+    if (els.charteNote) {
+      els.charteNote.textContent =
+        mot(CHARTE === 'peint' ? 'charteNotePeinte' : 'charteNoteTrait');
+    }
   }
   document.documentElement.lang = LANGUE;
   Jeux.langue(LANGUE);
@@ -610,7 +685,7 @@
     all.onclick = function () { location.hash = lien(null); };
     els.tabs.appendChild(all);
 
-    UNIVERSES.forEach(function (u) {
+    universVisibles().forEach(function (u) {
       if (dispo && dispo.indexOf(u.id) < 0) return;
       if (!histoiresDe(u).length) return;
       var b = document.createElement('button');
@@ -631,7 +706,7 @@
   }
   function histoiresDuTheme(theme, uid) {
     var out = [];
-    UNIVERSES.forEach(function (u) {
+    universVisibles().forEach(function (u) {
       if (uid && u.id !== uid) return;
       histoiresDe(u).forEach(function (s) {
         if (s.themes && s.themes.indexOf(theme.nom) >= 0) out.push({ u: u, s: s });
@@ -770,7 +845,7 @@
     els.coverMeta.textContent = MOIS[d.getMonth()] + ' ' + d.getFullYear();
 
     var total = 0;
-    UNIVERSES.forEach(function (u) { total += histoiresDe(u).length; });
+    universVisibles().forEach(function (u) { total += histoiresDe(u).length; });
     els.coverSticker.innerHTML = '<b>' + total + '</b><span>histoires<br>du soir</span>';
   }
 
@@ -778,10 +853,11 @@
   function renderHome() {
     renderChips(null);
     renderLangues();
+    renderChartes();
     ouvrirFiltres(false);
     els.hello.textContent = mot('choisis');
     els.grid.innerHTML = '';
-    UNIVERSES.forEach(function (u) {
+    universVisibles().forEach(function (u) {
       var n = histoiresDe(u).length;
       if (!n) return;
       var card = document.createElement('button');
@@ -1376,7 +1452,7 @@
 
   els.random.onclick = function () {
     var pool = [];
-    UNIVERSES.forEach(function (u) {
+    universVisibles().forEach(function (u) {
       histoiresDe(u).forEach(function (s) { pool.push([u.id, s.id]); });
     });
     var p = pool[Math.floor(Math.random() * pool.length)];
@@ -1404,4 +1480,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-30a';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-31a';

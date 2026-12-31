@@ -1155,6 +1155,9 @@ main, .topbar, .tabs, .mainnav { position: relative; z-index: 1; }
 }
 .reglages .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .reglages .voix .chip { font-size: 13px; }
+/* la ligne qui dit ce que le monde choisi contient : elle évite d'avoir à
+   basculer pour comprendre la différence */
+.reglages-note { margin: 7px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); }
 .voix-vide { color: var(--ink-soft); font-size: 14px; }
 #btnReglages { font-size: 19px; }
 #btnReglages.is-active { background: var(--jaune); }

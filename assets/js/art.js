@@ -1997,28 +1997,23 @@
      remplit cette table avec les peintures incrustées en data: URI. */
   var PEINT_DATA = {};
 
-  /* Les univers ne se mélangent pas.
+  /* Les deux chartes ne se mélangent JAMAIS.
 
-     Une scène peut demander la nouvelle charte en posant « peint: true ».
-     Elle reçoit alors le décor peint et toutes les peintures disponibles.
-     Sans ce drapeau, seuls les personnages de PEINT_PARTOUT sont peints :
-     c'est l'état des six univers d'origine, figé pour qu'ils ne bougent plus.
+     Une scène demande la charte peinte en posant « peint: true ». Elle reçoit
+     alors le décor peint et toutes les peintures disponibles. Sans ce
+     drapeau, rien n'est peint : la case est entièrement au trait.
 
-     Sans cette porte, peindre Juliette pour le nouvel univers la peindrait
-     aussi dans « copines » et dans « le grand mélange », où tout le reste est
-     resté vectoriel — et l'essai des décors a montré que ce mélange-là est
-     pire que l'un ou l'autre pur.
+     Cette table est donc vide, et c'est voulu. Elle a contenu Livia pendant
+     quelques semaines — la seule peinte alors — et le résultat se voyait :
+     dans « les copines », une Livia à l'aquarelle se tenait à côté d'une
+     Juliette au trait, dans la même case. Le mélange saute aux yeux sur un
+     téléphone, bien plus que sur une planche de contrôle.
 
-     La porte est à la POSE, et non au personnage. Livia était peinte dans
-     les sept univers d'origine, mais seulement dans les sept poses qui
-     existaient alors : debout, elle y était vectorielle. Ses trois poses
-     neuves — armsup, sleep, stand — arrivent pour le nouvel univers, et
-     `stand` est la plus courante de toutes : les laisser passer repeindrait
-     des centaines de cases déjà publiées. Elles s'arrêtent donc ici.
-
-     Le jour où on voudra Livia peinte partout, il suffira d'ajouter les
-     trois poses à cette ligne. */
-  var PEINT_PARTOUT = { livia: 'hold jump point run shrug sit wave' };
+     Y remettre un personnage le peindrait dans les sept univers d'origine,
+     où tout le reste est au trait. C'est précisément ce qu'on ne veut plus.
+     Un personnage peint se voit dans l'univers peint, et nulle part
+     ailleurs. */
+  var PEINT_PARTOUT = {};
 
   /* Le seul dessin de l'univers « copines » qui vienne d'une série sous
      licence : la maman de Peppa, sur deux cases. `maman` la remplace trait
@@ -2307,4 +2302,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-30a';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-31a';

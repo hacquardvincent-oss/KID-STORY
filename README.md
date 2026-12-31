@@ -119,7 +119,25 @@ n'est donc plus recopié ici. Ce qui suit est la forme de chaque univers, et
 | **Tu choisis !** | 50 | 700 | 14,0 | des histoires à embranchements, quatre fins chacune |
 | **Livia en aquarelle** | 7 | 42 | 6,0 | les copines repeintes à la main, décors photographiques compris |
 
-#### Le huitième univers n'a pas d'histoires à lui
+#### Deux mondes, et un seul à la fois
+
+Les deux chartes ne se côtoient jamais. Le menu des réglages porte un bloc
+**Univers** à deux pastilles : « ✏️ Au trait », les 350 histoires d'origine,
+et « 🎨 Peint », le monde à l'aquarelle. Choisir l'un cache l'autre — barre
+d'onglets, sommaire, histoire au hasard et compte de la couverture suivent.
+
+Ce n'est pas une coquetterie. Pendant quelques semaines, Livia a été le seul
+personnage peint, et elle l'était dans les sept univers d'origine : dans « les
+copines », une Livia à l'aquarelle se tenait à côté d'une Juliette au trait,
+dans la même case. Sur un téléphone, le mélange saute aux yeux. `PEINT_PARTOUT`
+est donc vide, et le restera : un personnage peint se voit dans le monde peint,
+et nulle part ailleurs.
+
+Le réglage est rangé dans le menu avec la langue et la voix : c'est un choix de
+parent, pris une fois, pas un bouton que l'enfant doit rencontrer en naviguant.
+Il est gardé d'une soirée à l'autre.
+
+#### Le monde peint n'a pas d'histoires à lui
 
 « Livia en aquarelle » ne réécrit rien : il reprend les histoires des
 « copines », qui ne doivent rien à aucune série sous licence, et les rend dans
@@ -145,9 +163,9 @@ change. Il manque aujourd'hui treize dessins — Juliette (6), Papa (6) et
 `road-jour` sont les plus utiles.
 
 Les sept univers d'origine ne bougent pas d'un pixel : les histoires sont
-copiées avant d'être marquées `peint`, et `PEINT_PARTOUT` est une porte **par
-pose**, pour que les trois poses neuves de Livia n'aillent pas repeindre des
-centaines de cases déjà publiées.
+copiées avant d'être marquées `peint`, et le drapeau n'est posé que sur la
+copie. Vérifié contre l'état du dépôt juste avant que le premier personnage
+soit peint — 2898 planches rendues de part et d'autre, zéro différence.
 
 Les dix thèmes traversent les univers et servent de second filtre : Été,
 Amitié, Nuit, Dehors, Émotions, Famille, Partager, Grandir, Bêtises, Règles.
