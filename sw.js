@@ -9,7 +9,7 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-12-31d';
+var VERSION = 'livia-2026-12-31e';
 
 var FICHIERS = [
   './',
@@ -36,9 +36,16 @@ var FICHIERS = [
   './assets/img/decor/plain-jour.jpg',
   './assets/img/decor/snow-jour.jpg',
   './assets/img/decor/village-jour.jpg',
+  './assets/img/decor/village-sunset.jpg',
   './assets/img/perso/isadora-hold.webp',
   './assets/img/perso/isadora-sit.webp',
   './assets/img/perso/isadora-stand.webp',
+  './assets/img/perso/juliette-armsup.webp',
+  './assets/img/perso/juliette-point.webp',
+  './assets/img/perso/juliette-run.webp',
+  './assets/img/perso/juliette-shrug.webp',
+  './assets/img/perso/juliette-sit.webp',
+  './assets/img/perso/juliette-stand.webp',
   './assets/img/perso/livia-armsup.webp',
   './assets/img/perso/livia-hold.webp',
   './assets/img/perso/livia-jump.webp',

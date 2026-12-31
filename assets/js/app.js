@@ -1506,4 +1506,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-31d';
+(window.VERSIONS = window.VERSIONS || {})['app'] = 'livia-2026-12-31e';

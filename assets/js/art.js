@@ -1896,7 +1896,8 @@
     'garden-sunset.jpg': 1,
     'plain-jour.jpg': 1,
     'snow-jour.jpg': 1,
-    'village-jour.jpg': 1
+    'village-jour.jpg': 1,
+    'village-sunset.jpg': 1
   };
   /* <<< fin des decors >>> */
   var DECOR_DOSSIER = 'assets/img/decor/';
@@ -1918,6 +1919,12 @@
     'isadora:hold': { f: 'isadora-hold.webp', w: 600, h: 758 },
     'isadora:sit': { f: 'isadora-sit.webp', w: 600, h: 671 },
     'isadora:stand': { f: 'isadora-stand.webp', w: 600, h: 807 },
+    'juliette:armsup': { f: 'juliette-armsup.webp', w: 600, h: 757 },
+    'juliette:point': { f: 'juliette-point.webp', w: 600, h: 760 },
+    'juliette:run': { f: 'juliette-run.webp', w: 600, h: 758 },
+    'juliette:shrug': { f: 'juliette-shrug.webp', w: 600, h: 758 },
+    'juliette:sit': { f: 'juliette-sit.webp', w: 600, h: 752 },
+    'juliette:stand': { f: 'juliette-stand.webp', w: 600, h: 763 },
     'livia:armsup': { f: 'livia-armsup.webp', w: 600, h: 906 },
     'livia:hold': { f: 'livia-hold.webp', w: 600, h: 759 },
     'livia:jump': { f: 'livia-jump.webp', w: 600, h: 821 },
@@ -1988,6 +1995,7 @@
   var PEINT_ECHELLE = {
     livia: 0.26,                      /* verrouillé : vaut aussi dans les sept univers */
     isadora: 0.266,                   /* 215 u — quatre ans, comme Roxane */
+    juliette: 0.282,                  /* 215 u — quatre ans aussi */
     roxane: 0.239,                    /* 215 u */
     pablo: 0.178,                     /* 150 u — un an, il ne marche pas encore */
     mamie: 0.276,                     /* 300 u */
@@ -2302,4 +2310,4 @@
 /* Tampon de version, en derniere ligne volontairement : un fichier tronque
    ou mal mis en cache n'arrive pas jusqu'ici, donc il ne tamponne pas, et
    filet.js voit son absence. */
-(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-31d';
+(window.VERSIONS = window.VERSIONS || {})['art'] = 'livia-2026-12-31e';

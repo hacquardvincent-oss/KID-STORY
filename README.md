@@ -194,23 +194,45 @@ accessoire. `Art.scenePeinte` en juge, et une histoire n'est retenue que si sa
 couverture et ses six pages passent toutes. La raison tient en une image :
 l'essai mené sur les décors (`docs/essai-decor-peint-perso-vectoriel.png`) a
 montré qu'une case mélangeant aquarelle et trait vectoriel est plus laide que
-la même case entièrement dans l'un ou l'autre style. Sept histoires nettes
-valent mieux que cinquante bancales.
+la même case entièrement dans l'un ou l'autre style. Vingt-deux histoires
+nettes valent mieux que cinquante bancales.
 
 Le tri se fait au chargement, à partir de ce qui est réellement peint ce
 jour-là. L'univers s'étoffe donc tout seul : déposer les dessins manquants
 dans `assets/img/perso/`, lancer `node outils/indexer-peintures.js`, et les
 histoires qui les attendaient s'ajoutent sans qu'une ligne de `stories.js`
-change. Il manque aujourd'hui **28 images** : treize poses — Juliette (6),
-Papa (6) et `isadora-point` — huit décors, et sept objets (ballon, toboggan,
-cabane, étagère, lanterne, voiture, piscine).
+change.
 
-Elles ne pèsent pas le même poids, et `outils/generation/prompts-les-28-qui-manquent.md`
-les range par ce qu'elles débloquent réellement. Le chiffre qui compte :
-**Juliette plus `village-sunset` et `bedroom-sunset`, soit huit images, font
-passer l'univers de 7 histoires à 34.** Les vingt autres en apportent seize à
-elles toutes. Juliette est dans presque toutes les histoires des copines, et
-une seule case qui la contient suffit à bloquer l'histoire entière.
+#### Mesurer avant de produire
+
+Le dossier Drive contenait **92 images, dont 64 jamais intégrées** : deux
+générations s'y mélangent, reconnaissables à leur poids (≈ 1,5 Mo pour celle
+qui est en place, ≈ 5 Mo pour une plus ancienne). Les six Juliette étaient dans
+la seconde, au bon style, et attendaient là depuis le début.
+
+La mesure a réservé une surprise, et c'est elle qui a dicté l'ordre du travail.
+Les six Juliette, une fois posées, n'ont débloqué **qu'une seule histoire**
+(7 → 8). Une prévision antérieure annonçait 34 : elle supposait Juliette *et*
+les deux décors du couchant réunis, pas Juliette seule. Une histoire n'est
+jouable que si **toutes** ses cases le sont ; ajouter une pièce sur trois ne
+débloque rien.
+
+Le vrai levier était un décor. `village-sunset`, lui seul, fait passer de 8 à
+**22**. Les six autres décors manquants en ajoutent **zéro chacun** aujourd'hui,
+parce qu'ils sont co-bloqués par Papa et par les objets — les produire
+maintenant alourdirait le cache sans ajouter une histoire.
+
+D'où la règle qu'on applique ici : **mesurer le déblocage réel avant de
+produire**, et par ajout isolé, jamais par lot. Le script est dans l'historique
+du dépôt ; il compte, pour chaque pièce manquante, les histoires dont elle est
+le dernier verrou.
+
+Il manque aujourd'hui **21 images** : sept poses — Papa (6) et `isadora-point`
+—, sept décors, et sept objets (ballon, toboggan, cabane, étagère, lanterne,
+voiture, piscine). `outils/generation/prompts-les-28-qui-manquent.md` les range
+par ce qu'elles débloquent. Le prochain chiffre qui compte : **`bedroom-sunset`
+à lui seul fait passer de 22 à 31**, et c'est la seule image qui manque pour
+cela. Puis les six Papa mènent à 38, et les sept objets à 50.
 
 Les sept univers d'origine ne bougent pas d'un pixel : les histoires sont
 copiées avant d'être marquées `peint`, et le drapeau n'est posé que sur la
