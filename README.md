@@ -158,9 +158,16 @@ Le tri se fait au chargement, à partir de ce qui est réellement peint ce
 jour-là. L'univers s'étoffe donc tout seul : déposer les dessins manquants
 dans `assets/img/perso/`, lancer `node outils/indexer-peintures.js`, et les
 histoires qui les attendaient s'ajoutent sans qu'une ligne de `stories.js`
-change. Il manque aujourd'hui treize dessins — Juliette (6), Papa (6) et
-`isadora-point` — et huit décors, dont `village-sunset`, `bedroom-sunset` et
-`road-jour` sont les plus utiles.
+change. Il manque aujourd'hui **28 images** : treize poses — Juliette (6),
+Papa (6) et `isadora-point` — huit décors, et sept objets (ballon, toboggan,
+cabane, étagère, lanterne, voiture, piscine).
+
+Elles ne pèsent pas le même poids, et `outils/generation/prompts-les-28-qui-manquent.md`
+les range par ce qu'elles débloquent réellement. Le chiffre qui compte :
+**Juliette plus `village-sunset` et `bedroom-sunset`, soit huit images, font
+passer l'univers de 7 histoires à 34.** Les vingt autres en apportent seize à
+elles toutes. Juliette est dans presque toutes les histoires des copines, et
+une seule case qui la contient suffit à bloquer l'histoire entière.
 
 Les sept univers d'origine ne bougent pas d'un pixel : les histoires sont
 copiées avant d'être marquées `peint`, et le drapeau n'est posé que sur la

@@ -45,6 +45,25 @@ from calage import ecart_des_yeux
 
 LARGEUR = 600          # largeur du canevas de sortie
 ECART_CIBLE = 97.0     # écart entre les yeux visé, en pixels
+
+# Les objets ne passent pas par les yeux, pour la raison évidente qu'ils n'en
+# ont pas. Sans cas particulier, `ecart_des_yeux` ne rend rien sur les sept, le
+# lot entier tombe dans « AUCUN OEIL TROUVÉ » et il est ignoré sans bruit.
+#
+# Un objet se cale sur autre chose, et c'est même plus simple : sa taille n'est
+# pas un jugement, c'est une mesure. Les histoires ont été écrites contre le
+# ballon de 60 unités et le toboggan de 214 que dessine art.js ; un ballon peint
+# plus gros ne serait pas « un autre parti pris », il serait faux. Les hauteurs
+# ci-dessous sont celles relevées au navigateur sur le dessin vectoriel.
+OBJETS = {
+    'ball': 60, 'slide': 214, 'cabane': 168, 'etagere': 92,
+    'lantern': 54, 'car': 116, 'pool': 132,
+}
+
+# PEINT_K d'art.js, l'échelle appliquée à défaut d'entrée dans PEINT_ECHELLE.
+# On redimensionne l'objet pour que cette valeur par défaut tombe juste : rien
+# à ajouter dans art.js, l'objet arrive à la bonne taille tout seul.
+K_OBJET = 0.26
 AIR_SAUT = 0.10        # part de la hauteur laissée sous les pieds en vol
 POSES_EN_VOL = {'jump'}
 QUALITE = 86
@@ -108,6 +127,40 @@ def preparer_personnage(nom, fichiers, sortie):
     return ecrits
 
 
+def preparer_objet(nom, fichiers, sortie):
+    """Un objet : pas de canevas de 600, la boîte EST l'image.
+
+    Les personnages sont posés au centre d'un canevas large et fixe, pour que
+    les bras levés d'une pose ne décalent pas la pose d'à côté. Un objet n'a
+    pas ce problème, et ce canevas lui nuirait : l'app lit la largeur du
+    fichier et dessine `w × k`. Un bassin large de 480 unités enfermé dans
+    600 pixels ressortirait à 156, soit trois fois trop étroit.
+
+    En rognant au plus près, la largeur du fichier est la vraie largeur de
+    l'objet, et une seule échelle suffit à régler les deux dimensions.
+    """
+    cible = OBJETS[nom]
+    ecrits = []
+    for f in sorted(fichiers):
+        im = Image.open(f).convert('RGBA')
+        bb = _boite(im)
+        if not bb:
+            print('   %-18s IMAGE VIDE — ignorée' % nom)
+            continue
+        fig = im.crop(bb)
+        h = max(1, round(cible / K_OBJET))
+        w = max(1, round(fig.width * h / fig.height))
+        fig = fig.resize((w, h), Image.LANCZOS)
+
+        dest = os.path.join(sortie, '%s-stand.webp' % nom)
+        fig.save(dest, 'WEBP', quality=QUALITE, method=6)
+        ecrits.append(dest)
+        print('   %-18s %4dx%-4d  %4d Ko  → %d x %d unités dans la case'
+              % ('stand', w, h, os.path.getsize(dest) // 1024,
+                 round(w * K_OBJET), round(h * K_OBJET)))
+    return ecrits
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -126,8 +179,13 @@ def main():
 
     total = 0
     for nom in sorted(lots):
-        print('%s — %d pose(s)' % (nom, len(lots[nom])))
-        total += len(preparer_personnage(nom, lots[nom], sortie))
+        if nom in OBJETS:
+            print('%s — objet, calé sur sa taille vectorielle (%d unités de haut)'
+                  % (nom, OBJETS[nom]))
+            total += len(preparer_objet(nom, lots[nom], sortie))
+        else:
+            print('%s — %d pose(s)' % (nom, len(lots[nom])))
+            total += len(preparer_personnage(nom, lots[nom], sortie))
         print('')
     print('%d image(s) écrite(s) dans %s' % (total, sortie))
     print('Lance maintenant, dans le dépôt :  node outils/indexer-peintures.js')

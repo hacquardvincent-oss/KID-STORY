@@ -135,6 +135,29 @@ l'air garde du vide sous ses pieds dans son propre canevas, et elle vole toute
 seule, sans cas particulier dans le code. Le vide au-dessus de la tête est
 rogné : sinon la boîte que l'app mesure déborde la figure.
 
+## Les objets ne passent pas par les yeux
+
+Un ballon n'en a pas. Sans cas particulier, `ecart_des_yeux` ne rend rien sur
+les sept objets, le lot entier tombe dans « AUCUN OEIL TROUVÉ » et il est
+ignoré **sans bruit** — on croit avoir branché la piscine, et la case reste
+bloquée. C'est exactement le genre de panne silencieuse que le reste de cette
+chaîne cherche à éviter, d'où la table `OBJETS` de `preparer.py`.
+
+Pour un objet, la taille n'est pas un jugement mais une mesure. Les histoires
+ont été écrites contre le ballon de 60 unités et le toboggan de 214 que
+dessine `art.js` ; un ballon peint plus gros ne serait pas un autre parti
+pris, il serait faux. Les hauteurs de la table sont celles relevées au
+navigateur sur le dessin vectoriel, et `preparer.py` redimensionne l'image
+pour que l'échelle par défaut d'`art.js` tombe juste — rien à ajouter dans
+`PEINT_ECHELLE`.
+
+Deuxième différence : **pas de canevas de 600**. L'app lit la largeur du
+fichier et dessine `w × k` ; un bassin large de 480 unités enfermé dans un
+canevas de 600 pixels ressortirait à 156, trois fois trop étroit. On rogne
+donc au plus près, et la largeur du fichier est la vraie largeur de l'objet.
+Conséquence pour le dessin demandé : il doit **remplir son cadre**, sans
+marge, sinon son rapport largeur/hauteur est faux et l'app le rétrécit.
+
 ## Relire le lot
 
 Un générateur rate régulièrement, et pas toujours de façon visible sur une
