@@ -156,6 +156,21 @@ posé sur `<html>` par `app.js`. **Le monde au trait est la valeur par défaut**
 si ce bloc n'était jamais lu, l'app resterait exactement ce qu'elle est. Vérifié
 après coup : 2898 planches rendues de part et d'autre, zéro différence.
 
+#### Où la magie a le droit de bouger
+
+Le ciel étoilé est porté par le `.grain-layer` — le calque qui portait le grain
+de papier dans le monde au trait. Il est à `z-index: 40` : au-dessus des écrans
+de navigation, et **sous le lecteur (50) et le menu (70)**. Une enfant qui lit
+une histoire ne voit donc aucune étoile. C'est la règle principale, et elle est
+structurelle, pas déclarative : il n'y a rien à penser à désactiver.
+
+Les deux autres : aucun cycle plus court que la respiration (7 à 14 s ; une
+étoile qui clignote vite réveille), et uniquement `opacity` et `transform`, les
+deux propriétés que le navigateur anime sans redessiner la page. Trois calques
+animés au total, et zéro sous `prefers-reduced-motion` — vérifié au navigateur :
+3 animations en navigation peinte, 0 en mouvement réduit, 0 dans le monde au
+trait.
+
 Deux choses ne changent pas d'un monde à l'autre, et c'est voulu : la lettrine
 en tête de page et le cadre autour de la planche. C'est ce qui fait que les deux
 restent la même app, et pas deux applications collées.
