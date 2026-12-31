@@ -9,7 +9,7 @@
    Pour publier une mise à jour : changer VERSION. L'ancien cache est
    effacé, le nouveau se remplit, et la page se recharge d'elle-même.
    ============================================================ */
-var VERSION = 'livia-2026-12-31a';
+var VERSION = 'livia-2026-12-31b';
 
 var FICHIERS = [
   './',
@@ -23,10 +23,8 @@ var FICHIERS = [
   './assets/js/app.js',
   './assets/fonts/fredoka-latin.woff2',
   './assets/fonts/fredoka-latin-ext.woff2',
-  './assets/fonts/nunito-latin.woff2',
-  './assets/fonts/nunito-latin-ext.woff2',
-  './assets/fonts/andika-latin.woff2',
-  './assets/fonts/andika-latin-700.woff2',
+  './assets/fonts/literata-latin.woff2',
+  './assets/img/grain.png',
   './assets/icons/icone-192.png',
   './assets/icons/icone-512.png',
   './assets/icons/icone-maskable-512.png',
